@@ -4,6 +4,31 @@
 @source '../../storage/framework/views/*.php';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+    --font-sans: 'Ruda', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
+
+    /* Paleta de la marca */
+    --color-azul: #0347bd;
+    --color-marino: #001f3f;
+    --color-naranja: #fc780b;
+    --color-naranja-oscuro: #dd5200;
+    --color-durazno: #f6b776;
+    --color-crema: #f6f7ed;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    /* Deja espacio para el header fijo al saltar a una sección. */
+    section[id] {
+        scroll-margin-top: 4.5rem;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
+    }
 }
