@@ -18,4 +18,16 @@ return [
         'password' => env('ADMIN_PASSWORD'),
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Caché de la configuración del sitio
+    |--------------------------------------------------------------------------
+    |
+    | Store donde se guarda la tabla settings. No debe ser "database": se
+    | seguiría consultando la BD en cada petición.
+    |
+    */
+
+    'settings_cache_store' => env('SETTINGS_CACHE_STORE', 'file'),
+
 ];
