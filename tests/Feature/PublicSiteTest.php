@@ -34,7 +34,7 @@ class PublicSiteTest extends TestCase
         }
     }
 
-    public function test_footer_reads_settings_and_hides_networks_without_link(): void
+    public function test_footer_reads_settings_and_shows_networks_without_link_as_plain_icons(): void
     {
         $this->setting('facebook', 'https://facebook.com/ejemplo');
 
@@ -42,8 +42,9 @@ class PublicSiteTest extends TestCase
             ->assertSee('+51 987 654 321')
             ->assertSee('contacto@imperialpartsimport.com')
             ->assertSee('aria-label="Facebook"', false)
-            ->assertDontSee('aria-label="TikTok"', false)
-            ->assertDontSee('aria-label="Instagram"', false);
+            ->assertSee('href="https://facebook.com/ejemplo"', false)
+            ->assertSee('aria-label="TikTok (sin enlace)"', false)
+            ->assertSee('aria-label="Instagram (sin enlace)"', false);
     }
 
     public function test_whatsapp_button_is_always_visible_and_links_only_with_a_number(): void
