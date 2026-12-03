@@ -57,7 +57,7 @@ sistemas ──<  productos
 | `marcas` | nombre (único), slug, logo_path |
 | `sistemas` | nombre (único), slug |
 | `settings` | clave (única), valor |
-| `productos` | nombre, slug, marca_id, sistema_id, codigo (único), oem, precio, stock, descripcion, aplicacion, imagen_path, created_by, updated_by, timestamps, soft delete |
+| `productos` | nombre, slug, marca_id, sistema_id, codigo (único entre productos activos), oem, precio, stock, descripcion, aplicacion, imagen_path, created_by, updated_by, timestamps, soft delete |
 
 - **Sistema** es la parte del vehículo a la que pertenece el repuesto (Frenos, Suspensión, Motor...) y hace de categoría del catálogo. La lista se carga con `SistemaSeeder`.
 - **Aplicación** es el vehículo en el que se usa (Volvo FH, Scania P...).
@@ -70,8 +70,8 @@ sistemas ──<  productos
 
 ## Estado actual
 
-- Ya funcionan con datos reales: login, roles, datos de contacto (`settings`), la gestión de usuarios, Mi perfil y las marcas.
-- Todavía usan datos de demostración: el catálogo público (`App\Support\CatalogoDemo` y `resources/data/catalog.json`) y la pantalla de productos del panel.
+- Ya funcionan con datos reales: login, roles, datos de contacto (`settings`), la gestión de usuarios, Mi perfil, las marcas y los productos del panel.
+- Todavía usan datos de demostración: el catálogo público (`App\Support\CatalogoDemo` y `resources/data/catalog.json`).
 - Configuración aún no existe.
 - El camión 3D del inicio es `public/models/volvo-fmx/volvo.glb` (licencia en la misma carpeta), comprimido con meshopt.
 
