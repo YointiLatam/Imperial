@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 #[Fillable([
@@ -24,10 +25,9 @@ class Producto extends Model
     protected static function booted(): void
     {
         // El slug se fija al crear y no cambia, para no romper enlaces compartidos.
-        // Incluye el código (único) para que dos productos con el mismo nombre no choquen.
         static::creating(function (Producto $producto) {
             if (blank($producto->slug)) {
-                $producto->slug = Str::slug("{$producto->nombre} {$producto->codigo}");
+                $producto->slug = static::slugLibre("{$producto->nombre} {$producto->codigo}");
             }
 
             $producto->created_by ??= Auth::id();
@@ -39,6 +39,27 @@ class Producto extends Model
                 $producto->updated_by = Auth::id();
             }
         });
+    }
+
+    // Un producto eliminado conserva su slug; el que reutiliza su código recibe un número al final.
+    private static function slugLibre(string $texto): string
+    {
+        $base = rtrim(Str::limit(Str::slug($texto), 170, ''), '-');
+        $slug = $base;
+
+        for ($numero = 2; static::withTrashed()->where('slug', $slug)->exists(); $numero++) {
+            $slug = "{$base}-{$numero}";
+        }
+
+        return $slug;
+    }
+
+    /**
+     * @return Attribute<string|null, never>
+     */
+    protected function imagenUrl(): Attribute
+    {
+        return Attribute::get(fn () => $this->imagen_path ? Storage::disk('public')->url($this->imagen_path) : null);
     }
 
     /**

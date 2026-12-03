@@ -2,8 +2,8 @@
 
 namespace App\Livewire\Admin;
 
+use App\Livewire\Concerns\ValidaMarcas;
 use App\Models\Marca;
-use Closure;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -15,7 +15,7 @@ use Livewire\WithPagination;
 
 class Marcas extends Component
 {
-    use WithFileUploads, WithPagination;
+    use ValidaMarcas, WithFileUploads, WithPagination;
 
     private const POR_PAGINA = 7;
 
@@ -55,7 +55,7 @@ class Marcas extends Component
     // Avisa del formato o el peso apenas se elige el archivo.
     public function updatedLogo(): void
     {
-        $this->validateOnly('logo', ['logo' => $this->reglasLogo(false)], $this->mensajes());
+        $this->validateOnly('logo', ['logo' => $this->reglasLogo(false)], $this->mensajesDeMarca('nombre', 'logo'));
     }
 
     public function guardar(): void
@@ -64,9 +64,9 @@ class Marcas extends Component
         $this->nombre = trim($this->nombre);
 
         $this->validate([
-            'nombre' => ['required', 'string', 'max:100', $this->nombreLibre($marca)],
+            'nombre' => ['required', 'string', 'max:100', $this->nombreDeMarcaLibre($marca)],
             'logo' => $this->reglasLogo(blank($marca->logo_path)),
-        ], $this->mensajes());
+        ], $this->mensajesDeMarca('nombre', 'logo'));
 
         $anterior = $marca->logo_path;
         $marca->nombre = $this->nombre;
@@ -160,43 +160,5 @@ class Marcas extends Component
         }
 
         return null;
-    }
-
-    // La dirección (slug) también es única: "Mann Filter" y "mann-filter" son la misma marca.
-    private function nombreLibre(Marca $marca): Closure
-    {
-        return function (string $campo, mixed $valor, Closure $fallar) use ($marca) {
-            $slug = Str::slug($valor);
-
-            if ($slug === '') {
-                $fallar('El nombre debe tener letras o números.');
-            } elseif (Marca::where('slug', $slug)->whereKeyNot($marca->id ?? 0)->exists()) {
-                $fallar('Ya existe una marca con este nombre.');
-            }
-        };
-    }
-
-    /**
-     * @return array<int, string>
-     */
-    private function reglasLogo(bool $obligatorio): array
-    {
-        return [$obligatorio ? 'required' : 'nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'];
-    }
-
-    /**
-     * @return array<string, string>
-     */
-    private function mensajes(): array
-    {
-        return [
-            'nombre.required' => 'Escribe el nombre de la marca.',
-            'nombre.max' => 'Máximo 100 caracteres.',
-            'logo.required' => 'Sube el logo de la marca.',
-            'logo.image' => 'El logo debe ser una imagen JPG, PNG o WEBP.',
-            'logo.mimes' => 'El logo debe ser una imagen JPG, PNG o WEBP.',
-            'logo.max' => 'El logo no puede pesar más de 5 MB.',
-            'logo.uploaded' => 'No se pudo subir el archivo. Recuerda que el máximo es 5 MB.',
-        ];
     }
 }

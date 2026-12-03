@@ -16,7 +16,6 @@ Route::middleware('guest')->group(function () {
 Route::post('/logout', [LoginController::class, 'destroy'])->middleware('auth')->name('logout');
 
 // Panel. Las rutas solo de administrador van además con ->middleware('administrador').
-// Productos todavía es una vista con datos de demostración.
 Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::view('/', 'admin.inicio')->name('inicio');
     Route::view('/perfil', 'admin.perfil')->name('perfil');

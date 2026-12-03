@@ -1,0 +1,193 @@
+<div class="users-wrapper">
+    <main class="users-main">
+        <p class="profile-breadcrumb"><a href="{{ route('admin.inicio') }}">Inicio</a> / Productos</p>
+
+        <div class="users-heading">
+            <h1>Productos</h1>
+            <button class="profile-save" type="button" wire:click="registrar">＋ Registrar producto</button>
+        </div>
+
+        <div class="users-table-card">
+            <div class="users-table-scroll">
+                <table class="users-table products-table">
+                    <caption class="sr-only">Lista de productos</caption>
+                    <thead>
+                        <tr>
+                            @foreach (['N°', 'Fecha', 'Nombre', 'Marca', 'Código', 'OEM', 'Sistema', 'Stock', 'Precio', 'Descripción', 'Aplicación', 'Imagen', 'Acciones'] as $columna)
+                                <th scope="col">{{ $columna }}</th>
+                            @endforeach
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @forelse ($productos as $producto)
+                            <tr wire:key="producto-{{ $producto->id }}">
+                                <td>{{ str_pad($productos->firstItem() + $loop->index, 2, '0', STR_PAD_LEFT) }}</td>
+                                <td>{{ $producto->created_at->format('d/m/Y') }}</td>
+                                <td>{{ $producto->nombre }}</td>
+                                <td>{{ $producto->marca->nombre }}</td>
+                                <td>{{ $producto->codigo }}</td>
+                                <td>{{ $producto->oem ?? '—' }}</td>
+                                <td>{{ $producto->sistema->nombre }}</td>
+                                <td>{{ $producto->stock }}</td>
+                                <td>{{ $producto->precio === null ? '—' : 'S/ '.number_format((float) $producto->precio, 2) }}</td>
+                                <td title="{{ $producto->descripcion }}">{{ $producto->descripcion ?? '—' }}</td>
+                                <td title="{{ $producto->aplicacion }}">{{ $producto->aplicacion ?? '—' }}</td>
+                                <td>
+                                    @if ($producto->imagen_url)
+                                        <img src="{{ $producto->imagen_url }}" alt="Imagen de {{ $producto->nombre }}" loading="lazy">
+                                    @else
+                                        <span class="brand-thumb-empty">Sin imagen</span>
+                                    @endif
+                                </td>
+                                <td class="user-actions">
+                                    <button type="button" class="user-action user-action-edit" wire:click="editar({{ $producto->id }})" title="Editar" aria-label="Editar {{ $producto->nombre }}">
+                                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5 4 4M4 20l5-1L21 7a2.8 2.8 0 0 0-4-4L5 15Z"/></svg>
+                                    </button>
+                                    <button type="button" class="user-action user-action-delete" wire:click="confirmarEliminacion({{ $producto->id }})" title="Eliminar" aria-label="Eliminar {{ $producto->nombre }}">
+                                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/></svg>
+                                    </button>
+                                </td>
+                            </tr>
+                        @empty
+                            <tr><td colspan="13">Todavía no hay productos registrados.</td></tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
+
+            <x-admin.paginacion :paginador="$productos" nombre="productos" />
+        </div>
+
+        @if ($aviso)
+            <p id="users-status" role="status">{{ $aviso }}</p>
+        @endif
+    </main>
+
+    @if ($formularioAbierto)
+        <dialog class="user-dialog product-dialog-admin" wire:key="formulario-producto" wire:ignore.self x-data x-init="$el.showModal()" x-on:cancel.prevent="$wire.cerrar()" aria-labelledby="product-dialog-title">
+            <button type="button" class="user-dialog-close" wire:click="cerrar" aria-label="Cerrar producto">×</button>
+            <div class="user-dialog-heading">
+                <h2 id="product-dialog-title">{{ $productoId ? 'Editar producto' : 'Registrar producto' }}</h2>
+            </div>
+            <form wire:submit="guardar" novalidate>
+                <div class="user-form-fields">
+                    <label class="user-form-wide">Nombre
+                        <input wire:model="nombre" name="nombre" type="text" maxlength="150" autocomplete="off">
+                        @error('nombre') <span class="user-field-hint">{{ $message }}</span> @enderror
+                    </label>
+                    <label>Marca
+                        <span class="product-brand-input">
+                            <select wire:model="marca_id" name="marca_id">
+                                <option value="">Seleccionar marca</option>
+                                @foreach ($marcas as $marca)
+                                    <option value="{{ $marca->id }}" wire:key="opcion-marca-{{ $marca->id }}">{{ $marca->nombre }}</option>
+                                @endforeach
+                            </select>
+                            <button type="button" wire:click="registrarMarca" aria-label="Registrar marca" title="Registrar marca">＋</button>
+                        </span>
+                        @error('marca_id') <span class="user-field-hint">{{ $message }}</span> @enderror
+                    </label>
+                    <label>Sistema
+                        <select wire:model="sistema_id" name="sistema_id">
+                            <option value="">Seleccionar sistema</option>
+                            @foreach ($sistemas as $sistema)
+                                <option value="{{ $sistema->id }}">{{ $sistema->nombre }}</option>
+                            @endforeach
+                        </select>
+                        @error('sistema_id') <span class="user-field-hint">{{ $message }}</span> @enderror
+                    </label>
+                    <label>Código
+                        <input wire:model="codigo" name="codigo" type="text" maxlength="50" autocomplete="off">
+                        @error('codigo') <span class="user-field-hint">{{ $message }}</span> @enderror
+                    </label>
+                    <label>OEM (opcional)
+                        <input wire:model="oem" name="oem" type="text" maxlength="50" autocomplete="off">
+                        @error('oem') <span class="user-field-hint">{{ $message }}</span> @enderror
+                    </label>
+                    <label>Precio en S/ (opcional)
+                        <input wire:model="precio" name="precio" type="number" min="0" step="0.01" inputmode="decimal">
+                        @error('precio') <span class="user-field-hint">{{ $message }}</span> @enderror
+                    </label>
+                    <label>Stock
+                        <input wire:model="stock" name="stock" type="number" min="0" step="1" inputmode="numeric">
+                        @error('stock') <span class="user-field-hint">{{ $message }}</span> @enderror
+                    </label>
+                    <label class="user-form-wide">Descripción (opcional)
+                        <textarea wire:model="descripcion" name="descripcion" rows="2" maxlength="1000"></textarea>
+                        @error('descripcion') <span class="user-field-hint">{{ $message }}</span> @enderror
+                    </label>
+                    <label class="user-form-wide">Aplicación (opcional)
+                        <input wire:model="aplicacion" name="aplicacion" type="text" maxlength="255" autocomplete="off">
+                        @error('aplicacion') <span class="user-field-hint">{{ $message }}</span> @enderror
+                    </label>
+                    <label class="user-form-wide product-upload">Imagen (JPG, PNG o WEBP, máximo 5 MB)
+                        <input wire:model="imagen" name="imagen" type="file" accept="image/jpeg,image/png,image/webp">
+                        @error('imagen') <span class="user-field-hint">{{ $message }}</span> @enderror
+                    </label>
+                </div>
+
+                <p wire:loading wire:target="imagen" role="status">Subiendo imagen…</p>
+
+                @if ($imagen && ! $errors->has('imagen'))
+                    <div class="upload-preview">
+                        @if ($imagen->isPreviewable())
+                            <img src="{{ $imagen->temporaryUrl() }}" alt="Vista previa de la imagen nueva">
+                        @endif
+                        <span>{{ $imagen->getClientOriginalName() }}</span>
+                        <button type="button" wire:click="quitarImagen" aria-label="Quitar imagen">×</button>
+                    </div>
+                @elseif ($enEdicion?->imagen_url)
+                    <img class="brand-preview" src="{{ $enEdicion->imagen_url }}" alt="Imagen actual">
+                @endif
+
+                <div class="user-dialog-actions">
+                    <button type="button" class="profile-secondary" wire:click="cerrar">Cancelar</button>
+                    <button class="profile-save" type="submit" wire:loading.attr="disabled" wire:target="guardar,imagen">Guardar producto</button>
+                </div>
+            </form>
+        </dialog>
+    @endif
+
+    @if ($marcaAbierta)
+        <dialog class="user-dialog" wire:key="marca-rapida" wire:ignore.self x-data x-init="$el.showModal()" x-on:cancel.prevent="$wire.cerrarMarca()" aria-labelledby="quick-brand-title">
+            <button type="button" class="user-dialog-close" wire:click="cerrarMarca" aria-label="Cerrar marca">×</button>
+            <div class="user-dialog-heading">
+                <h2 id="quick-brand-title">Registrar marca</h2>
+            </div>
+            <form wire:submit="guardarMarca" novalidate>
+                <div class="user-form-fields">
+                    <label class="user-form-wide">Nombre de marca
+                        <input wire:model="marcaNombre" name="marcaNombre" type="text" maxlength="100" autocomplete="off">
+                        @error('marcaNombre') <span class="user-field-hint">{{ $message }}</span> @enderror
+                    </label>
+                    <label class="user-form-wide">Logo (JPG, PNG o WEBP, máximo 5 MB)
+                        <input wire:model="marcaLogo" name="marcaLogo" type="file" accept="image/jpeg,image/png,image/webp">
+                        @error('marcaLogo') <span class="user-field-hint">{{ $message }}</span> @enderror
+                    </label>
+                </div>
+
+                <p wire:loading wire:target="marcaLogo" role="status">Subiendo logo…</p>
+
+                @if ($marcaLogo && ! $errors->has('marcaLogo') && $marcaLogo->isPreviewable())
+                    <img class="brand-preview" src="{{ $marcaLogo->temporaryUrl() }}" alt="Vista previa del logo">
+                @endif
+
+                <div class="user-dialog-actions">
+                    <button type="button" class="profile-secondary" wire:click="cerrarMarca">Cancelar</button>
+                    <button class="profile-save" type="submit" wire:loading.attr="disabled" wire:target="guardarMarca,marcaLogo">Guardar marca</button>
+                </div>
+            </form>
+        </dialog>
+    @endif
+
+    @if ($aEliminar)
+        <dialog class="user-dialog user-delete-dialog" wire:key="eliminar-producto" wire:ignore.self x-data x-init="$el.showModal()" x-on:cancel.prevent="$wire.cerrar()" aria-labelledby="delete-product-title">
+            <h2 id="delete-product-title">Eliminar producto</h2>
+            <p>¿Eliminar el producto {{ $aEliminar->nombre }} (código {{ $aEliminar->codigo }})?</p>
+            <div class="user-dialog-actions">
+                <button type="button" class="profile-secondary" wire:click="cerrar">Cancelar</button>
+                <button type="button" class="user-delete-confirm" wire:click="eliminar" wire:loading.attr="disabled" wire:target="eliminar">Eliminar producto</button>
+            </div>
+        </dialog>
+    @endif
+</div>
