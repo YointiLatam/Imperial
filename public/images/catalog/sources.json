@@ -1,0 +1,41 @@
+{
+  "purpose": "Reference photographs for the demo catalogue",
+  "images": [
+    {
+      "file": "brake.jpg",
+      "sourceImage": "https://media2.transportachat.com/84748-thickbox_default/disque-de-frein-mercedes-axor.jpg"
+    },
+    {
+      "file": "shock.jpg",
+      "sourceImage": "https://www.shockwarehouse.com/cdn/shop/products/BCZC_65144_P04_ANG_0c37d29a-8255-480e-8d1e-fe85e1d73596_grande.jpg?v=1703928851"
+    },
+    {
+      "file": "filter.jpg",
+      "sourceImage": "https://perimpecas.com.br/fotos/306066.jpg"
+    },
+    {
+      "file": "turbo.jpg",
+      "sourceImage": "https://media.autodoc.de/360_photos/20479406/h-preview.jpg"
+    },
+    {
+      "file": "clutch.jpg",
+      "sourceImage": "https://cdn.autodoc.de/thumb?id=13785387&lng=en&m=0&n=0&rev=94077976"
+    },
+    {
+      "file": "valve.jpg",
+      "sourceImage": "https://images.tcdn.com.br/img/img_prod/1012471/valvula_niveladora_suspensao_diant_tras_esq_mb_o400_o500_lng_5587_1_a2ecf8fb560cbcaed8f10db47ef8b847.jpg"
+    },
+    {
+      "file": "universal.jpg",
+      "sourceImage": "https://d291kxgjiv87h4.cloudfront.net/userfiles/productimages/large/5-1330-1x_ang_p01.jpg"
+    },
+    {
+      "file": "tensioner.jpg",
+      "sourceImage": "https://lkqmedia.eurocarparts.com/product/326590550/?currentVersion=1722960010000&guid=ztc6puxzh91kyfu4iq85orfsuimifj3xnodru6e&t=resize&width=700"
+    },
+    {
+      "file": "gear.jpg",
+      "sourceImage": "https://www.aubiri.eu/images/0/98251036a3c20951/0/4th-gear-wheel-iveco-daily-since-2000-6s400-26-teeth.jpg"
+    }
+  ]
+}
