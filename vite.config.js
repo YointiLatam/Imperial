@@ -6,7 +6,7 @@ import tailwindcss from "@tailwindcss/vite";
 export default defineConfig({
     plugins: [
         laravel({
-            input: ["resources/css/app.css", "resources/js/app.js", "resources/js/login.js", "resources/js/users.js", "resources/js/products.js", "resources/js/product-detail.js"],
+            input: ["resources/css/app.css", "resources/js/app.js", "resources/js/login.js", "resources/js/products.js", "resources/js/product-detail.js"],
             refresh: true,
             fonts: [bunny("Ruda", { weights: [400, 500, 600, 700, 800] })],
         }),

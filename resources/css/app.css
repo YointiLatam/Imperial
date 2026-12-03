@@ -1718,3 +1718,5 @@ em {
 .panel-nav a, .panel-nav button { display: inline-block; background: none; color: inherit; padding: 12px 0; border-bottom: 2px solid transparent; }
 .panel-nav a[aria-current="page"], .panel-nav a:hover, .panel-nav button:hover { border-bottom-color: #fc780b; }
 .panel-user { padding: 10px 0; }
+
+.users-wrapper{flex:1;display:flex;flex-direction:column}
