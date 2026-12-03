@@ -15,6 +15,7 @@ class SistemaSeeder extends Seeder
         'Cardán',
         'Dirección',
         'Eléctrico',
+        'Embrague',
         'Filtración',
         'Frenos',
         'Motor',

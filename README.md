@@ -21,9 +21,9 @@ Es un único repositorio: no hay API ni frontend separado.
 
 | Rol | Permisos |
 |---|---|
-| `superadmin` | Todo: productos, marcas y **usuarios** |
+| `superadmin` | Todo: productos, marcas, **usuarios** y **configuración del sitio** |
 | `trabajador` | Productos y marcas; editar su propio perfil |
-| Visitante | Ver inicio, catálogo, detalle de producto y marcas |
+| Visitante | Ver el inicio y el detalle de producto |
 
 - No hay registro público: los usuarios los crea el superadmin.
 - No hay recuperación de contraseña por correo: el login indica escribir a contacto.
@@ -32,14 +32,15 @@ Es un único repositorio: no hay API ni frontend separado.
 ## Módulos
 
 **Sitio público**
-- Inicio: hero, buscador "Encuentra tu repuesto", productos, novedades (los más recientes), marcas, nosotros y contacto.
-- Catálogo: búsqueda por pieza o referencia (nombre, código, OEM, aplicación) y filtros por sistema, marca y OEM.
+- Inicio, de una sola página con anclas: hero, buscador "Encuentra tu repuesto", novedades (los más recientes), marcas (informativo, sin enlace), repuestos por sistema, nosotros y contacto.
+- Catálogo (sección del inicio): búsqueda por pieza o referencia (nombre, código, OEM, aplicación) y filtros por sistema, marca y OEM.
 - Detalle de producto: imagen, marca con su logo, código, OEM, descripción, aplicación y productos similares (mismo sistema).
-- Marcas: listado de marcas; cada una lleva al catálogo filtrado.
 
 **Panel (`/admin`)**
 - Productos: listar, crear, editar, ver, eliminar y compartir el enlace público. Las marcas nuevas se crean desde el mismo formulario.
+- Marcas.
 - Usuarios (solo superadmin).
+- Configuración: contacto y redes (solo superadmin).
 - Mi perfil.
 
 ## Modelo de datos
@@ -55,6 +56,7 @@ sistemas ──<  productos
 | `users` | nombres, apellidos, dni (único), email (único, login), telefono, role, password, timestamps, soft delete |
 | `marcas` | nombre (único), slug, logo_path |
 | `sistemas` | nombre (único), slug |
+| `settings` | clave (única), valor |
 | `productos` | nombre, slug, marca_id, sistema_id, codigo (único), oem, precio, stock, descripcion, aplicacion, imagen_path, created_by, updated_by, timestamps, soft delete |
 
 - **Sistema** es la parte del vehículo a la que pertenece el repuesto (Frenos, Suspensión, Motor...) y hace de categoría del catálogo. La lista se carga con `SistemaSeeder`.
@@ -63,21 +65,22 @@ sistemas ──<  productos
 - El slug del producto se genera al crearlo (`nombre-codigo`) y no cambia, para no romper enlaces compartidos.
 - `created_by` / `updated_by` se llenan solos con el usuario autenticado.
 - No se puede borrar una marca o un sistema que tenga productos. Productos y usuarios usan soft delete.
-- Contacto, redes y textos de "Nosotros" van en `config/imperial.php`, no en la BD.
+- Contacto y redes van en la tabla `settings` y se leen con `App\Support\SiteSettings` (con caché; se limpia al guardar desde el modelo `Setting`).
+- Los textos de "Nosotros" van en `config/imperial.php`, no en la BD.
 
 ## Rutas
 
 ```
-/                       Inicio
-/catalogo               Catálogo (filtros por query string)
+/                       Inicio (secciones con anclas)
 /catalogo/{slug}        Detalle de producto
-/marcas                 Marcas
 /login, /logout
 
 /admin                  Panel (auth)
 /admin/productos        trabajador + superadmin
+/admin/marcas           trabajador + superadmin
 /admin/perfil
 /admin/usuarios         solo superadmin
+/admin/configuracion    solo superadmin
 ```
 
 ## Estructura de carpetas
@@ -90,6 +93,7 @@ app/
   Http/Middleware/              Restricción por rol
   Livewire/Admin/               Componentes del panel (lógica)
   Models/
+  Support/                      Servicios (SiteSettings)
   Policies/                     ProductoPolicy, UserPolicy
 database/
   migrations/  factories/  seeders/
@@ -126,7 +130,7 @@ CREATE DATABASE imperial CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 ```
 
 ```bash
-php artisan migrate --seed    # sistemas, superadmin y (en local) datos de prueba
+php artisan migrate --seed    # sistemas, settings, superadmin y (en local) datos de prueba
 php artisan storage:link
 npm install
 npm run build
