@@ -7,8 +7,8 @@ use App\Models\Marca;
 use App\Models\Producto;
 use App\Models\Sistema;
 use App\Models\User;
+use Database\Seeders\AdministradorSeeder;
 use Database\Seeders\SistemaSeeder;
-use Database\Seeders\SuperadminSeeder;
 use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -26,23 +26,23 @@ class DatabaseSchemaTest extends TestCase
         $this->assertTrue(Sistema::where('slug', 'suspension')->exists());
     }
 
-    public function test_superadmin_seeder_uses_env_credentials(): void
+    public function test_administrador_seeder_uses_env_credentials(): void
     {
         config(['imperial.admin' => ['email' => 'admin@imperial.test', 'password' => 'secreto']]);
 
-        $this->seed(SuperadminSeeder::class);
+        $this->seed(AdministradorSeeder::class);
 
         $admin = User::where('email', 'admin@imperial.test')->sole();
-        $this->assertSame(Role::Superadmin, $admin->role);
-        $this->assertTrue($admin->isSuperadmin());
+        $this->assertSame(Role::Administrador, $admin->role);
+        $this->assertTrue($admin->isAdministrador());
         $this->assertTrue(password_verify('secreto', $admin->password));
     }
 
-    public function test_superadmin_seeder_skips_without_credentials(): void
+    public function test_administrador_seeder_skips_without_credentials(): void
     {
         config(['imperial.admin' => ['email' => null, 'password' => null]]);
 
-        $this->seed(SuperadminSeeder::class);
+        $this->seed(AdministradorSeeder::class);
 
         $this->assertSame(0, User::count());
     }

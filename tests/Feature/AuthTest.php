@@ -89,12 +89,12 @@ class AuthTest extends TestCase
         $this->actingAs(User::factory()->create())->get('/login')->assertRedirect('/admin');
     }
 
-    public function test_superadmin_routes_are_forbidden_for_trabajadores(): void
+    public function test_administrador_routes_are_forbidden_for_trabajadores(): void
     {
-        Route::middleware(['web', 'auth', 'superadmin'])->get('/_solo-superadmin', fn () => 'ok');
+        Route::middleware(['web', 'auth', 'administrador'])->get('/_solo-administrador', fn () => 'ok');
 
-        $this->actingAs(User::factory()->create())->get('/_solo-superadmin')->assertForbidden();
-        $this->actingAs(User::factory()->superadmin()->create())->get('/_solo-superadmin')->assertOk();
+        $this->actingAs(User::factory()->create())->get('/_solo-administrador')->assertForbidden();
+        $this->actingAs(User::factory()->administrador()->create())->get('/_solo-administrador')->assertOk();
     }
 
     public function test_logout_invalidates_the_session_and_returns_home(): void

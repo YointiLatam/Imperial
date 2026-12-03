@@ -94,7 +94,7 @@ class PublicSiteTest extends TestCase
         $this->get('/admin/perfil')->assertOk()->assertSee($trabajador->dni);
         $this->get('/admin/productos')->assertOk();
 
-        $this->actingAs(User::factory()->superadmin()->create())
+        $this->actingAs(User::factory()->administrador()->create())
             ->get('/admin/usuarios')->assertOk()->assertSee(route('admin.usuarios'));
     }
 

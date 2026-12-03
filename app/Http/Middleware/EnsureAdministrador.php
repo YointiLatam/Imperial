@@ -7,13 +7,13 @@ use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
- * Restringe una ruta al superadmin. Se usa junto a "auth": ->middleware('superadmin').
+ * Restringe una ruta al administrador. Se usa junto a "auth": ->middleware('administrador').
  */
-class EnsureSuperadmin
+class EnsureAdministrador
 {
     public function handle(Request $request, Closure $next): Response
     {
-        abort_unless($request->user()?->isSuperadmin(), 403);
+        abort_unless($request->user()?->isAdministrador(), 403);
 
         return $next($request);
     }

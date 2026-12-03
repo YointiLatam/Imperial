@@ -6,7 +6,7 @@ use App\Enums\Role;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 
-class SuperadminSeeder extends Seeder
+class AdministradorSeeder extends Seeder
 {
     public function run(): void
     {
@@ -14,7 +14,7 @@ class SuperadminSeeder extends Seeder
         $password = config('imperial.admin.password');
 
         if (blank($email) || blank($password)) {
-            $this->command?->warn('ADMIN_EMAIL / ADMIN_PASSWORD no están en el .env: no se creó el superadmin.');
+            $this->command?->warn('ADMIN_EMAIL / ADMIN_PASSWORD no están en el .env: no se creó el administrador.');
 
             return;
         }
@@ -23,11 +23,11 @@ class SuperadminSeeder extends Seeder
         User::withTrashed()->firstOrCreate(
             ['email' => $email],
             [
-                'nombres' => 'Super',
-                'apellidos' => 'Administrador',
+                'nombres' => 'Administrador',
+                'apellidos' => 'Imperial',
                 'dni' => '00000000',
                 'telefono' => '000000000',
-                'role' => Role::Superadmin,
+                'role' => Role::Administrador,
                 'password' => $password,
             ],
         );

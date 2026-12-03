@@ -4,10 +4,10 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Superadministrador inicial
+    | Administrador inicial
     |--------------------------------------------------------------------------
     |
-    | Lo crea SuperadminSeeder. Las credenciales vienen del .env para no
+    | Lo crea AdministradorSeeder. Las credenciales vienen del .env para no
     | guardar contraseñas en el repositorio. Los demás datos (DNI, teléfono)
     | se completan luego desde "Mi perfil".
     |

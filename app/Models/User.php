@@ -40,8 +40,8 @@ class User extends Authenticatable
         return Attribute::get(fn () => "{$this->nombres} {$this->apellidos}");
     }
 
-    public function isSuperadmin(): bool
+    public function isAdministrador(): bool
     {
-        return $this->role === Role::Superadmin;
+        return $this->role === Role::Administrador;
     }
 }

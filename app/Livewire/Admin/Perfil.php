@@ -97,7 +97,7 @@ class Perfil extends Component
             $reglas['password_actual'] = ['required', 'current_password'];
         }
 
-        if ($usuario->isSuperadmin()) {
+        if ($usuario->isAdministrador()) {
             $reglas += [
                 'nombres' => ['required', 'string', 'min:3', 'max:100'],
                 'apellidos' => ['required', 'string', 'min:3', 'max:100'],
