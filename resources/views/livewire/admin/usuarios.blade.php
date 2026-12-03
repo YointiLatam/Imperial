@@ -44,16 +44,7 @@
                 </table>
             </div>
 
-            <div class="users-table-footer">
-                <p id="users-count" role="status">Mostrando {{ $usuarios->firstItem() }}–{{ $usuarios->lastItem() }} de {{ $usuarios->total() }} usuarios</p>
-                <nav id="users-pagination" aria-label="Páginas de usuarios">
-                    <button type="button" wire:click="previousPage" aria-label="Página anterior" @disabled($usuarios->onFirstPage())>‹</button>
-                    @for ($pagina = 1; $pagina <= $usuarios->lastPage(); $pagina++)
-                        <button type="button" wire:click="gotoPage({{ $pagina }})" aria-label="Página {{ $pagina }}" @if ($pagina === $usuarios->currentPage()) aria-current="page" @endif>{{ $pagina }}</button>
-                    @endfor
-                    <button type="button" wire:click="nextPage" aria-label="Página siguiente" @disabled(! $usuarios->hasMorePages())>›</button>
-                </nav>
-            </div>
+            <x-admin.paginacion :paginador="$usuarios" nombre="usuarios" />
         </div>
 
         @if ($aviso)

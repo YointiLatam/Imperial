@@ -20,6 +20,7 @@ Route::post('/logout', [LoginController::class, 'destroy'])->middleware('auth')-
 Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::view('/', 'admin.inicio')->name('inicio');
     Route::view('/perfil', 'admin.perfil')->name('perfil');
+    Route::view('/marcas', 'admin.marcas')->name('marcas');
     Route::view('/productos', 'admin.productos')->name('productos');
     Route::view('/usuarios', 'admin.usuarios')->middleware('superadmin')->name('usuarios');
 });
