@@ -33,7 +33,7 @@
                 </form>
             </li>
         </ul>
-        <span class="panel-user">{{ $usuario->nombre_completo }}</span>
+        <span class="panel-user" x-data x-on:perfil-actualizado.window="$el.textContent = $event.detail.nombre">{{ $usuario->nombre_completo }}</span>
     </nav>
 
     @yield('contenido')

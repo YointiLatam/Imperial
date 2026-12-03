@@ -16,7 +16,7 @@ Route::middleware('guest')->group(function () {
 Route::post('/logout', [LoginController::class, 'destroy'])->middleware('auth')->name('logout');
 
 // Panel. Las rutas solo de superadmin van además con ->middleware('superadmin').
-// Usuarios, productos y perfil todavía son vistas con datos de demostración.
+// Productos todavía es una vista con datos de demostración.
 Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::view('/', 'admin.inicio')->name('inicio');
     Route::view('/perfil', 'admin.perfil')->name('perfil');
