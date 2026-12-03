@@ -70,8 +70,8 @@ sistemas ──<  productos
 
 ## Estado actual
 
-- Ya funcionan con datos reales: login, roles y datos de contacto (`settings`).
-- Todavía usan datos de demostración: el catálogo público (`App\Support\CatalogoDemo` y `resources/data/catalog.json`) y las pantallas de productos y usuarios del panel. Mi perfil muestra al usuario real, pero no guarda cambios.
+- Ya funcionan con datos reales: login, roles, datos de contacto (`settings`) y la gestión de usuarios.
+- Todavía usan datos de demostración: el catálogo público (`App\Support\CatalogoDemo` y `resources/data/catalog.json`) y la pantalla de productos del panel. Mi perfil muestra al usuario real, pero no guarda cambios.
 - Marcas y Configuración aún no existen.
 - El camión 3D del inicio es `public/models/volvo-fmx/volvo.glb` (licencia en la misma carpeta), comprimido con meshopt.
 
