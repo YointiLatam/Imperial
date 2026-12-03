@@ -1,5 +1,5 @@
 @php
-    $soloLectura = ! $usuario->isSuperadmin();
+    $soloLectura = ! $usuario->isAdministrador();
 @endphp
 
 <div class="users-wrapper">

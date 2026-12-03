@@ -29,7 +29,7 @@ class MarcasTest extends TestCase
     {
         $this->get('/admin/marcas')->assertRedirect('/login');
 
-        foreach ([User::factory()->create(), User::factory()->superadmin()->create()] as $usuario) {
+        foreach ([User::factory()->create(), User::factory()->administrador()->create()] as $usuario) {
             $this->actingAs($usuario)->get('/admin/marcas')->assertOk()
                 ->assertSeeLivewire(Marcas::class)
                 ->assertSee(route('admin.marcas'));

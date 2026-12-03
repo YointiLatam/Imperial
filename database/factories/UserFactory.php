@@ -37,10 +37,10 @@ class UserFactory extends Factory
         ];
     }
 
-    public function superadmin(): static
+    public function administrador(): static
     {
         return $this->state(fn (array $attributes) => [
-            'role' => Role::Superadmin,
+            'role' => Role::Administrador,
         ]);
     }
 }

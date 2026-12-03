@@ -16,7 +16,7 @@ class DatabaseSeeder extends Seeder
         $this->call([
             SistemaSeeder::class,
             SettingSeeder::class,
-            SuperadminSeeder::class,
+            AdministradorSeeder::class,
         ]);
 
         if (app()->environment('local')) {

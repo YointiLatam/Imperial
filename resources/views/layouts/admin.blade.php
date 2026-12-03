@@ -13,7 +13,7 @@
         $enlaces = array_filter([
             'admin.inicio' => 'Inicio',
             'admin.perfil' => 'Mi perfil',
-            'admin.usuarios' => $usuario->isSuperadmin() ? 'Usuarios' : null,
+            'admin.usuarios' => $usuario->isAdministrador() ? 'Usuarios' : null,
             'admin.marcas' => 'Marcas',
             'admin.productos' => 'Productos',
         ]);

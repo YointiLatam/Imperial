@@ -22,10 +22,10 @@ class UsuariosTest extends TestCase
         parent::setUp();
 
         $this->withoutVite();
-        $this->admin = User::factory()->superadmin()->create();
+        $this->admin = User::factory()->administrador()->create();
     }
 
-    public function test_only_a_superadmin_can_see_and_use_the_screen(): void
+    public function test_only_an_administrador_can_see_and_use_the_screen(): void
     {
         $this->actingAs($this->admin)->get('/admin/usuarios')->assertOk()->assertSeeLivewire(Usuarios::class);
 
@@ -119,7 +119,7 @@ class UsuariosTest extends TestCase
         $this->assertSoftDeleted($usuario);
     }
 
-    public function test_superadmin_cannot_delete_themself(): void
+    public function test_administrador_cannot_delete_themself(): void
     {
         Livewire::actingAs($this->admin)->test(Usuarios::class)
             ->call('confirmarEliminacion', $this->admin->id)
@@ -128,7 +128,7 @@ class UsuariosTest extends TestCase
         $this->assertNotSoftDeleted($this->admin);
     }
 
-    public function test_superadmin_cannot_change_their_own_role(): void
+    public function test_administrador_cannot_change_their_own_role(): void
     {
         $componente = Livewire::actingAs($this->admin)->test(Usuarios::class)
             ->call('editar', $this->admin->id);
@@ -139,7 +139,7 @@ class UsuariosTest extends TestCase
             ->call('guardar')
             ->assertHasErrors('role');
 
-        $this->assertSame(Role::Superadmin, $this->admin->fresh()->role);
+        $this->assertSame(Role::Administrador, $this->admin->fresh()->role);
     }
 
     public function test_list_is_paginated_and_new_users_open_the_last_page(): void

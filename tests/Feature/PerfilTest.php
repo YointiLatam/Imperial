@@ -23,7 +23,7 @@ class PerfilTest extends TestCase
 
     public function test_both_roles_see_their_profile_with_the_role_read_only(): void
     {
-        foreach ([User::factory()->create(), User::factory()->superadmin()->create()] as $usuario) {
+        foreach ([User::factory()->create(), User::factory()->administrador()->create()] as $usuario) {
             $this->actingAs($usuario)->get('/admin/perfil')->assertOk()
                 ->assertSeeLivewire(Perfil::class)
                 ->assertSee($usuario->role->label());
@@ -53,9 +53,9 @@ class PerfilTest extends TestCase
         $this->assertSame(Role::Trabajador, $trabajador->role);
     }
 
-    public function test_a_superadmin_can_change_all_their_data(): void
+    public function test_an_administrador_can_change_all_their_data(): void
     {
-        $admin = User::factory()->superadmin()->create();
+        $admin = User::factory()->administrador()->create();
 
         Livewire::actingAs($admin)->test(Perfil::class)
             ->set('nombres', 'Nombre Nuevo')

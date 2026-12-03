@@ -8,21 +8,21 @@ class UserPolicy
 {
     public function viewAny(User $actual): bool
     {
-        return $actual->isSuperadmin();
+        return $actual->isAdministrador();
     }
 
     public function create(User $actual): bool
     {
-        return $actual->isSuperadmin();
+        return $actual->isAdministrador();
     }
 
     public function update(User $actual, User $usuario): bool
     {
-        return $actual->isSuperadmin();
+        return $actual->isAdministrador();
     }
 
     public function delete(User $actual, User $usuario): bool
     {
-        return $actual->isSuperadmin() && ! $actual->is($usuario);
+        return $actual->isAdministrador() && ! $actual->is($usuario);
     }
 }

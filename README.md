@@ -21,11 +21,11 @@ Es un único repositorio: no hay API ni frontend separado.
 
 | Rol | Permisos |
 |---|---|
-| `superadmin` | Todo: productos, marcas, **usuarios** y **configuración del sitio** |
+| `administrador` | Todo: productos, marcas, **usuarios** y **configuración del sitio** |
 | `trabajador` | Productos y marcas; editar su propio perfil |
 | Visitante | Ver el inicio y el detalle de producto |
 
-- No hay registro público: los usuarios los crea el superadmin.
+- No hay registro público: los usuarios los crea el administrador.
 - No hay recuperación de contraseña por correo: el login indica escribir a contacto.
 - Los roles se manejan con un enum (`App\Enums\Role`) y Policies (`app/Policies`).
 
@@ -39,8 +39,8 @@ Es un único repositorio: no hay API ni frontend separado.
 **Panel (`/admin`)**
 - Productos: listar, crear, editar, ver, eliminar y compartir el enlace público. Las marcas nuevas se crean desde el mismo formulario.
 - Marcas.
-- Usuarios (solo superadmin).
-- Configuración: contacto y redes (solo superadmin).
+- Usuarios (solo administrador).
+- Configuración: contacto y redes (solo administrador).
 - Mi perfil.
 
 ## Modelo de datos
@@ -83,11 +83,11 @@ sistemas ──<  productos
 /login, /logout
 
 /admin                  Panel (auth)
-/admin/productos        trabajador + superadmin
-/admin/marcas           trabajador + superadmin
+/admin/productos        trabajador + administrador
+/admin/marcas           trabajador + administrador
 /admin/perfil
-/admin/usuarios         solo superadmin
-/admin/configuracion    solo superadmin
+/admin/usuarios         solo administrador
+/admin/configuracion    solo administrador
 ```
 
 ## Estructura de carpetas
@@ -130,14 +130,14 @@ cp .env.example .env          # en Windows: copy .env.example .env
 php artisan key:generate
 ```
 
-Crear la base de datos y ajustar `DB_*` en `.env` según tu MySQL (por defecto: `127.0.0.1:3306`, BD `imperial`, usuario `root` sin contraseña). Completar también `ADMIN_EMAIL` y `ADMIN_PASSWORD`: con esos datos se crea el primer superadmin.
+Crear la base de datos y ajustar `DB_*` en `.env` según tu MySQL (por defecto: `127.0.0.1:3306`, BD `imperial`, usuario `root` sin contraseña). Completar también `ADMIN_EMAIL` y `ADMIN_PASSWORD`: con esos datos se crea el primer administrador.
 
 ```sql
 CREATE DATABASE imperial CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 ```
 
 ```bash
-php artisan migrate --seed    # sistemas, settings, superadmin y (en local) datos de prueba
+php artisan migrate --seed    # sistemas, settings, administrador y (en local) datos de prueba
 php artisan storage:link      # logos e imágenes subidas
 # PHP debe permitir subidas de 5 MB: upload_max_filesize y post_max_size de 6M o más
 npm install
