@@ -14,6 +14,7 @@
             'admin.inicio' => 'Inicio',
             'admin.perfil' => 'Mi perfil',
             'admin.usuarios' => $usuario->isSuperadmin() ? 'Usuarios' : null,
+            'admin.marcas' => 'Marcas',
             'admin.productos' => 'Productos',
         ]);
     @endphp
