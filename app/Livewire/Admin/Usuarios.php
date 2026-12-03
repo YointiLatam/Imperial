@@ -4,6 +4,7 @@ namespace App\Livewire\Admin;
 
 use App\Enums\Role;
 use App\Models\User;
+use App\Rules\UsuarioSinRepetir;
 use Closure;
 use Illuminate\Contracts\View\View;
 use Illuminate\Validation\Rule;
@@ -158,8 +159,8 @@ class Usuarios extends Component
         return [
             'nombres' => ['required', 'string', 'min:3', 'max:100'],
             'apellidos' => ['required', 'string', 'min:3', 'max:100'],
-            'dni' => ['required', 'digits:8', $this->sinRepetir('dni', 'DNI', $usuario)],
-            'email' => ['required', 'email', 'max:255', $this->sinRepetir('email', 'correo', $usuario)],
+            'dni' => ['required', 'digits:8', new UsuarioSinRepetir('dni', 'DNI', $usuario)],
+            'email' => ['required', 'email', 'max:255', new UsuarioSinRepetir('email', 'correo', $usuario)],
             'telefono' => ['required', 'string', 'max:20'],
             'password' => [$usuario->exists ? 'nullable' : 'required', 'string', 'min:8'],
             'role' => [
@@ -172,20 +173,6 @@ class Usuarios extends Component
                 },
             ],
         ];
-    }
-
-    // La base no permite repetir DNI ni correo, tampoco los de usuarios eliminados.
-    private function sinRepetir(string $columna, string $nombre, User $usuario): Closure
-    {
-        return function (string $campo, mixed $valor, Closure $fallar) use ($columna, $nombre, $usuario) {
-            $otro = User::withTrashed()->where($columna, $valor)->whereKeyNot($usuario->id ?? 0)->first();
-
-            if ($otro) {
-                $fallar($otro->trashed()
-                    ? "Este {$nombre} pertenece a un usuario eliminado."
-                    : "Ya existe un usuario con este {$nombre}.");
-            }
-        };
     }
 
     /**
