@@ -1,25 +1,48 @@
-{{-- Layout básico del panel: el estilo final se hace en la tarjeta F6. --}}
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@yield('titulo', 'Panel') - Imperial Parts Import SAC</title>
+    <title>@yield('titulo', 'Panel') — Imperial</title>
+    @fonts
+    @vite(['resources/css/app.css'])
 </head>
-<body>
-    <header>
-        <nav>
-            <a href="{{ route('admin.inicio') }}">Inicio</a>
-            <span>{{ auth()->user()->nombre_completo }}</span>
-            <form method="POST" action="{{ route('logout') }}">
-                @csrf
-                <button type="submit">Cerrar sesión</button>
-            </form>
-        </nav>
-    </header>
+<body class="admin-page">
+    @php
+        $usuario = auth()->user();
+        $enlaces = array_filter([
+            'admin.inicio' => 'Inicio',
+            'admin.perfil' => 'Mi perfil',
+            'admin.usuarios' => $usuario->isSuperadmin() ? 'Usuarios' : null,
+            'admin.productos' => 'Productos',
+        ]);
+    @endphp
 
-    <main>
-        @yield('contenido')
-    </main>
+    <header class="panel-header">
+        <a href="{{ route('admin.inicio') }}"><img src="/images/imperial-logo.png" alt="Imperial Parts Import SAC" width="160" height="53"></a>
+    </header>
+    <nav class="panel-nav" aria-label="Administración">
+        <ul>
+            @foreach ($enlaces as $ruta => $texto)
+                <li><a href="{{ route($ruta) }}" @if (request()->routeIs($ruta)) aria-current="page" @endif>{{ $texto }}</a></li>
+            @endforeach
+            <li>
+                <form method="POST" action="{{ route('logout') }}">
+                    @csrf
+                    <button type="submit">Cerrar sesión</button>
+                </form>
+            </li>
+        </ul>
+        <span class="panel-user">{{ $usuario->nombre_completo }}</span>
+    </nav>
+
+    @yield('contenido')
+
+    <footer class="admin-footer">
+        <span>© Imperial Parts Import SAC. Todos los derechos reservados.</span>
+        <span>Desarrollado por <strong>Yointi Latam</strong></span>
+    </footer>
+
+    @stack('scripts')
 </body>
 </html>
