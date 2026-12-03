@@ -1701,10 +1701,9 @@ em {
 
 /* Footer "Hablemos" */
 .site-footer { background: #fff; color: #001f3f; }
-.site-footer h2 { margin: 0 0 8px; }
-.site-footer p { margin-block: 8px 0; }
-.site-footer > p { margin: 0; }
-.site-footer ul { list-style: none; margin: 0; padding: 0; }
+.site-footer h2, .site-footer p, .site-footer ul { margin: 0; }
+.site-footer h2 { margin-bottom: 8px; }
+.site-footer ul { list-style: none; padding: 0; }
 .site-footer a { color: inherit; }
 
 /* Login */
