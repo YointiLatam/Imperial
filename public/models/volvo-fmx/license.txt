@@ -1,0 +1,13 @@
+Model Information:
+* title:	Volvo FMX Day Cab Chassis Truck 4-axle 2022
+* source:	https://sketchfab.com/3d-models/volvo-fmx-day-cab-chassis-truck-4-axle-2022-7e314e16c92d485f863525e8d8be3cbf
+* author:	Nieve5677 (https://sketchfab.com/niev)
+
+Modifications: simplified and compressed with gltfpack for web use.
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Volvo FMX Day Cab Chassis Truck 4-axle 2022" (https://sketchfab.com/3d-models/volvo-fmx-day-cab-chassis-truck-4-axle-2022-7e314e16c92d485f863525e8d8be3cbf) by Nieve5677 (https://sketchfab.com/niev) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

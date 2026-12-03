@@ -1,0 +1,132 @@
+{
+  "products": [
+    {
+      "id": "IMP-FR-001",
+      "name": "Disco de freno",
+      "brand": "Knorr",
+      "oem": "DEMO-OEM-001",
+      "category": "frenos",
+      "label": "Sistema de frenos",
+      "type": "componente",
+      "description": "Precisión y control en cada frenada",
+      "stock": true,
+      "model": "brake",
+      "application": "Consultar compatibilidad",
+      "system": "Frenos"
+    },
+    {
+      "id": "IMP-SU-002",
+      "name": "Amortiguador de suspensión",
+      "brand": "Sachs",
+      "oem": "DEMO-OEM-002",
+      "category": "suspension",
+      "label": "Suspensión",
+      "type": "componente",
+      "description": "Estabilidad para los caminos más exigentes",
+      "stock": true,
+      "model": "shock",
+      "application": "Consultar compatibilidad",
+      "system": "Suspensión"
+    },
+    {
+      "id": "IMP-MO-003",
+      "name": "Filtro de aire",
+      "brand": "Mann",
+      "oem": "DEMO-OEM-003",
+      "category": "motor",
+      "label": "Motor y filtros",
+      "type": "consumible",
+      "description": "Protección que se siente en el rendimiento",
+      "stock": true,
+      "model": "filter",
+      "application": "Consultar compatibilidad",
+      "system": "Motor y filtración"
+    },
+    {
+      "id": "IMP-MO-004",
+      "name": "Turbocompresor",
+      "brand": "Garrett",
+      "oem": "DEMO-OEM-004",
+      "category": "motor",
+      "label": "Motor y filtros",
+      "type": "componente",
+      "description": "Potencia para seguir más lejos",
+      "stock": true,
+      "model": "turbo",
+      "application": "Consultar compatibilidad",
+      "system": "Motor y filtración"
+    },
+    {
+      "id": "IMP-FR-005",
+      "name": "Disco de embrague",
+      "brand": "Sachs",
+      "oem": "DEMO-OEM-005",
+      "category": "transmision",
+      "label": "Transmisión",
+      "type": "componente",
+      "description": "Una conexión firme con cada kilómetro",
+      "stock": false,
+      "model": "clutch",
+      "application": "Consultar compatibilidad",
+      "system": "Transmisión"
+    },
+    {
+      "id": "IMP-SU-006",
+      "name": "Válvula de suspensión",
+      "brand": "Wabco",
+      "oem": "DEMO-OEM-006",
+      "category": "suspension",
+      "label": "Suspensión",
+      "type": "componente",
+      "description": "Equilibrio y respuesta en todo momento",
+      "stock": true,
+      "model": "valve",
+      "application": "Consultar compatibilidad",
+      "system": "Suspensión"
+    }
+  ],
+  "newProducts": [
+    {
+      "id": "IMP-NV-001",
+      "name": "Cruceta",
+      "brand": "Spicer",
+      "category": "motor",
+      "label": "Cardán · Línea pesada",
+      "type": "componente",
+      "description": "Transmisión de fuerza para tu flota",
+      "stock": true,
+      "model": "universal",
+      "oem": "DEMO-OEM-007",
+      "application": "Consultar compatibilidad",
+      "system": "Motor y filtración"
+    },
+    {
+      "id": "IMP-NV-002",
+      "name": "Tensor",
+      "brand": "INA",
+      "category": "motor",
+      "label": "Motor · Accesorios",
+      "type": "componente",
+      "description": "Tensión y estabilidad en cada recorrido",
+      "stock": false,
+      "model": "tensioner",
+      "oem": "DEMO-OEM-008",
+      "application": "Consultar compatibilidad",
+      "system": "Motor y filtración"
+    },
+    {
+      "id": "IMP-NV-003",
+      "name": "Engranaje",
+      "brand": "CEI",
+      "category": "motor",
+      "label": "Caja de cambios · Transmisión",
+      "type": "componente",
+      "description": "Precisión para el sistema de transmisión",
+      "stock": true,
+      "model": "gear",
+      "oem": "DEMO-OEM-009",
+      "application": "Consultar compatibilidad",
+      "system": "Motor y filtración"
+    }
+  ]
+}

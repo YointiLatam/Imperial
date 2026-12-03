@@ -31,7 +31,7 @@ class AuthTest extends TestCase
             ->assertRedirect('/admin');
 
         $this->assertAuthenticatedAs($user);
-        $this->get('/admin')->assertOk()->assertSee($user->nombre_completo)->assertSee('images/banner.svg');
+        $this->get('/admin')->assertOk()->assertSee($user->nombre_completo)->assertSee('images/admin-welcome-official.jpg');
     }
 
     public function test_wrong_password_shows_an_error(): void

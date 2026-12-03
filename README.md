@@ -68,6 +68,13 @@ sistemas ──<  productos
 - Contacto y redes van en la tabla `settings` y se leen con `App\Support\SiteSettings` (con caché; se limpia al guardar desde el modelo `Setting`).
 - Los textos de "Nosotros" van en `config/imperial.php`, no en la BD.
 
+## Estado actual
+
+- Ya funcionan con datos reales: login, roles y datos de contacto (`settings`).
+- Todavía usan datos de demostración: el catálogo público (`App\Support\CatalogoDemo` y `resources/data/catalog.json`) y las pantallas de productos y usuarios del panel. Mi perfil muestra al usuario real, pero no guarda cambios.
+- Marcas y Configuración aún no existen.
+- El camión 3D del inicio es `public/models/volvo-fmx/volvo.glb` (licencia en la misma carpeta), comprimido con meshopt.
+
 ## Rutas
 
 ```

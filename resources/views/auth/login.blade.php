@@ -1,41 +1,26 @@
-{{-- Vista básica: el estilo final se hace en la tarjeta F5. --}}
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Ingresar - Imperial Parts Import SAC</title>
-</head>
-<body>
-    <h1>Bienvenido</h1>
-
-    <form method="POST" action="{{ route('login') }}" novalidate>
-        @csrf
-
-        <p>
-            <label for="email">Correo</label>
-            <input id="email" type="email" name="email" value="{{ old('email') }}" required autofocus autocomplete="username">
-        </p>
-        @error('email')
-            <p role="alert">{{ $message }}</p>
-        @enderror
-
-        <p>
-            <label for="password">Contraseña</label>
-            <input id="password" type="password" name="password" required autocomplete="current-password">
-        </p>
-        @error('password')
-            <p role="alert">{{ $message }}</p>
-        @enderror
-
-        <p>
-            <label>
-                <input type="checkbox" name="remember" value="1" @checked(old('remember'))>
-                Recordarme
-            </label>
-        </p>
-
-        <button type="submit">Ingresar</button>
-    </form>
-</body>
-</html>
+@extends('layouts.public', ['publicVariant' => 'login'])
+@section('title', 'Ingresar — Imperial Parts Import SAC')
+@section('body-class', 'login-page')
+@section('head')
+    @vite(['resources/css/app.css', 'resources/js/login.js'])
+@endsection
+@section('content')
+@inject('settings', \App\Support\SiteSettings::class)
+<main class="login-main">
+    <section class="login-photo" aria-label="Equipo de Imperial"><img src="/images/team-banner.jpg" alt="Equipo de Imperial junto a un camión de reparto" width="1600" height="893" decoding="async" fetchpriority="high"></section>
+    <section class="login-panel" aria-labelledby="login-title"><div class="login-form-container"><h1 id="login-title">Bienvenido</h1>
+        <form id="login-form" method="POST" action="{{ route('login') }}" novalidate>
+            @csrf
+            <label class="login-label" for="email">Correo electrónico</label><div class="login-input"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg><input id="email" name="email" type="email" placeholder="Tu correo electrónico" autocomplete="username" value="{{ old('email') }}" maxlength="254" aria-describedby="email-error" aria-invalid="{{ $errors->has('email') ? 'true' : 'false' }}" required></div>
+            <p id="email-error" class="login-field-error" aria-live="polite">@error('email'){{ $message }}@enderror</p>
+            <label class="login-label" for="password">Contraseña</label><div class="login-input"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="1"/><path d="M8 10V6a4 4 0 0 1 8 0v4"/></svg><input id="password" name="password" aria-describedby="password-error" aria-invalid="{{ $errors->has('password') ? 'true' : 'false' }}" type="password" placeholder="Tu contraseña" autocomplete="current-password" required><button type="button" id="password-toggle" aria-label="Mostrar contraseña" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+            <p id="password-error" class="login-field-error" aria-live="polite">@error('password'){{ $message }}@enderror</p>
+            <label class="login-remember"><input type="checkbox" name="remember" value="1" @checked(old('remember'))> Recordarme</label>
+            <button class="login-submit" type="submit">Ingresar</button><p id="login-status" class="login-status" role="status" hidden></p>
+        </form>
+        @if ($correo = $settings->get('correo'))
+            <div class="login-support"><p>Si olvidaste tu contraseña, escríbenos a</p><a href="mailto:{{ $correo }}">{{ $correo }}</a></div>
+        @endif
+    </div></section>
+</main>
+@endsection
