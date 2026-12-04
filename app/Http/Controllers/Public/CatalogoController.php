@@ -1,0 +1,35 @@
+<?php
+
+namespace App\Http\Controllers\Public;
+
+use App\Http\Controllers\Controller;
+use App\Models\Marca;
+use App\Models\Producto;
+use Illuminate\View\View;
+
+class CatalogoController extends Controller
+{
+    public function inicio(): View
+    {
+        return view('public.inicio', [
+            'novedades' => Producto::with(['marca', 'sistema'])->latest('id')->limit(3)->get(),
+            'marcas' => Marca::whereNotNull('logo_path')->orderBy('nombre')->get(),
+        ]);
+    }
+
+    public function producto(string $slug): View
+    {
+        $producto = Producto::with(['marca', 'sistema'])->where('slug', $slug)->firstOrFail();
+
+        $similares = Producto::with(['marca', 'sistema'])
+            ->where('sistema_id', $producto->sistema_id)->whereKeyNot($producto->id)
+            ->latest('id')->limit(9)->get()
+            ->map(fn (Producto $similar) => $similar->paraVista());
+
+        return view('public.producto', [
+            'producto' => $producto->paraVista(),
+            'similares' => $similares,
+            'whatsappMensaje' => "Hola, me interesa el producto {$producto->nombre} (código {$producto->codigo})",
+        ]);
+    }
+}

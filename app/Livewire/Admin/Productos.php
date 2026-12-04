@@ -271,16 +271,7 @@ class Productos extends Component
         $texto = trim($this->buscar);
 
         return Producto::query()
-            ->when($texto !== '', function (Builder $consulta) use ($texto) {
-                // % y _ se buscan tal cual, no como comodines.
-                $patron = '%'.addcslashes($texto, '%_\\').'%';
-
-                $consulta->where(function (Builder $grupo) use ($patron) {
-                    foreach (['nombre', 'codigo', 'oem', 'aplicacion'] as $columna) {
-                        $grupo->orWhereRaw("{$columna} like ? escape ?", [$patron, '\\']);
-                    }
-                });
-            })
+            ->when($texto !== '', fn (Builder $consulta) => $consulta->conTexto($texto, ['nombre', 'codigo', 'oem', 'aplicacion']))
             ->when($this->sistema !== '', fn (Builder $consulta) => $consulta->where('sistema_id', (int) $this->sistema))
             ->when($this->marca !== '', fn (Builder $consulta) => $consulta->where('marca_id', (int) $this->marca))
             ->when($this->existencias === 'con', fn (Builder $consulta) => $consulta->where('stock', '>', 0))

@@ -17,6 +17,7 @@ class DatabaseSeeder extends Seeder
             SistemaSeeder::class,
             SettingSeeder::class,
             AdministradorSeeder::class,
+            MarcaSeeder::class,
         ]);
 
         if (app()->environment('local')) {
