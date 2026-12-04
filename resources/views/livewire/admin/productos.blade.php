@@ -1,10 +1,53 @@
-<div class="users-wrapper">
+<div class="users-wrapper"
+     x-data="{
+        enlace: '',
+        async copiar(url) {
+            try {
+                await navigator.clipboard.writeText(url);
+                this.enlace = 'Enlace copiado';
+            } catch {
+                this.enlace = 'No se pudo copiar. Enlace: ' + url;
+            }
+        },
+     }">
     <main class="users-main">
         <p class="profile-breadcrumb"><a href="{{ route('admin.inicio') }}">Inicio</a> / Productos</p>
 
         <div class="users-heading">
             <h1>Productos</h1>
             <button class="profile-save" type="button" wire:click="registrar">＋ Registrar producto</button>
+        </div>
+
+        <div class="products-filters" role="search" aria-label="Filtrar productos">
+            <label class="products-search">Buscar
+                <input wire:model.live.debounce.300ms="buscar" name="buscar" type="search" placeholder="Nombre, código, OEM o aplicación" autocomplete="off">
+            </label>
+            <label>Sistema
+                <select wire:model.live="sistema" name="sistema">
+                    <option value="">Todos</option>
+                    @foreach ($sistemas as $opcion)
+                        <option value="{{ $opcion->id }}">{{ $opcion->nombre }}</option>
+                    @endforeach
+                </select>
+            </label>
+            <label>Marca
+                <select wire:model.live="marca" name="marca">
+                    <option value="">Todas</option>
+                    @foreach ($marcas as $opcion)
+                        <option value="{{ $opcion->id }}">{{ $opcion->nombre }}</option>
+                    @endforeach
+                </select>
+            </label>
+            <label>Stock
+                <select wire:model.live="existencias" name="existencias">
+                    <option value="">Todos</option>
+                    <option value="con">Con stock</option>
+                    <option value="sin">Sin stock</option>
+                </select>
+            </label>
+            @if ($hayFiltros)
+                <button type="button" class="profile-secondary" wire:click="limpiarFiltros">Limpiar filtros</button>
+            @endif
         </div>
 
         <div class="users-table-card">
@@ -40,6 +83,12 @@
                                     @endif
                                 </td>
                                 <td class="user-actions">
+                                    <button type="button" class="user-action" wire:click="ver({{ $producto->id }})" title="Ver" aria-label="Ver {{ $producto->nombre }}">
+                                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+                                    </button>
+                                    <button type="button" class="user-action" data-enlace="{{ route('catalogo.producto', $producto->slug) }}" x-on:click="copiar($el.dataset.enlace)" title="Compartir" aria-label="Compartir {{ $producto->nombre }}">
+                                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7M21 3 10 14M10 5H4v16h16v-6"/></svg>
+                                    </button>
                                     <button type="button" class="user-action user-action-edit" wire:click="editar({{ $producto->id }})" title="Editar" aria-label="Editar {{ $producto->nombre }}">
                                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5 4 4M4 20l5-1L21 7a2.8 2.8 0 0 0-4-4L5 15Z"/></svg>
                                     </button>
@@ -49,18 +98,21 @@
                                 </td>
                             </tr>
                         @empty
-                            <tr><td colspan="13">Todavía no hay productos registrados.</td></tr>
+                            <tr><td colspan="13">{{ $hayFiltros ? 'Ningún producto coincide con la búsqueda.' : 'Todavía no hay productos registrados.' }}</td></tr>
                         @endforelse
                     </tbody>
                 </table>
             </div>
 
-            <x-admin.paginacion :paginador="$productos" nombre="productos" />
+            <x-admin.paginacion :paginador="$productos" nombre="productos" :vacio="$hayFiltros ? 'Sin resultados' : null" />
         </div>
 
         @if ($aviso)
             <p id="users-status" role="status">{{ $aviso }}</p>
         @endif
+
+        <p class="share-notice" role="status" x-show="enlace" x-text="enlace" x-cloak
+           x-effect="if (enlace === 'Enlace copiado') setTimeout(() => enlace = '', 3000)"></p>
     </main>
 
     @if ($formularioAbierto)
@@ -177,6 +229,16 @@
                     <button class="profile-save" type="submit" wire:loading.attr="disabled" wire:target="guardarMarca,marcaLogo">Guardar marca</button>
                 </div>
             </form>
+        </dialog>
+    @endif
+
+    @if ($enVista)
+        <dialog class="user-dialog product-preview-dialog" wire:key="ver-producto-{{ $enVista->id }}" wire:ignore.self x-data x-init="$el.showModal()" x-on:cancel.prevent="$wire.cerrar()" aria-labelledby="preview-product-title">
+            <button type="button" class="user-dialog-close" wire:click="cerrar" aria-label="Cerrar detalle">×</button>
+            <div class="user-dialog-heading">
+                <h2 id="preview-product-title">{{ $enVista->nombre }}</h2>
+            </div>
+            <x-producto-ficha :producto="$enVista->paraVista()" />
         </dialog>
     @endif
 
