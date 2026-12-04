@@ -1,11 +1,11 @@
-@props(['paginador', 'nombre'])
+@props(['paginador', 'nombre', 'vacio' => null])
 
 <div class="users-table-footer">
     <p id="users-count" role="status">
         @if ($paginador->total())
             Mostrando {{ $paginador->firstItem() }}–{{ $paginador->lastItem() }} de {{ $paginador->total() }} {{ $nombre }}
         @else
-            No hay {{ $nombre }} registrados
+            {{ $vacio ?? "No hay {$nombre} registrados" }}
         @endif
     </p>
     <nav id="users-pagination" aria-label="Páginas de {{ $nombre }}">

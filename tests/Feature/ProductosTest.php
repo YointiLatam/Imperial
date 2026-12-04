@@ -196,6 +196,109 @@ class ProductosTest extends TestCase
         $this->formularioCompleto()->call('guardar')->assertSet('paginators.page', 2);
     }
 
+    public function test_search_matches_name_code_oem_and_application(): void
+    {
+        $buscado = Producto::factory()->create([
+            'nombre' => 'Secador de aire', 'codigo' => 'SEC-900', 'oem' => 'OEM-4324', 'aplicacion' => 'Volvo FH',
+        ]);
+        $otro = Producto::factory()->create([
+            'nombre' => 'Cruceta', 'codigo' => 'CRU-100', 'oem' => 'OEM-1111', 'aplicacion' => 'Scania P',
+        ]);
+
+        foreach (['secador', 'SEC-900', 'OEM-4324', 'volvo'] as $texto) {
+            $this->componente()->set('buscar', $texto)
+                ->assertSee($buscado->codigo)
+                ->assertDontSee($otro->codigo);
+        }
+    }
+
+    public function test_wildcards_are_searched_literally(): void
+    {
+        Producto::factory()->create(['codigo' => 'ABC100']);
+        $literal = Producto::factory()->create(['codigo' => 'ABC_100']);
+
+        $this->componente()->set('buscar', 'C_1')->assertSee($literal->codigo)->assertDontSee('ABC100');
+        $this->componente()->set('buscar', '%')->assertSee('Ningún producto coincide con la búsqueda.');
+    }
+
+    public function test_filters_are_combined(): void
+    {
+        $marca = Marca::factory()->create();
+        $sistema = Sistema::factory()->create();
+        $base = ['marca_id' => $marca->id, 'sistema_id' => $sistema->id];
+
+        Producto::factory()->create($base + ['codigo' => 'CON-STOCK', 'stock' => 3]);
+        Producto::factory()->create($base + ['codigo' => 'SIN-STOCK', 'stock' => 0]);
+        Producto::factory()->create(['codigo' => 'OTRA-MARCA', 'sistema_id' => $sistema->id, 'stock' => 3]);
+
+        $this->componente()
+            ->set('marca', (string) $marca->id)
+            ->set('sistema', (string) $sistema->id)
+            ->set('existencias', 'con')
+            ->assertSee('CON-STOCK')->assertDontSee('SIN-STOCK')->assertDontSee('OTRA-MARCA')
+            ->set('existencias', 'sin')
+            ->assertSee('SIN-STOCK')->assertDontSee('CON-STOCK')
+            ->call('limpiarFiltros')
+            ->assertSee('OTRA-MARCA')->assertSee('CON-STOCK');
+    }
+
+    public function test_filters_come_from_the_url_and_reset_the_page(): void
+    {
+        Producto::factory()->count(8)->create(['stock' => 1]);
+        Producto::factory()->create(['codigo' => 'AGOTADO-1', 'stock' => 0]);
+
+        Livewire::actingAs($this->usuario)->withQueryParams(['stock' => 'sin', 'buscar' => 'AGOTADO'])
+            ->test(Productos::class)
+            ->assertSet('existencias', 'sin')
+            ->assertSet('buscar', 'AGOTADO')
+            ->assertSee('AGOTADO-1');
+
+        $this->componente()->call('gotoPage', 2)->set('existencias', 'con')->assertSet('paginators.page', 1);
+    }
+
+    public function test_a_new_product_is_not_hidden_by_the_filters(): void
+    {
+        $this->formularioCompleto()->set('buscar', 'nada')->call('guardar')
+            ->assertSet('buscar', '')
+            ->assertSee('IMP-001');
+    }
+
+    public function test_view_shows_a_preview_without_price(): void
+    {
+        $producto = $this->productoConImagen(['descripcion' => 'Descripción de la pieza', 'precio' => 987.65]);
+
+        $this->componente()->call('ver', $producto->id)
+            ->assertSeeHtml('public-product-layout')
+            ->assertSee('Descripción de la pieza');
+
+        $this->get('/catalogo/'.$producto->slug)->assertDontSee('987.65');
+    }
+
+    public function test_the_shared_link_opens_the_public_detail(): void
+    {
+        $sistema = Sistema::factory()->create();
+        $producto = $this->productoConImagen(['nombre' => 'Amortiguador trasero', 'sistema_id' => $sistema->id]);
+        Producto::factory()->create(['nombre' => 'Muelle similar', 'sistema_id' => $sistema->id]);
+        Producto::factory()->create(['nombre' => 'Pieza ajena']);
+        $enlace = route('catalogo.producto', $producto->slug);
+
+        $this->componente()->assertSee('data-enlace="'.$enlace.'"', false);
+
+        $this->get($enlace)->assertOk()
+            ->assertSee('Amortiguador trasero')
+            ->assertSee($producto->imagen_url, false)
+            ->assertSee('Muelle similar')
+            ->assertDontSee('Pieza ajena');
+    }
+
+    public function test_a_deleted_product_has_no_public_detail(): void
+    {
+        $producto = Producto::factory()->create();
+        $producto->delete();
+
+        $this->get('/catalogo/'.$producto->slug)->assertNotFound();
+    }
+
     private function componente(): Testable
     {
         return Livewire::actingAs($this->usuario)->test(Productos::class);

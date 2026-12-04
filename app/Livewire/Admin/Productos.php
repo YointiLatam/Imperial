@@ -7,9 +7,11 @@ use App\Models\Marca;
 use App\Models\Producto;
 use App\Models\Sistema;
 use Illuminate\Contracts\View\View;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 use Livewire\Attributes\Locked;
+use Livewire\Attributes\Url;
 use Livewire\Component;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 use Livewire\WithFileUploads;
@@ -23,6 +25,21 @@ class Productos extends Component
 
     private const CAMPOS = ['nombre', 'marca_id', 'sistema_id', 'codigo', 'oem', 'precio', 'stock', 'descripcion', 'aplicacion'];
 
+    private const FILTROS = ['buscar', 'sistema', 'marca', 'existencias'];
+
+    #[Url(as: 'buscar', except: '')]
+    public string $buscar = '';
+
+    #[Url(except: '')]
+    public string $sistema = '';
+
+    #[Url(except: '')]
+    public string $marca = '';
+
+    // '' todos, 'con' con stock, 'sin' sin stock.
+    #[Url(as: 'stock', except: '')]
+    public string $existencias = '';
+
     public bool $formularioAbierto = false;
 
     public bool $marcaAbierta = false;
@@ -32,6 +49,9 @@ class Productos extends Component
 
     #[Locked]
     public ?int $eliminarId = null;
+
+    #[Locked]
+    public ?int $verId = null;
 
     public string $nombre = '';
 
@@ -60,6 +80,27 @@ class Productos extends Component
     public $marcaLogo = null;
 
     public ?string $aviso = null;
+
+    public function updated(string $propiedad): void
+    {
+        if (in_array($propiedad, self::FILTROS, true)) {
+            $this->resetPage();
+        }
+    }
+
+    public function limpiarFiltros(): void
+    {
+        $this->reset(self::FILTROS);
+        $this->resetPage();
+    }
+
+    public function ver(int $id): void
+    {
+        $producto = Producto::findOrFail($id);
+
+        $this->limpiar();
+        $this->verId = $producto->id;
+    }
 
     public function registrar(): void
     {
@@ -140,6 +181,8 @@ class Productos extends Component
 
         if ($nuevo) {
             // El listado va por orden de registro: el nuevo queda en la última página.
+            // Sin filtros, para que no quede oculto.
+            $this->reset(self::FILTROS);
             $this->setPage((int) ceil(Producto::count() / self::POR_PAGINA));
         }
     }
@@ -201,7 +244,7 @@ class Productos extends Component
 
     public function render(): View
     {
-        $consulta = fn () => Producto::with(['marca', 'sistema'])->orderBy('id')->paginate(self::POR_PAGINA);
+        $consulta = fn () => $this->filtrados()->with(['marca', 'sistema'])->orderBy('id')->paginate(self::POR_PAGINA);
         $productos = $consulta();
 
         if ($productos->isEmpty() && $productos->currentPage() > 1) {
@@ -211,16 +254,42 @@ class Productos extends Component
 
         return view('livewire.admin.productos', [
             'productos' => $productos,
-            'marcas' => $this->formularioAbierto ? Marca::orderBy('nombre')->get() : collect(),
-            'sistemas' => $this->formularioAbierto ? Sistema::orderBy('nombre')->get() : collect(),
+            'marcas' => Marca::orderBy('nombre')->get(),
+            'sistemas' => Sistema::orderBy('nombre')->get(),
+            'hayFiltros' => collect($this->only(self::FILTROS))->filter(fn (string $valor) => $valor !== '')->isNotEmpty(),
+            'enVista' => $this->verId ? Producto::with(['marca', 'sistema'])->find($this->verId) : null,
             'enEdicion' => $this->productoId ? Producto::find($this->productoId) : null,
             'aEliminar' => $this->eliminarId ? Producto::find($this->eliminarId) : null,
         ]);
     }
 
+    /**
+     * @return Builder<Producto>
+     */
+    private function filtrados(): Builder
+    {
+        $texto = trim($this->buscar);
+
+        return Producto::query()
+            ->when($texto !== '', function (Builder $consulta) use ($texto) {
+                // % y _ se buscan tal cual, no como comodines.
+                $patron = '%'.addcslashes($texto, '%_\\').'%';
+
+                $consulta->where(function (Builder $grupo) use ($patron) {
+                    foreach (['nombre', 'codigo', 'oem', 'aplicacion'] as $columna) {
+                        $grupo->orWhereRaw("{$columna} like ? escape ?", [$patron, '\\']);
+                    }
+                });
+            })
+            ->when($this->sistema !== '', fn (Builder $consulta) => $consulta->where('sistema_id', (int) $this->sistema))
+            ->when($this->marca !== '', fn (Builder $consulta) => $consulta->where('marca_id', (int) $this->marca))
+            ->when($this->existencias === 'con', fn (Builder $consulta) => $consulta->where('stock', '>', 0))
+            ->when($this->existencias === 'sin', fn (Builder $consulta) => $consulta->where('stock', 0));
+    }
+
     private function limpiar(): void
     {
-        $this->reset([...self::CAMPOS, 'productoId', 'eliminarId', 'imagen', 'aviso']);
+        $this->reset([...self::CAMPOS, 'productoId', 'eliminarId', 'verId', 'imagen', 'aviso']);
         $this->cerrarMarca();
         $this->resetValidation();
     }

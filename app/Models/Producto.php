@@ -63,6 +63,27 @@ class Producto extends Model
     }
 
     /**
+     * Datos que usan la tarjeta y la ficha pública. El precio no sale del panel.
+     *
+     * @return array<string, mixed>
+     */
+    public function paraVista(): array
+    {
+        return [
+            'id' => $this->codigo,
+            'slug' => $this->slug,
+            'name' => $this->nombre,
+            'brand' => $this->marca->nombre,
+            'system' => $this->sistema->nombre,
+            'stock' => $this->en_stock,
+            'oem' => $this->oem,
+            'description' => $this->descripcion,
+            'application' => $this->aplicacion,
+            'image' => $this->imagen_url,
+        ];
+    }
+
+    /**
      * @return array<string, string>
      */
     protected function casts(): array

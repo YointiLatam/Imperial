@@ -35,13 +35,14 @@ function mostrar(nueva) {
     nav.replaceChildren(flecha(-1), puntos, flecha(1));
 }
 
-mostrar(0);
+// Sin productos similares la sección no se muestra.
+if (nav) mostrar(0);
 
 // Deslizar en pantallas táctiles.
 const lista = document.querySelector('#similar-products');
 let inicioX = null;
-lista.addEventListener('touchstart', (e) => { inicioX = e.touches[0].clientX; }, { passive: true });
-lista.addEventListener('touchend', (e) => {
+lista?.addEventListener('touchstart', (e) => { inicioX = e.touches[0].clientX; }, { passive: true });
+lista?.addEventListener('touchend', (e) => {
     if (inicioX === null) return;
     const delta = e.changedTouches[0].clientX - inicioX;
     inicioX = null;
