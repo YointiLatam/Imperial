@@ -1730,3 +1730,15 @@ em {
 .ficha-whatsapp-link img { width: 22px; height: 22px; filter: brightness(0) invert(1); }
 .ficha-whatsapp p { margin: 8px 0 0; font-size: 13px; color: #64748b; }
 @media (max-width: 760px) { .ficha-whatsapp-link { width: 100%; justify-content: center; } }
+/* El login ocupa el alto que sobre, para que no quede un hueco bajo el footer. */
+body.login-page { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; }
+.login-page .login-main { flex: 1 0 auto; }
+@media (min-width: 1500px) and (min-height: 900px) {
+    .login-page .login-form-container { width: 100%; max-width: 540px; }
+    .login-page .login-panel h1 { font-size: 72px; margin-bottom: 30px; }
+    .login-page .login-label { font-size: 16px; }
+    .login-page .login-input { height: 58px; }
+    .login-page .login-input input { font-size: 17px; }
+    .login-page .login-submit { padding: 17px 20px; font-size: 19px; }
+    .login-page .login-support { font-size: 15px; }
+}
