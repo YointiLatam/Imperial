@@ -70,8 +70,7 @@ sistemas ──<  productos
 
 ## Estado actual
 
-- Ya funcionan con datos reales: login, roles, datos de contacto (`settings`), la gestión de usuarios, Mi perfil, las marcas, los productos del panel (con buscador y filtros) y el detalle público de los productos registrados.
-- Todavía usan datos de demostración: el catálogo público (`App\Support\CatalogoDemo` y `resources/data/catalog.json`).
+- Ya funcionan con datos reales: login, roles, datos de contacto (`settings`), la gestión de usuarios, Mi perfil, las marcas, los productos del panel (con buscador y filtros), el catálogo público, las novedades y el detalle de producto.
 - Configuración aún no existe.
 - El camión 3D del inicio es `public/models/volvo-fmx/volvo.glb` (licencia en la misma carpeta), comprimido con meshopt.
 
@@ -137,7 +136,7 @@ CREATE DATABASE imperial CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 ```
 
 ```bash
-php artisan migrate --seed    # sistemas, settings, administrador y (en local) datos de prueba
+php artisan migrate --seed    # sistemas, settings, administrador, marcas iniciales y (en local) datos de prueba
 php artisan storage:link      # logos e imágenes subidas
 # PHP debe permitir subidas de 5 MB: upload_max_filesize y post_max_size de 6M o más
 npm install

@@ -4,6 +4,8 @@ namespace App\Models;
 
 use Database\Factories\ProductoFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Scope;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -60,6 +62,30 @@ class Producto extends Model
     protected function imagenUrl(): Attribute
     {
         return Attribute::get(fn () => $this->imagen_path ? Storage::disk('public')->url($this->imagen_path) : null);
+    }
+
+    // % y _ se buscan tal cual, no como comodines.
+    public static function patron(string $texto): string
+    {
+        return '%'.addcslashes($texto, '%_\\').'%';
+    }
+
+    /**
+     * Productos que contienen el texto en alguna de las columnas.
+     *
+     * @param  Builder<Producto>  $consulta
+     * @param  array<int, string>  $columnas
+     */
+    #[Scope]
+    protected function conTexto(Builder $consulta, string $texto, array $columnas): void
+    {
+        $patron = static::patron($texto);
+
+        $consulta->where(function (Builder $grupo) use ($patron, $columnas) {
+            foreach ($columnas as $columna) {
+                $grupo->orWhereRaw("{$columna} like ? escape ?", [$patron, '\\']);
+            }
+        });
     }
 
     /**

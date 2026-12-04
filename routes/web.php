@@ -1,12 +1,11 @@
 <?php
 
 use App\Http\Controllers\Auth\LoginController;
-use App\Http\Controllers\Public\CatalogoDemoController;
+use App\Http\Controllers\Public\CatalogoController;
 use Illuminate\Support\Facades\Route;
 
-// Catálogo de demostración hasta conectar los productos reales (B8 y B9).
-Route::get('/', [CatalogoDemoController::class, 'inicio'])->name('inicio');
-Route::get('/catalogo/{slug}', [CatalogoDemoController::class, 'producto'])->name('catalogo.producto');
+Route::get('/', [CatalogoController::class, 'inicio'])->name('inicio');
+Route::get('/catalogo/{slug}', [CatalogoController::class, 'producto'])->name('catalogo.producto');
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [LoginController::class, 'create'])->name('login');

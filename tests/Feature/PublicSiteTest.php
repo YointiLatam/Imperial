@@ -2,11 +2,13 @@
 
 namespace Tests\Feature;
 
+use App\Models\Producto;
 use App\Models\Setting;
 use App\Models\User;
-use App\Support\CatalogoDemo;
+use Database\Seeders\MarcaSeeder;
 use Database\Seeders\SettingSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class PublicSiteTest extends TestCase
@@ -18,11 +20,15 @@ class PublicSiteTest extends TestCase
         parent::setUp();
 
         $this->withoutVite();
+        Storage::fake('public');
         $this->seed(SettingSeeder::class);
     }
 
     public function test_home_follows_the_mockup_and_the_menu_targets_exist(): void
     {
+        Producto::factory()->create();
+        $this->seed(MarcaSeeder::class);
+
         $response = $this->get('/')->assertOk()
             ->assertSeeInOrder([
                 'Repuestos que mantienen tu flota en ruta.', 'Encuentra tu repuesto', 'Novedades para tu flota',
@@ -61,13 +67,14 @@ class PublicSiteTest extends TestCase
     public function test_product_detail_shows_similar_products_without_price(): void
     {
         $this->setting('whatsapp', '51987654321');
-        $producto = CatalogoDemo::productos()->first();
+        $producto = Producto::factory()->create();
+        Producto::factory()->create(['sistema_id' => $producto->sistema_id]);
 
-        $this->get('/catalogo/'.CatalogoDemo::slug($producto))->assertOk()
-            ->assertSee($producto['name'])
-            ->assertSee($producto['id'])
+        $this->get('/catalogo/'.$producto->slug)->assertOk()
+            ->assertSee($producto->nombre)
+            ->assertSee($producto->codigo)
             ->assertSee('Productos similares')
-            ->assertSee(rawurlencode("(código {$producto['id']})"), false)
+            ->assertSee(rawurlencode("(código {$producto->codigo})"), false)
             ->assertDontSee('Precio');
     }
 

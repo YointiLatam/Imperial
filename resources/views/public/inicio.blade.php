@@ -19,46 +19,33 @@
     </section>
     <section id="catalogo" class="catalogue" aria-labelledby="catalogue-title">
         <div class="catalogue-heading"><h2 id="catalogue-title">Encuentra tu repuesto</h2></div>
-        <form class="catalogue-filters" id="catalogue-filters" role="search" aria-label="Filtrar catálogo">
-            <label class="search-field"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span class="sr-only">Buscar producto</span><input type="search" id="product-search" placeholder="Buscar por pieza o referencia" autocomplete="off"></label>
-            <label class="select-field"><span>Sistema</span><select id="system-filter"><option value="all">Todos los sistemas</option><option value="frenos">Frenos</option><option value="suspension">Suspensión</option><option value="motor">Motor y filtración</option><option value="transmision">Transmisión</option></select></label>
-            <label class="select-field"><span>Marca</span><select id="brand-filter"><option value="all">Todas las marcas</option></select></label>
-            <label class="select-field"><span>OEM</span><input type="text" id="oem-filter" placeholder="Escribe una referencia OEM" autocomplete="off" maxlength="80"></label>
-        </form>
-        <div class="catalogue-meta"><p id="results-count" role="status" aria-live="polite">{{ $productos->count() }} productos</p></div>
-        <div id="product-grid" class="product-grid">
-            @foreach ($productos->take(6) as $product)
-                <x-producto-card :producto="$product" />
-            @endforeach
-        </div>
-        @foreach ($productos as $product)
-            <template data-product-template="{{ $product['id'] }}"><x-producto-card :producto="$product" /></template>
-        @endforeach
-        <div id="empty-state" class="empty-state" hidden><h3>No hay coincidencias</h3><p>Prueba con otro nombre o cambia los filtros.</p><button id="reset-filters" type="button" class="text-button">Limpiar filtros</button></div>
-        <nav class="catalogue-pagination" id="catalogue-pagination" aria-label="Páginas del catálogo"></nav>
-        <h2 class="novelties-title">Novedades para tu flota</h2>
-        <div class="product-grid">
-            @foreach ($novedades as $product)
-                <x-producto-card :producto="$product" />
-            @endforeach
-        </div>
+        <livewire:public.catalogo />
+        @if ($novedades->isNotEmpty())
+            <h2 class="novelties-title">Novedades para tu flota</h2>
+            <div class="product-grid">
+                @foreach ($novedades as $producto)
+                    <x-producto-card :producto="$producto->paraVista()" />
+                @endforeach
+            </div>
+        @endif
     </section>
 
     <section class="team-banner" aria-label="Equipo de Imperial Parts Import SAC">
         <img src="/images/team-banner.jpg" alt="Equipo de Imperial junto a un camión de reparto con la identidad de la empresa" width="1600" height="893" loading="lazy" decoding="async">
     </section>
-    <section id="marcas" class="brands-section" aria-labelledby="brands-title">
-        <div class="brands-heading" data-reveal><h2 id="brands-title">Marcas para cada ruta</h2></div>
-        {{-- Marcas del mockup; B8 usará las de la base de datos. --}}
-        <div class="brand-roster">
-            <img src="/images/brands/wabco.svg" alt="WABCO" width="180" height="70" loading="lazy">
-            <img src="/images/brands/valeo.svg" alt="Valeo" width="180" height="70" loading="lazy">
-            <img src="/images/brands/dayco.png" alt="Dayco" width="180" height="70" loading="lazy">
-            <img src="/images/brands/ttt-auto.svg" alt="TTT-auto" width="180" height="70" loading="lazy">
-            <img src="/images/brands/optibelt.svg" alt="optibelt" width="180" height="70" loading="lazy">
-            <img src="/images/brands/gates.png" alt="Gates" width="180" height="70" loading="lazy">
-        </div>
-    </section>
+    @if ($marcas->isNotEmpty())
+        <section id="marcas" class="brands-section" aria-labelledby="brands-title">
+            <div class="brands-heading" data-reveal><h2 id="brands-title">Marcas para cada ruta</h2></div>
+            <div class="brand-roster">
+                @foreach ($marcas as $marca)
+                    <img src="{{ $marca->logo_url }}" alt="{{ $marca->nombre }}" width="180" height="70" loading="lazy">
+                @endforeach
+            </div>
+        </section>
+    @else
+        {{-- El menú y el desplazamiento usan esta sección aunque no haya marcas. --}}
+        <section id="marcas"></section>
+    @endif
 <section id="sistemas" class="systems-section" aria-labelledby="systems-title"><div class="systems-heading" data-reveal><h2 id="systems-title">Repuestos por sistema</h2></div><div class="system-panels" data-reveal><article class="system-panel"><img src="/images/catalog/placeholder.svg" alt="Repuesto de frenos" width="700" height="700" loading="lazy" decoding="async"><span class="system-number" aria-hidden="true">01</span><h3 class="system-label">Frenos</h3><button class="system-toggle" type="button" aria-expanded="false" aria-controls="system-detail-1" aria-label="Ver marcas y repuestos de Frenos"></button><div class="system-detail" id="system-detail-1" hidden><span class="system-detail-kicker">REPUESTOS POR SISTEMA</span><h4>Frenos</h4><dl><div><dt>WABCO</dt><dd>Compresoras, secadores de aire, válvulas de pedal de freno, válvulas relé y válvulas de 4 vías</dd></div><div><dt>Knorr Bremse</dt><dd>Compresoras y moduladores de aire</dd></div><div><dt>Yumak</dt><dd>Compresoras de aire</dd></div><div><dt>Quinelato</dt></div></dl></div></article><article class="system-panel"><img src="/images/catalog/placeholder.svg" alt="Repuesto de suspensión y dirección" width="700" height="700" loading="lazy" decoding="async"><span class="system-number" aria-hidden="true">02</span><h3 class="system-label">Suspensión y dirección</h3><button class="system-toggle" type="button" aria-expanded="false" aria-controls="system-detail-2" aria-label="Ver marcas y repuestos de Suspensión y dirección"></button><div class="system-detail" id="system-detail-2" hidden><span class="system-detail-kicker">REPUESTOS POR SISTEMA</span><h4>Suspensión y dirección</h4><dl><div><dt>SABO</dt><dd>Bolsas de aire</dd></div><div><dt>SEM</dt><dd>Amortiguadores de cabina y de suspensión</dd></div><div><dt>R&G Automotives</dt></div></dl></div></article><article class="system-panel"><img src="/images/catalog/placeholder.svg" alt="Repuesto de refrigeración" width="700" height="700" loading="lazy" decoding="async"><span class="system-number" aria-hidden="true">03</span><h3 class="system-label">Refrigeración</h3><button class="system-toggle" type="button" aria-expanded="false" aria-controls="system-detail-3" aria-label="Ver marcas y repuestos de Refrigeración"></button><div class="system-detail" id="system-detail-3" hidden><span class="system-detail-kicker">REPUESTOS POR SISTEMA</span><h4>Refrigeración</h4><dl><div><dt>BEHR</dt><dd>Radiadores e intercooler</dd></div><div><dt>Modine</dt><dd>Enfriadores de caja y de motor</dd></div></dl></div></article><article class="system-panel"><img src="/images/catalog/placeholder.svg" alt="Repuesto de transmisión" width="700" height="700" loading="lazy" decoding="async"><span class="system-number" aria-hidden="true">04</span><h3 class="system-label">Transmisión</h3><button class="system-toggle" type="button" aria-expanded="false" aria-controls="system-detail-4" aria-label="Ver marcas y repuestos de Transmisión"></button><div class="system-detail" id="system-detail-4" hidden><span class="system-detail-kicker">REPUESTOS POR SISTEMA</span><h4>Transmisión</h4><dl><div><dt>Euroricambi</dt><dd>Engranajes, sincronizadores y piñones</dd></div></dl></div></article><article class="system-panel"><img src="/images/catalog/placeholder.svg" alt="Repuesto de embrague" width="700" height="700" loading="lazy" decoding="async"><span class="system-number" aria-hidden="true">05</span><h3 class="system-label">Embrague</h3><button class="system-toggle" type="button" aria-expanded="false" aria-controls="system-detail-5" aria-label="Ver marcas y repuestos de Embrague"></button><div class="system-detail" id="system-detail-5" hidden><span class="system-detail-kicker">REPUESTOS POR SISTEMA</span><h4>Embrague</h4><dl><div><dt>Kongsberg</dt><dd>Servo de embrague y reparos de servo de embrague</dd></div><div><dt>Valeo</dt><dd>Servo de embrague y kit de embrague</dd></div></dl></div></article><article class="system-panel"><img src="/images/catalog/placeholder.svg" alt="Repuesto de filtración" width="700" height="700" loading="lazy" decoding="async"><span class="system-number" aria-hidden="true">06</span><h3 class="system-label">Filtración</h3><button class="system-toggle" type="button" aria-expanded="false" aria-controls="system-detail-6" aria-label="Ver marcas y repuestos de Filtración"></button><div class="system-detail" id="system-detail-6" hidden><span class="system-detail-kicker">REPUESTOS POR SISTEMA</span><h4>Filtración</h4><dl><div><dt>Donaldson</dt><dd>Filtros de aire y combustible, separadores de líquidos, filtros de caja y corona, y filtros de urea</dd></div></dl></div></article><article class="system-panel"><img src="/images/catalog/placeholder.svg" alt="Repuesto de cubos y ruedas" width="700" height="700" loading="lazy" decoding="async"><span class="system-number" aria-hidden="true">07</span><h3 class="system-label">Cubos y ruedas</h3><button class="system-toggle" type="button" aria-expanded="false" aria-controls="system-detail-7" aria-label="Ver marcas y repuestos de Cubos y ruedas"></button><div class="system-detail" id="system-detail-7" hidden><span class="system-detail-kicker">REPUESTOS POR SISTEMA</span><h4>Cubos y ruedas</h4><dl><div><dt>FAG</dt><dd>Rodamientos de rueda</dd></div><div><dt>KACO</dt><dd>Retenes de rueda</dd></div></dl></div></article></div></section>
     <section id="nosotros" class="about-section" aria-labelledby="about-title">
         <div class="about-content">
