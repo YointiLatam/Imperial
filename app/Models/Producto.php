@@ -100,6 +100,7 @@ class Producto extends Model
             'slug' => $this->slug,
             'name' => $this->nombre,
             'brand' => $this->marca->nombre,
+            'brandLogo' => $this->marca->logo_url,
             'system' => $this->sistema->nombre,
             'stock' => $this->en_stock,
             'oem' => $this->oem,
