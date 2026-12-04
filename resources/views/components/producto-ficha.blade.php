@@ -7,7 +7,14 @@
         <img src="{{ $producto['image'] ?? '/images/catalog/placeholder.svg' }}" alt="{{ $producto['name'] }}" width="600" height="520">
     </div>
     <article class="public-product-info">
-        <div class="detail-brand"><span>MARCA</span><strong>{{ $producto['brand'] }}</strong></div>
+        <div class="detail-brand">
+            <span>MARCA</span>
+            @if ($producto['brandLogo'])
+                <img src="{{ $producto['brandLogo'] }}" alt="{{ $producto['brand'] }}">
+            @else
+                <strong>{{ $producto['brand'] }}</strong>
+            @endif
+        </div>
         <dl class="detail-codes">
             <div><dt>Código</dt><dd>{{ $producto['id'] }}</dd></div>
             <div><dt>OEM</dt><dd>{{ $producto['oem'] ?? 'Por confirmar' }}</dd></div>
@@ -20,5 +27,6 @@
             <h2>Aplicación</h2>
             <p>{{ $producto['application'] }}</p>
         @endif
+        {{ $slot }}
     </article>
 </div>

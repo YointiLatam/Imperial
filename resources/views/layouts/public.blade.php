@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#001f3f">
-    <meta name="description" content="Imperial Parts Import SAC. Repuestos para transporte pesado.">
+    <meta name="description" content="@yield('description', 'Imperial Parts Import SAC. Repuestos para transporte pesado.')">
     <title>@yield('title', 'Imperial Parts Import SAC')</title>
     @fonts
     @yield('head')
