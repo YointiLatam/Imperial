@@ -25,6 +25,11 @@ export function initializePublicContact() {
     const button = document.querySelector('.floating-whatsapp-button');
     const hint = document.querySelector('#floating-whatsapp-status');
     if (button && hint) button.addEventListener('click', () => { hint.hidden = !hint.hidden; });
+
+    document.querySelectorAll('[data-aviso]').forEach((boton) => boton.addEventListener('click', () => {
+        const aviso = document.getElementById(boton.dataset.aviso);
+        aviso.hidden = !aviso.hidden;
+    }));
 }
 
 initializePublicNavigation();

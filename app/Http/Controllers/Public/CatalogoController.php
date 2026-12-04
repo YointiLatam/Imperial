@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Public;
 use App\Http\Controllers\Controller;
 use App\Models\Marca;
 use App\Models\Producto;
+use Illuminate\Support\Str;
 use Illuminate\View\View;
 
 class CatalogoController extends Controller
@@ -29,6 +30,11 @@ class CatalogoController extends Controller
         return view('public.producto', [
             'producto' => $producto->paraVista(),
             'similares' => $similares,
+            // Texto que muestran los buscadores y las vistas previas del enlace.
+            'descripcion' => Str::limit(implode(' ', array_filter([
+                "{$producto->nombre} {$producto->marca->nombre}, código {$producto->codigo}.",
+                $producto->descripcion,
+            ])), 155),
             'whatsappMensaje' => "Hola, me interesa el producto {$producto->nombre} (código {$producto->codigo})",
         ]);
     }

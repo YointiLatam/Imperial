@@ -1638,7 +1638,7 @@ em {
 .team-banner{width:100%;background:#001f3f;overflow:hidden}.team-banner img{display:block;width:100%;height:auto;aspect-ratio:1600/893;object-fit:contain}
 .select-field input{width:100%;min-width:0;border:0;background:transparent;color:#14253b;font:inherit;font-size:14px;padding:10px 4px;outline-offset:0}.select-field input:focus-visible{outline:2px solid #fc780b;outline-offset:0}.product-stock>span{font-size:10px}
 
-.similar-section .product-card .product-visual{height:230px}.similar-section .product-card .product-info{padding:18px}.similar-section .product-card h3{font-size:26px}.similar-section .product-card .product-card-bottom{display:none}
+.similar-section .product-card .product-visual{width:100%;height:230px;aspect-ratio:auto}.similar-section .product-card .product-info{padding:18px}.similar-section .product-card h3{font-size:26px}.similar-section .product-card .product-card-bottom{display:none}
 
 .brand .imperial-logo{display:block;width:220px;height:auto;max-height:72px;object-fit:contain}.footer-brand .imperial-logo{width:205px}.login-header .imperial-logo{max-height:60px}@media(max-width:700px){.brand .imperial-logo{width:170px;max-height:56px}.footer-brand .imperial-logo{width:185px}}
 
@@ -1724,3 +1724,9 @@ em {
 .share-notice { color: #236346; font-size: 13px; font-weight: 600; overflow-wrap: anywhere; }
 .product-preview-dialog { width: min(900px, 94vw); }
 @media (max-width: 900px) { .product-preview-dialog .public-product-layout { grid-template-columns: 1fr; } }
+.ficha-whatsapp { margin-top: auto; padding-top: 8px; }
+.ficha-whatsapp-link { display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 22px; border: 0; border-radius: 6px; background: #168448; color: #fff; font-size: 15px; font-weight: 700; cursor: pointer; }
+.public-product-info .ficha-whatsapp-link { color: #fff; }
+.ficha-whatsapp-link img { width: 22px; height: 22px; filter: brightness(0) invert(1); }
+.ficha-whatsapp p { margin: 8px 0 0; font-size: 13px; color: #64748b; }
+@media (max-width: 760px) { .ficha-whatsapp-link { width: 100%; justify-content: center; } }
