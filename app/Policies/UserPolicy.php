@@ -25,4 +25,9 @@ class UserPolicy
     {
         return $actual->isAdministrador() && ! $actual->is($usuario);
     }
+
+    public function restore(User $actual, User $usuario): bool
+    {
+        return $actual->isAdministrador();
+    }
 }

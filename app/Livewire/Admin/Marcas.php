@@ -156,7 +156,8 @@ class Marcas extends Component
         $eliminados = $marca->productos()->onlyTrashed()->count();
 
         if ($eliminados > 0) {
-            return "No se puede eliminar: tiene {$eliminados} ".($eliminados === 1 ? 'producto eliminado' : 'productos eliminados');
+            return "No se puede eliminar: tiene {$eliminados} ".($eliminados === 1 ? 'producto eliminado' : 'productos eliminados')
+                .' en la papelera de Productos. Elimínalos definitivamente para poder borrar la marca.';
         }
 
         return null;

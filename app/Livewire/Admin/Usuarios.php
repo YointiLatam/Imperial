@@ -9,6 +9,7 @@ use Closure;
 use Illuminate\Contracts\View\View;
 use Illuminate\Validation\Rule;
 use Livewire\Attributes\Locked;
+use Livewire\Attributes\Url;
 use Livewire\Component;
 use Livewire\WithPagination;
 
@@ -17,6 +18,10 @@ class Usuarios extends Component
     use WithPagination;
 
     private const POR_PAGINA = 7;
+
+    // '' los activos, 'eliminados' la papelera.
+    #[Url(as: 'ver', except: '')]
+    public string $vista = '';
 
     public bool $formularioAbierto = false;
 
@@ -46,6 +51,24 @@ class Usuarios extends Component
     public function boot(): void
     {
         $this->authorize('viewAny', User::class);
+    }
+
+    public function mostrar(string $vista): void
+    {
+        $this->vista = $vista === 'eliminados' ? 'eliminados' : '';
+        $this->eliminarId = null;
+        $this->limpiarFormulario();
+        $this->resetPage();
+    }
+
+    // Recupera la cuenta: vuelve a poder ingresar y su DNI y correo dejan de estar bloqueados.
+    public function restaurar(int $id): void
+    {
+        $usuario = User::onlyTrashed()->findOrFail($id);
+        $this->authorize('restore', $usuario);
+
+        $usuario->restore();
+        $this->aviso = "Usuario {$usuario->nombre_completo} restaurado.";
     }
 
     public function registrar(): void
@@ -87,8 +110,9 @@ class Usuarios extends Component
 
         $this->aviso = $this->usuarioId ? 'Usuario actualizado.' : 'Usuario registrado.';
 
-        // Los nuevos quedan al final de la lista.
+        // Los nuevos quedan al final de la lista de activos.
         if (! $this->usuarioId) {
+            $this->vista = '';
             $this->setPage((int) ceil(User::count() / self::POR_PAGINA));
         }
 
@@ -111,7 +135,7 @@ class Usuarios extends Component
 
         $usuario->delete();
 
-        $this->aviso = 'Usuario eliminado.';
+        $this->aviso = 'Usuario eliminado. Puedes restaurarlo desde la papelera.';
         $this->eliminarId = null;
     }
 
@@ -124,16 +148,22 @@ class Usuarios extends Component
 
     public function render(): View
     {
-        $usuarios = User::orderBy('id')->paginate(self::POR_PAGINA);
+        $enPapelera = $this->vista === 'eliminados';
+        $consulta = fn () => User::query()
+            ->when($enPapelera, fn ($consulta) => $consulta->onlyTrashed()->latest('deleted_at'))
+            ->orderBy('id')->paginate(self::POR_PAGINA);
+        $usuarios = $consulta();
 
         // Al eliminar el último de una página se vuelve a la anterior.
         if ($usuarios->isEmpty() && $usuarios->currentPage() > 1) {
             $this->setPage($usuarios->lastPage());
-            $usuarios = User::orderBy('id')->paginate(self::POR_PAGINA);
+            $usuarios = $consulta();
         }
 
         return view('livewire.admin.usuarios', [
             'usuarios' => $usuarios,
+            'enPapelera' => $enPapelera,
+            'totalEliminados' => User::onlyTrashed()->count(),
             'aEliminar' => $this->eliminarId ? User::find($this->eliminarId) : null,
             'roles' => Role::cases(),
         ]);

@@ -65,6 +65,7 @@ sistemas ──<  productos
 - El slug del producto se genera al crearlo (`nombre-codigo`) y no cambia, para no romper enlaces compartidos.
 - `created_by` / `updated_by` se llenan solos con el usuario autenticado.
 - No se puede borrar una marca o un sistema que tenga productos. Productos y usuarios usan soft delete.
+- Papelera (pestaña en Productos y Usuarios): los productos se restauran o se eliminan definitivamente, borrando también su imagen. Un producto no se restaura si otro activo ya usa su código. Los usuarios se restauran (solo el administrador) y vuelven a poder ingresar. Una marca con productos en la papelera se puede borrar una vez que se eliminan definitivamente.
 - Contacto y redes van en la tabla `settings` y se leen con `App\Support\SiteSettings` (con caché; se limpia al guardar desde el modelo `Setting`).
 - Los textos de "Nosotros" van en `config/imperial.php`, no en la BD.
 

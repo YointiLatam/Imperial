@@ -7,44 +7,54 @@
             <button class="profile-save" type="button" wire:click="registrar">＋ Registrar usuario</button>
         </div>
 
+        <x-admin.pestanas-papelera :papelera="$enPapelera" :eliminados="$totalEliminados" nombre="usuarios" />
+
         <div class="users-table-card">
             <div class="users-table-scroll">
                 <table class="users-table">
                     <caption class="sr-only">Lista de usuarios</caption>
                     <thead>
                         <tr>
-                            @foreach (['N°', 'Fecha de registro', 'Nombres', 'Apellidos', 'DNI', 'Correo', 'Teléfono', 'Acciones'] as $columna)
+                            @foreach (['N°', $enPapelera ? 'Fecha de eliminación' : 'Fecha de registro','Nombres', 'Apellidos', 'DNI', 'Correo', 'Teléfono', 'Acciones'] as $columna)
                                 <th scope="col">{{ $columna }}</th>
                             @endforeach
                         </tr>
                     </thead>
                     <tbody>
-                        @foreach ($usuarios as $usuario)
+                        @forelse ($usuarios as $usuario)
                             <tr wire:key="usuario-{{ $usuario->id }}">
                                 <td>{{ str_pad($usuarios->firstItem() + $loop->index, 2, '0', STR_PAD_LEFT) }}</td>
-                                <td>{{ $usuario->created_at->timezone('America/Lima')->format('d/m/Y') }}</td>
+                                <td>{{ ($enPapelera ? $usuario->deleted_at : $usuario->created_at)->timezone('America/Lima')->format('d/m/Y') }}</td>
                                 <td>{{ $usuario->nombres }}</td>
                                 <td>{{ $usuario->apellidos }}</td>
                                 <td>{{ $usuario->dni }}</td>
                                 <td>{{ $usuario->email }}</td>
                                 <td>{{ $usuario->telefono }}</td>
                                 <td class="user-actions">
-                                    <button type="button" class="user-action user-action-edit" wire:click="editar({{ $usuario->id }})" title="Editar" aria-label="Editar a {{ $usuario->nombre_completo }}">
-                                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5 4 4M4 20l5-1L21 7a2.8 2.8 0 0 0-4-4L5 15Z"/></svg>
-                                    </button>
-                                    @can('delete', $usuario)
-                                        <button type="button" class="user-action user-action-delete" wire:click="confirmarEliminacion({{ $usuario->id }})" title="Eliminar" aria-label="Eliminar a {{ $usuario->nombre_completo }}">
-                                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/></svg>
+                                    @if ($enPapelera)
+                                        <button type="button" class="user-action user-action-edit" wire:click="restaurar({{ $usuario->id }})" title="Restaurar" aria-label="Restaurar a {{ $usuario->nombre_completo }}">
+                                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg>
                                         </button>
-                                    @endcan
+                                    @else
+                                        <button type="button" class="user-action user-action-edit" wire:click="editar({{ $usuario->id }})" title="Editar" aria-label="Editar a {{ $usuario->nombre_completo }}">
+                                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5 4 4M4 20l5-1L21 7a2.8 2.8 0 0 0-4-4L5 15Z"/></svg>
+                                        </button>
+                                        @can('delete', $usuario)
+                                            <button type="button" class="user-action user-action-delete" wire:click="confirmarEliminacion({{ $usuario->id }})" title="Eliminar" aria-label="Eliminar a {{ $usuario->nombre_completo }}">
+                                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/></svg>
+                                            </button>
+                                        @endcan
+                                    @endif
                                 </td>
                             </tr>
-                        @endforeach
+                        @empty
+                            <tr><td colspan="8">{{ $enPapelera ? 'La papelera está vacía.' : 'Todavía no hay usuarios registrados.' }}</td></tr>
+                        @endforelse
                     </tbody>
                 </table>
             </div>
 
-            <x-admin.paginacion :paginador="$usuarios" nombre="usuarios" />
+            <x-admin.paginacion :paginador="$usuarios" :nombre="$enPapelera ? 'usuarios eliminados' : 'usuarios'" :vacio="$enPapelera ? 'No hay usuarios eliminados' : null" />
         </div>
 
         @if ($aviso)
