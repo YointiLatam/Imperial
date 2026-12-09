@@ -1,3 +1,4 @@
+import './avisos';
 import './public-site';
 import { createTruckExperience } from "./truck-realistic";
 

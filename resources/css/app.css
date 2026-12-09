@@ -1752,3 +1752,22 @@ body.login-page { display: flex; flex-direction: column; min-height: 100vh; min-
 .admin-tabs button:hover { color: #14253b; background: #edf1f6; }
 .admin-tabs button[aria-current="page"] { border-color: #d4dce6; border-bottom-color: #f5f7fa; background: #f5f7fa; color: #14253b; font-weight: 600; }
 .admin-tabs-count { min-width: 20px; padding: 1px 6px; border-radius: 10px; background: #b63838; color: white; font-size: 11px; line-height: 16px; text-align: center; }
+
+/* Estados de carga: la lista se atenúa y una barra recorre el borde superior mientras Livewire responde. */
+.esta-cargando { position: relative; }
+.esta-cargando > * { opacity: .5; pointer-events: none; transition: opacity .2s; }
+.esta-cargando::before { content: ''; position: absolute; top: 0; left: 0; z-index: 2; height: 3px; width: 35%; border-radius: 3px; background: #fc780b; animation: barra-carga 1s ease-in-out infinite; }
+.product-grid.esta-cargando::before { top: -12px; }
+@keyframes barra-carga { from { left: -35%; } to { left: 100%; } }
+@media (prefers-reduced-motion: reduce) { .esta-cargando::before { animation: none; left: 0; width: 100%; opacity: .6; } }
+
+/* Aviso flotante cuando una petición falla (sesión expirada, sin conexión, error del servidor). */
+.aviso-flotante { position: fixed; left: 50%; bottom: 24px; z-index: 1000; transform: translateX(-50%); width: min(520px, calc(100vw - 32px)); display: flex; align-items: center; gap: 16px; padding: 16px 18px; border-radius: 9px; background: #001f3f; color: #fff; border-left: 4px solid #fc780b; box-shadow: 0 18px 50px #001f3f55; font-size: 15px; line-height: 1.45; animation: aviso-entra .25s ease both; }
+.aviso-flotante p { margin: 0; flex: 1; }
+.aviso-flotante > div { display: flex; gap: 8px; flex-shrink: 0; }
+.aviso-flotante button { border: 1px solid #ffffff55; background: transparent; color: #fff; border-radius: 5px; padding: 9px 12px; font: inherit; font-size: 14px; cursor: pointer; }
+.aviso-flotante .aviso-principal { background: #fc780b; border-color: #fc780b; color: #001f3f; font-weight: 600; }
+.aviso-flotante button:focus-visible { outline: 2px solid #fc780b; outline-offset: 2px; }
+@keyframes aviso-entra { from { opacity: 0; transform: translate(-50%, 12px); } to { opacity: 1; transform: translate(-50%, 0); } }
+@media (max-width: 560px) { .aviso-flotante { flex-direction: column; align-items: stretch; } .aviso-flotante > div button { flex: 1; } }
+@media (prefers-reduced-motion: reduce) { .aviso-flotante { animation: none; } }

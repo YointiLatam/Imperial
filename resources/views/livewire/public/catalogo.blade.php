@@ -30,7 +30,7 @@
         <p id="results-count" role="status" aria-live="polite">{{ $productos->total() }} {{ $productos->total() === 1 ? 'producto' : 'productos' }}</p>
     </div>
 
-    <div id="product-grid" class="product-grid">
+    <div id="product-grid" class="product-grid" wire:loading.delay.class="esta-cargando" wire:loading.delay.attr="aria-busy" wire:target="buscar,sistema,marca,oem,gotoPage,previousPage,nextPage,limpiarFiltros">
         @foreach ($productos as $producto)
             <x-producto-card :producto="$producto->paraVista()" wire:key="catalogo-{{ $producto->id }}" />
         @endforeach
