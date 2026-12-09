@@ -1328,6 +1328,34 @@ em {
 .about-principle > svg { width: 46px; height: 46px; stroke: var(--orange); stroke-width: 2.5; fill: none; margin-top: 5px; }
 .about-principle h3 { font-family: 'Ruda',sans-serif; font-size: 30px; line-height: 1; margin: 0 0 10px; font-weight: 600; }
 .about-principle p { font-size: 14px; line-height: 1.65; color: #b9c6d5; margin: 0; max-width: 480px; }
+/* Visión y Misión: tarjetas que giran. Al frente el ícono y el título; detrás, el
+   texto. Giran con el cursor, al tocarlas o con el teclado. */
+.about-tarjetas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; border-top: 1px solid #ffffff29; padding-top: 34px; }
+.about-tarjeta { perspective: 1200px; min-height: 230px; border-radius: 14px; outline: none; cursor: pointer; }
+.about-tarjeta:focus-visible .about-tarjeta-giro { box-shadow: 0 0 0 3px var(--orange); }
+.about-tarjeta-giro { position: relative; height: 100%; min-height: inherit; border-radius: inherit; transform-style: preserve-3d; transition: transform .7s cubic-bezier(.3, .7, .2, 1); }
+.about-tarjeta-frente, .about-tarjeta-dorso { position: absolute; inset: 0; border-radius: inherit; backface-visibility: hidden; -webkit-backface-visibility: hidden; display: flex; flex-direction: column; padding: 28px; }
+.about-tarjeta-frente { align-items: center; justify-content: center; gap: 14px; text-align: center; background: linear-gradient(160deg, #0b2f5c, #071b35); border: 1px solid #ffffff1f; }
+.about-tarjeta-frente svg { width: 58px; height: 58px; stroke: var(--orange); stroke-width: 2.5; fill: none; }
+.about-tarjeta-frente h3 { font-family: 'Ruda', sans-serif; font-size: 32px; line-height: 1; margin: 0; font-weight: 600; color: #fff; }
+.about-tarjeta-pista { font-size: 11px; letter-spacing: 1.8px; text-transform: uppercase; color: #8fa3bb; }
+.about-tarjeta-pista .con-toque { display: none; }
+@media (hover: none) { .about-tarjeta-pista .con-mouse { display: none; } .about-tarjeta-pista .con-toque { display: inline; } }
+.about-tarjeta-dorso { transform: rotateY(180deg); justify-content: center; gap: 12px; background: var(--orange); color: #001f3f; }
+.about-tarjeta-titulo { font-family: 'Ruda', sans-serif; font-size: 22px; font-weight: 700; }
+.about-tarjeta-dorso p { margin: 0; font-size: 15px; line-height: 1.6; font-weight: 500; }
+@media (hover: hover) { .about-tarjeta:hover .about-tarjeta-giro { transform: rotateY(180deg); } }
+.about-tarjeta:focus-visible .about-tarjeta-giro, .about-tarjeta.is-girada .about-tarjeta-giro { transform: rotateY(180deg); }
+@media (max-width: 700px) {
+    .about-tarjetas { grid-template-columns: 1fr; }
+    .about-tarjeta { min-height: 210px; }
+}
+/* Sin animaciones: el dorso aparece encima en lugar de girar. */
+@media (prefers-reduced-motion: reduce) {
+    .about-tarjeta-giro { transition: none; transform: none !important; }
+    .about-tarjeta-dorso { transform: none; opacity: 0; transition: opacity .2s; }
+    .about-tarjeta:hover .about-tarjeta-dorso, .about-tarjeta:focus-visible .about-tarjeta-dorso, .about-tarjeta.is-girada .about-tarjeta-dorso { opacity: 1; }
+}
 .contact-section { background: #f5f6f8; padding: 34px 6vw 0; color: #14253b; }
 .contact-heading { display: flex; justify-content: space-between; align-items: center; gap: 25px; padding-bottom: 28px; }
 .contact-heading .eyebrow { margin: 0 0 13px; }
