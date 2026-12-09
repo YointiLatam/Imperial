@@ -46,4 +46,86 @@ return [
         'calidad' => 80,
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Repuestos por sistema (inicio)
+    |--------------------------------------------------------------------------
+    |
+    | Paneles de la sección "Repuestos por sistema". Cada uno agrupa uno o más
+    | sistemas de la BD ("sistemas", por nombre exacto) y lista las marcas que
+    | trabajamos con lo que suministra cada una (null = solo el nombre).
+    |
+    | "imagen" es opcional (ruta en public/, ideal 700×700). Sin ella se usa la
+    | foto de un producto de esos sistemas y, si no hay, una imagen genérica.
+    | El botón "Ver repuestos" aparece solo si el sistema tiene productos.
+    |
+    */
+
+    'sistemas_destacados' => [
+        [
+            'titulo' => 'Frenos',
+            'sistemas' => ['Frenos'],
+            'imagen' => null,
+            'marcas' => [
+                'WABCO' => 'Compresoras, secadores de aire, válvulas de pedal de freno, válvulas relé y válvulas de 4 vías',
+                'Knorr Bremse' => 'Compresoras y moduladores de aire',
+                'Yumak' => 'Compresoras de aire',
+                'Quinelato' => null,
+            ],
+        ],
+        [
+            'titulo' => 'Suspensión y dirección',
+            'sistemas' => ['Suspensión', 'Dirección'],
+            'imagen' => null,
+            'marcas' => [
+                'SABO' => 'Bolsas de aire',
+                'SEM' => 'Amortiguadores de cabina y de suspensión',
+                'R&G Automotives' => null,
+            ],
+        ],
+        [
+            'titulo' => 'Refrigeración',
+            'sistemas' => ['Refrigeración'],
+            'imagen' => null,
+            'marcas' => [
+                'BEHR' => 'Radiadores e intercooler',
+                'Modine' => 'Enfriadores de caja y de motor',
+            ],
+        ],
+        [
+            'titulo' => 'Transmisión',
+            'sistemas' => ['Transmisión'],
+            'imagen' => null,
+            'marcas' => [
+                'Euroricambi' => 'Engranajes, sincronizadores y piñones',
+            ],
+        ],
+        [
+            'titulo' => 'Embrague',
+            'sistemas' => ['Embrague'],
+            'imagen' => null,
+            'marcas' => [
+                'Kongsberg' => 'Servo de embrague y reparos de servo de embrague',
+                'Valeo' => 'Servo de embrague y kit de embrague',
+            ],
+        ],
+        [
+            'titulo' => 'Filtración',
+            'sistemas' => ['Filtración'],
+            'imagen' => null,
+            'marcas' => [
+                'Donaldson' => 'Filtros de aire y combustible, separadores de líquidos, filtros de caja y corona, y filtros de urea',
+            ],
+        ],
+        [
+            'titulo' => 'Cubos y ruedas',
+            'sistemas' => ['Ruedas'],
+            'imagen' => null,
+            'marcas' => [
+                'FAG' => 'Rodamientos de rueda',
+                'KACO' => 'Retenes de rueda',
+            ],
+        ],
+    ],
+
 ];

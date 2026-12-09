@@ -14,7 +14,7 @@ dots.forEach((dot,i)=>dot.addEventListener('click',()=>showSlide(i)));document.a
 
 @section('contenido')
 <main class="admin-main">
-<section class="admin-welcome admin-slider" aria-labelledby="admin-title">
+<section class="admin-welcome admin-slider admin-welcome-compacto" aria-labelledby="admin-title">
 <img class="admin-slide is-active" src="/images/admin-welcome-official.jpg" width="1672" height="941" alt="Equipo junto a un camión europeo Volvo en un centro logístico" fetchpriority="high">
 <img class="admin-slide" src="/images/admin-slide-scania-official.jpg" alt="Equipo Imperial junto a un camión Scania" width="1672" height="941" decoding="async">
 <img class="admin-slide" src="/images/admin-slide-mercedes-official.jpg" alt="Equipo Imperial junto a un Mercedes-Benz Actros" width="1672" height="941" decoding="async">
@@ -38,6 +38,62 @@ dots.forEach((dot,i)=>dot.addEventListener('click',()=>showSlide(i)));document.a
 <h1 id="admin-title">Bienvenido a Imperial</h1>
 <p>El respaldo que mueve tu flota</p>
 </div>
+</section>
+
+@php
+    $tarjetas = [
+        ['Productos publicados', $resumen['productos'], route('admin.productos'), null],
+        ['Sin stock', $resumen['sinStock'], route('admin.productos', ['stock' => 'sin']), 'Se muestran como “Fuera de stock”.'],
+        ['Sin foto', $resumen['sinFoto'], route('admin.productos', ['foto' => 'sin']), 'Se ven con una imagen genérica.'],
+        ['En la papelera', $resumen['eliminados'], route('admin.productos', ['ver' => 'eliminados']), 'Se pueden restaurar.'],
+        ['Marcas', $resumen['marcas'], route('admin.marcas'), null],
+    ];
+@endphp
+
+<section class="admin-resumen" aria-labelledby="resumen-titulo">
+    <div class="admin-resumen-cabecera">
+        <h2 id="resumen-titulo">Resumen del catálogo</h2>
+        <div class="admin-atajos">
+            <a class="profile-save" href="{{ route('admin.productos', ['nuevo' => 1]) }}">Nuevo producto</a>
+            <a class="profile-secondary" href="{{ route('admin.marcas', ['nuevo' => 1]) }}">Nueva marca</a>
+            <a class="profile-secondary" href="{{ route('inicio') }}" target="_blank" rel="noopener">Ver el sitio</a>
+        </div>
+    </div>
+
+    <ul class="admin-cifras">
+        @foreach ($tarjetas as [$titulo, $valor, $enlace, $nota])
+            <li>
+                <a href="{{ $enlace }}" @class(['admin-cifra', 'requiere-atencion' => $nota && $valor > 0 && $titulo !== 'En la papelera'])>
+                    <span class="admin-cifra-valor">{{ number_format($valor) }}</span>
+                    <span class="admin-cifra-titulo">{{ $titulo }}</span>
+                    @if ($nota && $valor > 0)
+                        <span class="admin-cifra-nota">{{ $nota }}</span>
+                    @endif
+                </a>
+            </li>
+        @endforeach
+    </ul>
+
+    <div class="admin-recientes">
+        <h3>Últimos productos actualizados</h3>
+        @if ($recientes->isEmpty())
+            <p>Aún no hay productos. <a href="{{ route('admin.productos', ['nuevo' => 1]) }}">Registra el primero</a>.</p>
+        @else
+            <ul>
+                @foreach ($recientes as $producto)
+                    <li>
+                        <img src="{{ $producto->imagen_url ?? '/images/catalog/placeholder.svg' }}" alt="" width="48" height="48" loading="lazy">
+                        <span>
+                            <strong>{{ $producto->nombre }}</strong>
+                            <small>{{ $producto->codigo }} · {{ $producto->marca->nombre }}</small>
+                        </span>
+                        <time datetime="{{ $producto->updated_at->toIso8601String() }}">{{ $producto->updated_at->locale('es')->diffForHumans() }}</time>
+                        <a href="{{ route('catalogo.producto', $producto->slug) }}" target="_blank" rel="noopener" aria-label="Ver {{ $producto->nombre }} en el sitio">Ver</a>
+                    </li>
+                @endforeach
+            </ul>
+        @endif
+    </div>
 </section>
 </main>
 @endsection

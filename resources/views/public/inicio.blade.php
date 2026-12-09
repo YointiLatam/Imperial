@@ -51,7 +51,43 @@
         {{-- El menú y el desplazamiento usan esta sección aunque no haya marcas. --}}
         <section id="marcas"></section>
     @endif
-<section id="sistemas" class="systems-section" aria-labelledby="systems-title"><div class="systems-heading" data-reveal><h2 id="systems-title">Repuestos por sistema</h2></div><div class="system-panels" data-reveal><article class="system-panel"><img src="/images/catalog/placeholder.svg" alt="Repuesto de frenos" width="700" height="700" loading="lazy" decoding="async"><span class="system-number" aria-hidden="true">01</span><h3 class="system-label">Frenos</h3><button class="system-toggle" type="button" aria-expanded="false" aria-controls="system-detail-1" aria-label="Ver marcas y repuestos de Frenos"></button><div class="system-detail" id="system-detail-1" hidden><span class="system-detail-kicker">REPUESTOS POR SISTEMA</span><h4>Frenos</h4><dl><div><dt>WABCO</dt><dd>Compresoras, secadores de aire, válvulas de pedal de freno, válvulas relé y válvulas de 4 vías</dd></div><div><dt>Knorr Bremse</dt><dd>Compresoras y moduladores de aire</dd></div><div><dt>Yumak</dt><dd>Compresoras de aire</dd></div><div><dt>Quinelato</dt></div></dl></div></article><article class="system-panel"><img src="/images/catalog/placeholder.svg" alt="Repuesto de suspensión y dirección" width="700" height="700" loading="lazy" decoding="async"><span class="system-number" aria-hidden="true">02</span><h3 class="system-label">Suspensión y dirección</h3><button class="system-toggle" type="button" aria-expanded="false" aria-controls="system-detail-2" aria-label="Ver marcas y repuestos de Suspensión y dirección"></button><div class="system-detail" id="system-detail-2" hidden><span class="system-detail-kicker">REPUESTOS POR SISTEMA</span><h4>Suspensión y dirección</h4><dl><div><dt>SABO</dt><dd>Bolsas de aire</dd></div><div><dt>SEM</dt><dd>Amortiguadores de cabina y de suspensión</dd></div><div><dt>R&G Automotives</dt></div></dl></div></article><article class="system-panel"><img src="/images/catalog/placeholder.svg" alt="Repuesto de refrigeración" width="700" height="700" loading="lazy" decoding="async"><span class="system-number" aria-hidden="true">03</span><h3 class="system-label">Refrigeración</h3><button class="system-toggle" type="button" aria-expanded="false" aria-controls="system-detail-3" aria-label="Ver marcas y repuestos de Refrigeración"></button><div class="system-detail" id="system-detail-3" hidden><span class="system-detail-kicker">REPUESTOS POR SISTEMA</span><h4>Refrigeración</h4><dl><div><dt>BEHR</dt><dd>Radiadores e intercooler</dd></div><div><dt>Modine</dt><dd>Enfriadores de caja y de motor</dd></div></dl></div></article><article class="system-panel"><img src="/images/catalog/placeholder.svg" alt="Repuesto de transmisión" width="700" height="700" loading="lazy" decoding="async"><span class="system-number" aria-hidden="true">04</span><h3 class="system-label">Transmisión</h3><button class="system-toggle" type="button" aria-expanded="false" aria-controls="system-detail-4" aria-label="Ver marcas y repuestos de Transmisión"></button><div class="system-detail" id="system-detail-4" hidden><span class="system-detail-kicker">REPUESTOS POR SISTEMA</span><h4>Transmisión</h4><dl><div><dt>Euroricambi</dt><dd>Engranajes, sincronizadores y piñones</dd></div></dl></div></article><article class="system-panel"><img src="/images/catalog/placeholder.svg" alt="Repuesto de embrague" width="700" height="700" loading="lazy" decoding="async"><span class="system-number" aria-hidden="true">05</span><h3 class="system-label">Embrague</h3><button class="system-toggle" type="button" aria-expanded="false" aria-controls="system-detail-5" aria-label="Ver marcas y repuestos de Embrague"></button><div class="system-detail" id="system-detail-5" hidden><span class="system-detail-kicker">REPUESTOS POR SISTEMA</span><h4>Embrague</h4><dl><div><dt>Kongsberg</dt><dd>Servo de embrague y reparos de servo de embrague</dd></div><div><dt>Valeo</dt><dd>Servo de embrague y kit de embrague</dd></div></dl></div></article><article class="system-panel"><img src="/images/catalog/placeholder.svg" alt="Repuesto de filtración" width="700" height="700" loading="lazy" decoding="async"><span class="system-number" aria-hidden="true">06</span><h3 class="system-label">Filtración</h3><button class="system-toggle" type="button" aria-expanded="false" aria-controls="system-detail-6" aria-label="Ver marcas y repuestos de Filtración"></button><div class="system-detail" id="system-detail-6" hidden><span class="system-detail-kicker">REPUESTOS POR SISTEMA</span><h4>Filtración</h4><dl><div><dt>Donaldson</dt><dd>Filtros de aire y combustible, separadores de líquidos, filtros de caja y corona, y filtros de urea</dd></div></dl></div></article><article class="system-panel"><img src="/images/catalog/placeholder.svg" alt="Repuesto de cubos y ruedas" width="700" height="700" loading="lazy" decoding="async"><span class="system-number" aria-hidden="true">07</span><h3 class="system-label">Cubos y ruedas</h3><button class="system-toggle" type="button" aria-expanded="false" aria-controls="system-detail-7" aria-label="Ver marcas y repuestos de Cubos y ruedas"></button><div class="system-detail" id="system-detail-7" hidden><span class="system-detail-kicker">REPUESTOS POR SISTEMA</span><h4>Cubos y ruedas</h4><dl><div><dt>FAG</dt><dd>Rodamientos de rueda</dd></div><div><dt>KACO</dt><dd>Retenes de rueda</dd></div></dl></div></article></div></section>
+    <section id="sistemas" class="systems-section" aria-labelledby="systems-title">
+        <div class="systems-heading" data-reveal><h2 id="systems-title">Repuestos por sistema</h2></div>
+        <div class="system-panels" data-reveal>
+            @foreach ($sistemasDestacados as $panel)
+                @php($numero = $loop->iteration)
+                <article @class(['system-panel', 'sin-foto' => ! $panel['imagen']])>
+                    @if ($panel['imagen'])
+                        <img src="{{ $panel['imagen'] }}" alt="Repuestos de {{ mb_strtolower($panel['titulo']) }}" width="700" height="700" loading="lazy" decoding="async">
+                    @endif
+                    <span class="system-number" aria-hidden="true">{{ str_pad($numero, 2, '0', STR_PAD_LEFT) }}</span>
+                    <h3 class="system-label">{{ $panel['titulo'] }}</h3>
+                    <button class="system-toggle" type="button" aria-expanded="false" aria-controls="system-detail-{{ $numero }}" aria-label="Ver marcas y repuestos de {{ $panel['titulo'] }}"></button>
+                    <div class="system-detail" id="system-detail-{{ $numero }}" hidden>
+                        <span class="system-detail-kicker">REPUESTOS POR SISTEMA</span>
+                        <h4>{{ $panel['titulo'] }}</h4>
+                        @if ($panel['marcas'])
+                            <dl>
+                                @foreach ($panel['marcas'] as $marca => $suministra)
+                                    <div><dt>{{ $marca }}</dt>@if ($suministra)<dd>{{ $suministra }}</dd>@endif</div>
+                                @endforeach
+                            </dl>
+                        @endif
+                        @if ($panel['enlaces'])
+                            <div class="system-links">
+                                @foreach ($panel['enlaces'] as $enlace)
+                                    <a href="{{ $enlace['url'] }}">
+                                        {{ count($panel['enlaces']) > 1 ? $enlace['nombre'] : 'Ver repuestos' }}
+                                        <span>({{ $enlace['total'] }})</span>
+                                    </a>
+                                @endforeach
+                            </div>
+                        @endif
+                    </div>
+                </article>
+            @endforeach
+        </div>
+    </section>
     <section id="nosotros" class="about-section" aria-labelledby="about-title">
         <div class="about-content">
             <div data-reveal><h2 id="about-title">El respaldo que mueve tu flota.</h2>

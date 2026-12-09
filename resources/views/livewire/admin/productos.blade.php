@@ -47,12 +47,19 @@
                     <option value="sin">Sin stock</option>
                 </select>
             </label>
+            <label>Foto
+                <select wire:model.live="foto" name="foto">
+                    <option value="">Todas</option>
+                    <option value="con">Con foto</option>
+                    <option value="sin">Sin foto</option>
+                </select>
+            </label>
             @if ($hayFiltros)
                 <button type="button" class="profile-secondary" wire:click="limpiarFiltros">Limpiar filtros</button>
             @endif
         </div>
 
-        <div class="users-table-card" wire:loading.delay.class="esta-cargando" wire:loading.delay.attr="aria-busy" wire:target="buscar,sistema,marca,existencias,mostrar,gotoPage,previousPage,nextPage">
+        <div class="users-table-card" wire:loading.delay.class="esta-cargando" wire:loading.delay.attr="aria-busy" wire:target="buscar,sistema,marca,existencias,foto,mostrar,gotoPage,previousPage,nextPage">
             <div class="users-table-scroll">
                 <table class="users-table products-table">
                     <caption class="sr-only">Lista de productos</caption>
