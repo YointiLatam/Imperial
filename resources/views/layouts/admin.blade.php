@@ -47,7 +47,7 @@
 
     <footer class="admin-footer">
         <span>© Imperial Parts Import SAC. Todos los derechos reservados.</span>
-        <span>Desarrollado por <strong>Yointi Latam</strong></span>
+        <span>Desarrollado por <a href="https://yointi.com/" target="_blank" rel="noopener" class="creditos-yointi"><strong>Yointi Latam</strong></a></span>
     </footer>
 
     @stack('scripts')

@@ -5,6 +5,8 @@
         <p class="profile-subtitle">Datos de la empresa, contacto y redes que se muestran en el sitio. Un campo vacío no se muestra.</p>
 
         <form class="profile-form settings-form" wire:submit="guardar" novalidate>
+            <div class="settings-grupos">
+            <section class="settings-grupo settings-empresa">
             <h2>Empresa</h2>
             <p class="settings-note">Aparecen en el Libro de Reclamaciones.</p>
             <div class="profile-fields">
@@ -17,7 +19,9 @@
                     @error('ruc') <span class="profile-field-hint">{{ $message }}</span> @enderror
                 </label>
             </div>
+            </section>
 
+            <section class="settings-grupo settings-contacto">
             <h2>Contacto</h2>
             <div class="profile-fields">
                 <label class="profile-validated-field">WhatsApp
@@ -37,10 +41,12 @@
                     @error('direccion') <span class="profile-field-hint">{{ $message }}</span> @enderror
                 </label>
             </div>
+            </section>
 
+            <section class="settings-grupo settings-redes">
             <h2>Redes sociales</h2>
             <div class="profile-fields">
-                <label class="profile-validated-field profile-full">Facebook
+                <label class="profile-validated-field">Facebook
                     <input wire:model="facebook" name="facebook" type="url" maxlength="255" autocomplete="off" placeholder="https://facebook.com/..." @error('facebook') aria-invalid="true" @enderror>
                     @error('facebook') <span class="profile-field-hint">{{ $message }}</span> @enderror
                 </label>
@@ -52,6 +58,8 @@
                     <input wire:model="instagram" name="instagram" type="url" maxlength="255" autocomplete="off" placeholder="https://instagram.com/..." @error('instagram') aria-invalid="true" @enderror>
                     @error('instagram') <span class="profile-field-hint">{{ $message }}</span> @enderror
                 </label>
+            </div>
+            </section>
             </div>
 
             <div class="profile-actions">
