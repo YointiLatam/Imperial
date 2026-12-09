@@ -79,7 +79,7 @@
 </head>
 <body>
     <header>
-        <a href="/" aria-label="Imperial, inicio"><img src="/images/imperial-logo.png" alt="Imperial Parts Import SAC" width="220" height="75"></a>
+        <a href="/" aria-label="Imperial, inicio"><img src="/images/imperial-logo.webp" alt="Imperial Parts Import SAC" width="220" height="75"></a>
     </header>
     <main>
         <p class="codigo" aria-hidden="true">{{ $codigo }}</p>

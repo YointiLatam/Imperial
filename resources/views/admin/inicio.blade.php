@@ -7,8 +7,10 @@
 <script>
 const slides=[...document.querySelectorAll('.admin-slide')],dots=[...document.querySelectorAll('[data-slide]')],motion=matchMedia('(prefers-reduced-motion: reduce)'),slider=document.querySelector('.admin-slider');
 let currentSlide=0,slideTimer,slideRequest=0;
-function restartProgress(){clearTimeout(slideTimer);slider.classList.toggle('slider-auto',!motion.matches);dots.forEach(dot=>dot.classList.remove('is-timing'));if(document.hidden||motion.matches)return;void slider.offsetWidth;dots[currentSlide].classList.add('is-timing');slideTimer=setTimeout(()=>showSlide((currentSlide+1)%slides.length),6000);}
-async function showSlide(index){clearTimeout(slideTimer);const request=++slideRequest;try{await slides[index].decode();}catch{restartProgress();return;}if(request!==slideRequest)return;slides[currentSlide].classList.remove('is-active');currentSlide=index;slides[index].classList.add('is-active');dots.forEach((dot,i)=>dot.setAttribute('aria-pressed',String(i===index)));restartProgress();}
+// Solo se descargan la foto visible y la siguiente (el resto espera en data-src).
+const loadSlide=i=>{const s=slides[i];if(s.dataset.src){s.src=s.dataset.src;delete s.dataset.src;}};
+function restartProgress(){clearTimeout(slideTimer);slider.classList.toggle('slider-auto',!motion.matches);dots.forEach(dot=>dot.classList.remove('is-timing'));if(document.hidden||motion.matches)return;void slider.offsetWidth;dots[currentSlide].classList.add('is-timing');loadSlide((currentSlide+1)%slides.length);slideTimer=setTimeout(()=>showSlide((currentSlide+1)%slides.length),6000);}
+async function showSlide(index){clearTimeout(slideTimer);const request=++slideRequest;loadSlide(index);try{await slides[index].decode();}catch{restartProgress();return;}if(request!==slideRequest)return;slides[currentSlide].classList.remove('is-active');currentSlide=index;slides[index].classList.add('is-active');dots.forEach((dot,i)=>dot.setAttribute('aria-pressed',String(i===index)));restartProgress();}
 dots.forEach((dot,i)=>dot.addEventListener('click',()=>showSlide(i)));document.addEventListener('visibilitychange',restartProgress);motion.addEventListener('change',restartProgress);restartProgress();
 </script>
 @endpush
@@ -16,10 +18,10 @@ dots.forEach((dot,i)=>dot.addEventListener('click',()=>showSlide(i)));document.a
 @section('contenido')
 <main class="admin-main">
 <section class="admin-welcome admin-slider admin-welcome-compacto" aria-labelledby="admin-title">
-<img class="admin-slide is-active" src="/images/admin-welcome-official.jpg" width="1672" height="941" alt="Equipo junto a un camión europeo Volvo en un centro logístico" fetchpriority="high">
-<img class="admin-slide" src="/images/admin-slide-scania-official.jpg" alt="Equipo Imperial junto a un camión Scania" width="1672" height="941" decoding="async">
-<img class="admin-slide" src="/images/admin-slide-mercedes-official.jpg" alt="Equipo Imperial junto a un Mercedes-Benz Actros" width="1672" height="941" decoding="async">
-<img class="admin-slide" src="/images/admin-slide-volvo-official.jpg" alt="Equipo Imperial junto a un Volvo FMX" width="1672" height="941" decoding="async">
+<img class="admin-slide is-active" src="/images/admin-welcome-official.webp" width="1400" height="788" alt="Equipo junto a un camión europeo Volvo en un centro logístico" fetchpriority="high">
+<img class="admin-slide" data-src="/images/admin-slide-scania-official.webp" alt="Equipo Imperial junto a un camión Scania" width="1400" height="788" decoding="async">
+<img class="admin-slide" data-src="/images/admin-slide-mercedes-official.webp" alt="Equipo Imperial junto a un Mercedes-Benz Actros" width="1400" height="788" decoding="async">
+<img class="admin-slide" data-src="/images/admin-slide-volvo-official.webp" alt="Equipo Imperial junto a un Volvo FMX" width="1400" height="788" decoding="async">
 <div class="admin-slider-controls">
 <div class="admin-slide-dots" aria-label="Seleccionar imagen">
 <button type="button" aria-label="Mostrar imagen 1" aria-pressed="true" data-slide="0">
