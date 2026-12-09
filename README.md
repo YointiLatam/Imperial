@@ -70,8 +70,8 @@ sistemas ──<  productos
 
 ## Estado actual
 
-- Ya funcionan con datos reales: login, roles, datos de contacto (`settings`), la gestión de usuarios, Mi perfil, las marcas, los productos del panel (con buscador y filtros), el catálogo público, las novedades y el detalle de producto con su botón de WhatsApp.
-- Configuración aún no existe.
+- Ya funcionan con datos reales: login, roles, datos de contacto (`settings`) y su pantalla de configuración, la gestión de usuarios, Mi perfil, las marcas, los productos del panel (con buscador y filtros), el catálogo público, las novedades y el detalle de producto con su botón de WhatsApp.
+- Configuración (`/admin/configuracion`) edita WhatsApp, teléfono, correo, dirección y redes. Un celular peruano de 9 dígitos se guarda con `+51`, y los enlaces de redes deben ser del dominio de cada red (se acepta sin `https://`).
 - El camión 3D del inicio es `public/models/volvo-fmx/volvo.glb` (licencia en la misma carpeta), comprimido con meshopt.
 
 ## Rutas

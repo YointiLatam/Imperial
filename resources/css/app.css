@@ -1742,3 +1742,6 @@ body.login-page { display: flex; flex-direction: column; min-height: 100vh; min-
     .login-page .login-submit { padding: 17px 20px; font-size: 19px; }
     .login-page .login-support { font-size: 15px; }
 }
+
+/* Configuración: dos bloques (contacto y redes) dentro del mismo formulario. */
+.settings-form h2 + .profile-fields + h2 { margin-top: 18px; padding-top: 18px; border-top: 1px solid #d4dce6; }

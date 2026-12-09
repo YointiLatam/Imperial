@@ -21,4 +21,5 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::view('/marcas', 'admin.marcas')->name('marcas');
     Route::view('/productos', 'admin.productos')->name('productos');
     Route::view('/usuarios', 'admin.usuarios')->middleware('administrador')->name('usuarios');
+    Route::view('/configuracion', 'admin.configuracion')->middleware('administrador')->name('configuracion');
 });
