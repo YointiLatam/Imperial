@@ -18,7 +18,7 @@ class Catalogo extends Component
 {
     use WithPagination;
 
-    private const POR_PAGINA = 6;
+    private const POR_PAGINA = 8;
 
     private const FILTROS = ['buscar', 'sistema', 'marca', 'oem'];
 

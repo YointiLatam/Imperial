@@ -36,17 +36,17 @@ class CatalogoTest extends TestCase
             ->assertDontSee('987,65');
     }
 
-    public function test_six_products_per_page(): void
+    public function test_eight_products_per_page(): void
     {
-        foreach (range(1, 8) as $numero) {
-            Producto::factory()->create(['nombre' => "Pieza {$numero}"]);
+        foreach (range('A', 'J') as $letra) {
+            Producto::factory()->create(['nombre' => "Pieza {$letra}"]);
         }
 
         Livewire::test(Catalogo::class)
-            ->assertSee('8 productos')
-            ->assertSee('Pieza 6')->assertDontSee('Pieza 7')
+            ->assertSee('10 productos')
+            ->assertSee('Pieza H')->assertDontSee('Pieza I')
             ->call('nextPage')
-            ->assertSee('Pieza 7')->assertDontSee('Pieza 6')
+            ->assertSee('Pieza I')->assertDontSee('Pieza H')
             // Al filtrar se vuelve a la primera página.
             ->set('buscar', 'Pieza')
             ->assertSet('paginators.page', 1);
@@ -104,15 +104,15 @@ class CatalogoTest extends TestCase
         $this->get('/')->assertDontSee('Producto retirado')->assertDontSee('Novedades para tu flota');
     }
 
-    public function test_novelties_are_the_last_three_products(): void
+    public function test_novelties_are_the_last_four_products(): void
     {
-        foreach (['Antiguo', 'Segundo', 'Tercero', 'Cuarto'] as $nombre) {
+        foreach (['Antiguo', 'Segundo', 'Tercero', 'Cuarto', 'Quinto'] as $nombre) {
             Producto::factory()->create(['nombre' => $nombre]);
         }
 
         $novedades = $this->get('/')->viewData('novedades');
 
-        $this->assertSame(['Cuarto', 'Tercero', 'Segundo'], $novedades->pluck('nombre')->all());
+        $this->assertSame(['Quinto', 'Cuarto', 'Tercero', 'Segundo'], $novedades->pluck('nombre')->all());
     }
 
     public function test_only_brands_with_a_logo_are_shown(): void

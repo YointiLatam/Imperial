@@ -1994,3 +1994,27 @@ body.login-page { display: flex; flex-direction: column; min-height: 100vh; min-
 /* Crédito del desarrollador en los pies de página. */
 .creditos-yointi { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .creditos-yointi:hover { color: #fc780b; }
+
+/* Landing en escritorio: escala más contenida. Los títulos y las tarjetas estaban
+   pensados para verse "de cerca" y en pantallas comunes parecía que hubiera zoom. */
+.catalogue .novelties-title { font-size: 26px; margin: 48px 0 20px; }
+@media (min-width: 1024px) {
+    .catalogue { padding-top: 72px; }
+    .catalogue-heading { margin-bottom: 32px; }
+    .catalogue h2:not(.novelties-title),
+    .systems-heading h2,
+    .about-content h2 { font-size: clamp(34px, 3vw, 52px); letter-spacing: -.5px; }
+    .catalogue .novelties-title { font-size: clamp(24px, 1.8vw, 32px); margin: 40px 0 18px; }
+    .product-grid { gap: 24px 20px; padding-bottom: 48px; }
+    .product-card:hover { transform: translateY(-4px); }
+    .team-banner img { height: clamp(320px, 58vh, 600px); aspect-ratio: auto; object-fit: cover; object-position: center 30%; }
+    .systems-section { padding-top: 64px; padding-bottom: 64px; }
+    .systems-heading { margin-bottom: 28px; }
+    .about-section { min-height: 0; }
+    .about-content { padding-top: 80px; padding-bottom: 72px; }
+    .about-content h2 { margin-bottom: 20px; }
+    .about-watermark { font-size: clamp(110px, 11vw, 190px); }
+}
+@media (min-width: 1200px) {
+    .product-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
