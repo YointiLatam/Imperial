@@ -92,9 +92,19 @@
         <div class="about-content">
             <div data-reveal><h2 id="about-title">El respaldo que mueve tu flota.</h2>
             <p class="about-intro">En Imperial Parts Import S.A.C. sabemos que tu negocio no puede detenerse. Importamos y distribuimos repuestos para camiones, buses y remolques, con atención especializada para flotas, talleres y distribuidores. Te ayudamos a identificar la pieza que necesitas para que cada unidad vuelva a la ruta.</p></div>
-            <div class="about-principles">
-                <article class="about-principle" data-reveal><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="29" cy="35" r="23"/><circle cx="29" cy="35" r="14"/><path d="m29 35 25-25M45 9l-1 12 12-1M29 29a6 6 0 1 0 6 6"/></svg><div><h3>Visión</h3><p>Ser el referente nacional en abastecimiento de repuestos para camiones, buses y remolques, reconocidos por nuestra eficiencia logística, calidad certificada y respaldo técnico.</p></div></article>
-                <article class="about-principle" data-reveal><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="25"/><path d="m45 19-8 18-18 8 8-18Z"/><circle cx="32" cy="32" r="2"/></svg><div><h3>Misión</h3><p>Importar y distribuir repuestos de alto rendimiento para transporte pesado y comercial, garantizando disponibilidad inmediata y asesoría técnica especializada para mantener la operatividad de cada flota.</p></div></article>
+            <div class="about-principles about-tarjetas">
+                <article class="about-tarjeta" tabindex="0" data-reveal>
+                    <div class="about-tarjeta-giro">
+                        <div class="about-tarjeta-frente"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="29" cy="35" r="23"/><circle cx="29" cy="35" r="14"/><path d="m29 35 25-25M45 9l-1 12 12-1M29 29a6 6 0 1 0 6 6"/></svg><h3>Visión</h3><span class="about-tarjeta-pista" aria-hidden="true"><span class="con-mouse">Pasa el cursor para leer</span><span class="con-toque">Toca para leer</span></span></div>
+                        <div class="about-tarjeta-dorso"><span class="about-tarjeta-titulo" aria-hidden="true">Visión</span><p>Ser el referente nacional en abastecimiento de repuestos para camiones, buses y remolques, reconocidos por nuestra eficiencia logística, calidad certificada y respaldo técnico.</p></div>
+                    </div>
+                </article>
+                <article class="about-tarjeta" tabindex="0" data-reveal>
+                    <div class="about-tarjeta-giro">
+                        <div class="about-tarjeta-frente"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="25"/><path d="m45 19-8 18-18 8 8-18Z"/><circle cx="32" cy="32" r="2"/></svg><h3>Misión</h3><span class="about-tarjeta-pista" aria-hidden="true"><span class="con-mouse">Pasa el cursor para leer</span><span class="con-toque">Toca para leer</span></span></div>
+                        <div class="about-tarjeta-dorso"><span class="about-tarjeta-titulo" aria-hidden="true">Misión</span><p>Importar y distribuir repuestos de alto rendimiento para transporte pesado y comercial, garantizando disponibilidad inmediata y asesoría técnica especializada para mantener la operatividad de cada flota.</p></div>
+                    </div>
+                </article>
             </div>
         </div>
     </section>

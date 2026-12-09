@@ -122,3 +122,13 @@ systemPanels.forEach(panel => {
     panel.addEventListener('keydown', event => { if (event.key === 'Escape') openSystem(null); });
 });
 document.querySelector('.system-panels').addEventListener('pointerleave', event => { if (event.pointerType === 'mouse') openSystem(null); });
+
+// Visión y Misión: con mouse giran al pasar el cursor (CSS). En pantallas táctiles
+// se giran al tocarlas, y con teclado al enfocarlas (Enter o espacio también giran).
+document.querySelectorAll('.about-tarjeta').forEach(tarjeta => {
+    const girar = () => tarjeta.classList.toggle('is-girada');
+    tarjeta.addEventListener('click', () => { if (!matchMedia('(hover:hover)').matches) girar(); });
+    tarjeta.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); girar(); }
+    });
+});
