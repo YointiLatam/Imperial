@@ -1733,7 +1733,7 @@ em {
 /* El login ocupa el alto que sobre, para que no quede un hueco bajo el footer. */
 body.login-page { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; }
 .login-page .login-main { flex: 1 0 auto; }
-@media (min-width: 1500px) and (min-height: 900px) {
+@media (min-width: 1500px) and (min-height: 1100px) {
     .login-page .login-form-container { width: 100%; max-width: 540px; }
     .login-page .login-panel h1 { font-size: 72px; margin-bottom: 30px; }
     .login-page .login-label { font-size: 16px; }
@@ -1741,6 +1741,15 @@ body.login-page { display: flex; flex-direction: column; min-height: 100vh; min-
     .login-page .login-input input { font-size: 17px; }
     .login-page .login-submit { padding: 17px 20px; font-size: 19px; }
     .login-page .login-support { font-size: 15px; }
+}
+/* Login: el encabezado es fijo, así que el formulario empieza debajo de él (antes
+   tapaba el título). En escritorio, la foto y el formulario llenan el alto que deja
+   el pie de página, para que todo quepa en la ventana sin scroll. */
+@media (min-width: 901px) {
+    .login-page .login-panel { padding-top: 104px; padding-bottom: 24px; }
+}
+@media (min-width: 901px) and (min-height: 800px) {
+    .login-page .login-main { min-height: 0; }
 }
 
 /* Configuración: dos bloques (contacto y redes) dentro del mismo formulario. */
