@@ -2,9 +2,22 @@
     <main class="profile-main">
         <p class="profile-breadcrumb"><a href="{{ route('admin.inicio') }}">Inicio</a> / Configuración</p>
         <h1>Configuración</h1>
-        <p class="profile-subtitle">Datos de contacto y redes que se muestran en el sitio. Un campo vacío no se muestra.</p>
+        <p class="profile-subtitle">Datos de la empresa, contacto y redes que se muestran en el sitio. Un campo vacío no se muestra.</p>
 
         <form class="profile-form settings-form" wire:submit="guardar" novalidate>
+            <h2>Empresa</h2>
+            <p class="settings-note">Aparecen en el Libro de Reclamaciones.</p>
+            <div class="profile-fields">
+                <label class="profile-validated-field">Razón social
+                    <input wire:model="razon_social" name="razon_social" type="text" maxlength="150" autocomplete="off" placeholder="Imperial Parts Import S.A.C." @error('razon_social') aria-invalid="true" @enderror>
+                    @error('razon_social') <span class="profile-field-hint">{{ $message }}</span> @enderror
+                </label>
+                <label class="profile-validated-field">RUC
+                    <input wire:model="ruc" name="ruc" type="text" maxlength="11" inputmode="numeric" autocomplete="off" placeholder="20123456789" @error('ruc') aria-invalid="true" @enderror>
+                    @error('ruc') <span class="profile-field-hint">{{ $message }}</span> @enderror
+                </label>
+            </div>
+
             <h2>Contacto</h2>
             <div class="profile-fields">
                 <label class="profile-validated-field">WhatsApp
