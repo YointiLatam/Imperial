@@ -1688,7 +1688,9 @@ em {
 .systems-section { background: #fc780b; }
 .systems-section h2 { color: #001f3f; }
 .system-panel { background: #0347bd; }
-.system-panel > img { opacity: .25; }
+.system-panel > img { opacity: 1; }
+/* Con foto real, el degradado solo oscurece la parte baja, donde va el nombre. */
+.system-panel:not(.sin-foto):not(.is-open)::after { background: linear-gradient(180deg, #001f3f00 0%, #001f3f00 38%, #071b35d9 100%); }
 
 /* Nosotros */
 .about-section { display: block; min-height: 0; background: #001f3f; }

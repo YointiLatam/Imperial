@@ -57,6 +57,9 @@ return [
     |
     | "imagen" es opcional (ruta en public/, ideal 700×700). Sin ella se usa la
     | foto de un producto de esos sistemas y, si no hay, una imagen genérica.
+    | "enfoque" (opcional) es el object-position de la foto: qué parte se ve con
+    | la tarjeta cerrada, que es angosta (p. ej. '30% center' para la pieza de la
+    | izquierda). Por defecto, el centro.
     | El botón "Ver repuestos" aparece solo si el sistema tiene productos.
     |
     */
@@ -65,7 +68,8 @@ return [
         [
             'titulo' => 'Frenos',
             'sistemas' => ['Frenos'],
-            'imagen' => null,
+            'imagen' => '/images/sistemas/frenos.webp',
+            'enfoque' => '29% center',
             'marcas' => [
                 'WABCO' => 'Compresoras, secadores de aire, válvulas de pedal de freno, válvulas relé y válvulas de 4 vías',
                 'Knorr Bremse' => 'Compresoras y moduladores de aire',
@@ -76,7 +80,8 @@ return [
         [
             'titulo' => 'Suspensión y dirección',
             'sistemas' => ['Suspensión', 'Dirección'],
-            'imagen' => null,
+            'imagen' => '/images/sistemas/suspension.webp',
+            'enfoque' => '36% center',
             'marcas' => [
                 'SABO' => 'Bolsas de aire',
                 'SEM' => 'Amortiguadores de cabina y de suspensión',
@@ -86,7 +91,8 @@ return [
         [
             'titulo' => 'Refrigeración',
             'sistemas' => ['Refrigeración'],
-            'imagen' => null,
+            'imagen' => '/images/sistemas/refrigeracion.webp',
+            'enfoque' => '50% center',
             'marcas' => [
                 'BEHR' => 'Radiadores e intercooler',
                 'Modine' => 'Enfriadores de caja y de motor',
@@ -95,7 +101,8 @@ return [
         [
             'titulo' => 'Transmisión',
             'sistemas' => ['Transmisión'],
-            'imagen' => null,
+            'imagen' => '/images/sistemas/transmision.webp',
+            'enfoque' => '42% center',
             'marcas' => [
                 'Euroricambi' => 'Engranajes, sincronizadores y piñones',
             ],
@@ -103,7 +110,8 @@ return [
         [
             'titulo' => 'Embrague',
             'sistemas' => ['Embrague'],
-            'imagen' => null,
+            'imagen' => '/images/sistemas/embrague.webp',
+            'enfoque' => '68% center',
             'marcas' => [
                 'Kongsberg' => 'Servo de embrague y reparos de servo de embrague',
                 'Valeo' => 'Servo de embrague y kit de embrague',
@@ -112,7 +120,8 @@ return [
         [
             'titulo' => 'Filtración',
             'sistemas' => ['Filtración'],
-            'imagen' => null,
+            'imagen' => '/images/sistemas/filtracion.webp',
+            'enfoque' => '30% center',
             'marcas' => [
                 'Donaldson' => 'Filtros de aire y combustible, separadores de líquidos, filtros de caja y corona, y filtros de urea',
             ],
@@ -120,7 +129,8 @@ return [
         [
             'titulo' => 'Cubos y ruedas',
             'sistemas' => ['Ruedas'],
-            'imagen' => null,
+            'imagen' => '/images/sistemas/ruedas.webp',
+            'enfoque' => '38% center',
             'marcas' => [
                 'FAG' => 'Rodamientos de rueda',
                 'KACO' => 'Retenes de rueda',

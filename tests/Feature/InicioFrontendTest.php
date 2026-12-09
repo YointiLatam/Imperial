@@ -81,8 +81,17 @@ class InicioFrontendTest extends TestCase
             ->assertSee('?sistema='.$this->sistema('Dirección')->id.'#catalogo', false);
     }
 
+    public function test_panel_uses_its_own_photo_with_the_configured_focus(): void
+    {
+        $this->get('/')
+            ->assertSee('src="/images/sistemas/frenos.webp" style="object-position: 29% center"', false);
+    }
+
     public function test_panel_uses_a_product_photo_or_the_brand_background(): void
     {
+        // Sin foto propia en la configuración.
+        config(['imperial.sistemas_destacados' => collect(config('imperial.sistemas_destacados'))
+            ->map(fn (array $panel) => [...$panel, 'imagen' => null])->all()]);
         $producto = Producto::factory()->for($this->sistema('Frenos'))->create(['imagen_path' => 'productos/freno.webp']);
 
         $this->get('/')

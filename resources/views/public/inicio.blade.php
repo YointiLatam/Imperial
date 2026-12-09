@@ -58,7 +58,7 @@
                 @php($numero = $loop->iteration)
                 <article @class(['system-panel', 'sin-foto' => ! $panel['imagen']])>
                     @if ($panel['imagen'])
-                        <img src="{{ $panel['imagen'] }}" alt="Repuestos de {{ mb_strtolower($panel['titulo']) }}" width="700" height="700" loading="lazy" decoding="async">
+                        <img src="{{ $panel['imagen'] }}" style="object-position: {{ $panel['enfoque'] }}" alt="Repuestos de {{ mb_strtolower($panel['titulo']) }}" width="700" height="700" loading="lazy" decoding="async">
                     @endif
                     <span class="system-number" aria-hidden="true">{{ str_pad($numero, 2, '0', STR_PAD_LEFT) }}</span>
                     <h3 class="system-label">{{ $panel['titulo'] }}</h3>

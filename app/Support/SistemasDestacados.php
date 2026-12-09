@@ -19,6 +19,7 @@ class SistemasDestacados
      * @return Collection<int, array{
      *     titulo: string,
      *     imagen: string|null,
+     *     enfoque: string,
      *     marcas: array<string, string|null>,
      *     enlaces: list<array{nombre: string, url: string, total: int}>,
      * }>
@@ -42,6 +43,8 @@ class SistemasDestacados
                 'titulo' => $panel['titulo'],
                 // Sin foto el panel usa un fondo de la marca (ver .system-panel.sin-foto).
                 'imagen' => $panel['imagen'] ?? $this->fotoDeProducto($delPanel->pluck('id')->all()),
+                // Punto de la foto que queda a la vista cuando la tarjeta está cerrada.
+                'enfoque' => $panel['enfoque'] ?? 'center',
                 'marcas' => $panel['marcas'] ?? [],
                 // Un enlace por sistema con productos; nunca se llega a un catálogo vacío.
                 'enlaces' => $delPanel
