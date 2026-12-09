@@ -173,10 +173,12 @@ export function createTruckExperience(container, { onReady, onFallback } = {}) {
             modelRoot.position.set(-center.x,-bounds.min.y,-center.z);normalized.rotation.y=-Math.PI/2;normalized.scale.setScalar(.94);
             await renderer.compileAsync(scene,camera);
             if(disposed)return;
-            ready=true;renderer.domElement.classList.add("is-ready");onReady?.();wake();
+            ready=true;renderer.domElement.classList.add("is-ready");onReady?.();wake();loadStudioLight();
         }catch(error){console.error("No se pudo cargar el camión",error);onFallback?.(error);}
     }
-    new HDRLoader().load("/environments/studio.hdr",texture=>{
+    // La luz de estudio (1,6 MB) se pide cuando el camión ya está visible, para no competir
+    // con el modelo por el ancho de banda: hasta entonces ilumina RoomEnvironment.
+    const loadStudioLight=()=>new HDRLoader().load("/environments/studio.hdr",texture=>{
         if(disposed){texture.dispose();return;}
         const next=pmrem.fromEquirectangular(texture);texture.dispose();environment.dispose();environment=next;scene.environment=environment.texture;wake();
     },undefined,()=>{});
