@@ -70,7 +70,7 @@ sistemas ──<  productos
 
 ## Estado actual
 
-- Ya funcionan con datos reales: login, roles, datos de contacto (`settings`), la gestión de usuarios, Mi perfil, las marcas, los productos del panel (con buscador y filtros), el catálogo público, las novedades y el detalle de producto.
+- Ya funcionan con datos reales: login, roles, datos de contacto (`settings`), la gestión de usuarios, Mi perfil, las marcas, los productos del panel (con buscador y filtros), el catálogo público, las novedades y el detalle de producto con su botón de WhatsApp.
 - Configuración aún no existe.
 - El camión 3D del inicio es `public/models/volvo-fmx/volvo.glb` (licencia en la misma carpeta), comprimido con meshopt.
 

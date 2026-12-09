@@ -1,6 +1,7 @@
 @extends('layouts.public', ['publicVariant' => 'detail'])
 
 @section('title', $producto['name'].' — Imperial Parts Import SAC')
+@section('description', $descripcion)
 @section('body-class', 'product-detail-page')
 
 @section('head')
@@ -12,7 +13,9 @@
     <p class="profile-breadcrumb"><a href="/">Inicio</a> / <a href="/#catalogo">Catálogo</a> / <span>{{ $producto['name'] }}</span></p>
 
     <h1>{{ $producto['name'] }}</h1>
-    <x-producto-ficha :producto="$producto" />
+    <x-producto-ficha :producto="$producto">
+        <x-public.whatsapp-ficha :mensaje="$whatsappMensaje" />
+    </x-producto-ficha>
 
     @if ($similares->isNotEmpty())
         <section class="similar-section" aria-labelledby="similar-title">

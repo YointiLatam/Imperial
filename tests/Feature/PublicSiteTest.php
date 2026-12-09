@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Marca;
 use App\Models\Producto;
 use App\Models\Setting;
 use App\Models\User;
@@ -76,6 +77,43 @@ class PublicSiteTest extends TestCase
             ->assertSee('Productos similares')
             ->assertSee(rawurlencode("(código {$producto->codigo})"), false)
             ->assertDontSee('Precio');
+    }
+
+    public function test_detail_shows_the_brand_logo_or_its_name(): void
+    {
+        $con = Producto::factory()->for(Marca::factory()->create(['nombre' => 'Con logo SA', 'logo_path' => 'marcas/x.png']))->create();
+        $sin = Producto::factory()->for(Marca::factory()->create(['nombre' => 'Sin logo SA', 'logo_path' => null]))->create();
+
+        $this->get('/catalogo/'.$con->slug)
+            ->assertSee('<img src="'.$con->marca->logo_url.'" alt="Con logo SA">', false);
+        $this->get('/catalogo/'.$sin->slug)->assertSee('<strong>Sin logo SA</strong>', false);
+    }
+
+    public function test_detail_has_a_whatsapp_button_next_to_the_card(): void
+    {
+        $producto = Producto::factory()->create(['nombre' => 'Cruceta', 'codigo' => 'CRU-1']);
+
+        // Sin número se ve igual y avisa; no enlaza a ningún sitio.
+        $this->get('/catalogo/'.$producto->slug)
+            ->assertSee('Consultar por WhatsApp')
+            ->assertSee('data-aviso="ficha-whatsapp-aviso"', false)
+            ->assertDontSee('wa.me');
+
+        $this->setting('whatsapp', '51987654321');
+        $enlace = 'https://wa.me/51987654321?text='.rawurlencode('Hola, me interesa el producto Cruceta (código CRU-1)');
+
+        $this->get('/catalogo/'.$producto->slug)
+            ->assertSee('class="ficha-whatsapp-link" href="'.$enlace.'"', false)
+            ->assertDontSee('data-aviso', false);
+    }
+
+    public function test_detail_title_and_description_name_the_product(): void
+    {
+        $producto = Producto::factory()->create(['nombre' => 'Tensor "HD"', 'codigo' => 'TEN-1']);
+
+        $this->get('/catalogo/'.$producto->slug)
+            ->assertSee('<title>Tensor &quot;HD&quot; — Imperial Parts Import SAC</title>', false)
+            ->assertSee('<meta name="description" content="Tensor &quot;HD&quot; '.e($producto->marca->nombre).', código TEN-1.', false);
     }
 
     public function test_unknown_product_returns_404(): void
