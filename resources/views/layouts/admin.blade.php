@@ -16,6 +16,7 @@
             'admin.usuarios' => $usuario->isAdministrador() ? 'Usuarios' : null,
             'admin.marcas' => 'Marcas',
             'admin.productos' => 'Productos',
+            'admin.configuracion' => $usuario->isAdministrador() ? 'Configuración' : null,
         ]);
     @endphp
 
