@@ -37,6 +37,16 @@ class Marcas extends Component
 
     public ?string $bloqueo = null;
 
+    /**
+     * El acceso directo del inicio del panel abre el formulario con ?nuevo=1.
+     */
+    public function mount(): void
+    {
+        if (request()->boolean('nuevo')) {
+            $this->registrar();
+        }
+    }
+
     public function registrar(): void
     {
         $this->limpiar();

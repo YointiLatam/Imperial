@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\InicioController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Public\CatalogoController;
 use App\Http\Controllers\Public\SeoController;
@@ -19,7 +20,7 @@ Route::post('/logout', [LoginController::class, 'destroy'])->middleware('auth')-
 
 // Panel. Las rutas solo de administrador van además con ->middleware('administrador').
 Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
-    Route::view('/', 'admin.inicio')->name('inicio');
+    Route::get('/', InicioController::class)->name('inicio');
     Route::view('/perfil', 'admin.perfil')->name('perfil');
     Route::view('/marcas', 'admin.marcas')->name('marcas');
     Route::view('/productos', 'admin.productos')->name('productos');

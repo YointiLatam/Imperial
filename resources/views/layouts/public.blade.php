@@ -12,6 +12,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#001f3f">
+    @include('partials.iconos')
     <meta name="description" content="{!! $descripcion !!}">
     @hasSection('robots')
         <meta name="robots" content="@yield('robots')">

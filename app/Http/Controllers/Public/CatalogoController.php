@@ -6,16 +6,18 @@ use App\Http\Controllers\Controller;
 use App\Models\Marca;
 use App\Models\Producto;
 use App\Support\DatosEstructurados;
+use App\Support\SistemasDestacados;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
 
 class CatalogoController extends Controller
 {
-    public function inicio(DatosEstructurados $datos): View
+    public function inicio(DatosEstructurados $datos, SistemasDestacados $sistemas): View
     {
         return view('public.inicio', [
             'novedades' => Producto::with(['marca', 'sistema'])->latest('id')->limit(3)->get(),
             'marcas' => Marca::whereNotNull('logo_path')->orderBy('nombre')->get(),
+            'sistemasDestacados' => $sistemas->paraInicio(),
             'datosEstructurados' => $datos->negocio(),
         ]);
     }

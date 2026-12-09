@@ -26,7 +26,7 @@ class Productos extends Component
 
     private const CAMPOS = ['nombre', 'marca_id', 'sistema_id', 'codigo', 'oem', 'precio', 'stock', 'descripcion', 'aplicacion'];
 
-    private const FILTROS = ['buscar', 'sistema', 'marca', 'existencias'];
+    private const FILTROS = ['buscar', 'sistema', 'marca', 'existencias', 'foto'];
 
     #[Url(as: 'buscar', except: '')]
     public string $buscar = '';
@@ -42,6 +42,9 @@ class Productos extends Component
     public string $existencias = '';
 
     // '' los activos, 'eliminados' la papelera.
+    #[Url(except: '')]
+    public string $foto = '';
+
     #[Url(as: 'ver', except: '')]
     public string $vista = '';
 
@@ -93,6 +96,16 @@ class Productos extends Component
     {
         if (in_array($propiedad, self::FILTROS, true)) {
             $this->resetPage();
+        }
+    }
+
+    /**
+     * Los accesos directos del inicio del panel abren el formulario con ?nuevo=1.
+     */
+    public function mount(): void
+    {
+        if (request()->boolean('nuevo')) {
+            $this->registrar();
         }
     }
 
@@ -339,7 +352,9 @@ class Productos extends Component
             ->when($this->sistema !== '', fn (Builder $consulta) => $consulta->where('sistema_id', (int) $this->sistema))
             ->when($this->marca !== '', fn (Builder $consulta) => $consulta->where('marca_id', (int) $this->marca))
             ->when($this->existencias === 'con', fn (Builder $consulta) => $consulta->where('stock', '>', 0))
-            ->when($this->existencias === 'sin', fn (Builder $consulta) => $consulta->where('stock', 0));
+            ->when($this->existencias === 'sin', fn (Builder $consulta) => $consulta->where('stock', 0))
+            ->when($this->foto === 'con', fn (Builder $consulta) => $consulta->whereNotNull('imagen_path'))
+            ->when($this->foto === 'sin', fn (Builder $consulta) => $consulta->whereNull('imagen_path'));
     }
 
     private function limpiar(): void

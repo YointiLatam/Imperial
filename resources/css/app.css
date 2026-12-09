@@ -1771,3 +1771,52 @@ body.login-page { display: flex; flex-direction: column; min-height: 100vh; min-
 @keyframes aviso-entra { from { opacity: 0; transform: translate(-50%, 12px); } to { opacity: 1; transform: translate(-50%, 0); } }
 @media (max-width: 560px) { .aviso-flotante { flex-direction: column; align-items: stretch; } .aviso-flotante > div button { flex: 1; } }
 @media (prefers-reduced-motion: reduce) { .aviso-flotante { animation: none; } }
+
+/* Repuestos por sistema: panel sin foto y enlaces al catálogo filtrado. */
+.system-panel.sin-foto { background: radial-gradient(circle at 50% 38%, #0347bd66, transparent 62%), linear-gradient(180deg, #0b2f5c, #071b35); }
+.system-panel.sin-foto::before { content: ''; position: absolute; inset: 18% 10% auto; aspect-ratio: 1; z-index: 0; opacity: .16; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%23ffffff' stroke-width='3'%3E%3Ccircle cx='50' cy='50' r='30'/%3E%3Ccircle cx='50' cy='50' r='12'/%3E%3Cpath d='M50 8v12M50 80v12M8 50h12M80 50h12M20 20l9 9M71 71l9 9M80 20l-9 9M29 71l-9 9'/%3E%3C/svg%3E") center / contain no-repeat; }
+.system-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.system-links a { pointer-events: auto; display: inline-flex; align-items: center; gap: 6px; padding: 10px 14px; border-radius: 5px; background: #fc780b; color: #001f3f; font-size: 14px; font-weight: 700; text-decoration: none; transition: background .2s, color .2s; }
+.system-links a span { font-weight: 400; opacity: .8; }
+.system-links a:hover { background: #fff; }
+.system-links a:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+/* El panel abierto queda por encima del botón que lo cubre, para que el enlace reciba el clic. */
+.system-panel.is-open .system-detail { z-index: 5; }
+
+/* Inicio del panel: bienvenida más baja y resumen del catálogo debajo. */
+.admin-welcome.admin-welcome-compacto { height: clamp(300px, 42svh, 460px); min-height: 0; }
+.admin-resumen { margin: 28px 0 40px; }
+.admin-resumen-cabecera { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+.admin-resumen h2 { font-family: 'Ruda', sans-serif; font-size: 30px; font-weight: 600; margin: 0; }
+.admin-atajos { display: flex; gap: 10px; flex-wrap: wrap; }
+.admin-atajos a { text-decoration: none; display: inline-flex; align-items: center; }
+.admin-cifras { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+.admin-cifra { display: grid; gap: 4px; height: 100%; padding: 20px; background: #fff; border: 1px solid #d4dce6; border-radius: 9px; color: #14253b; text-decoration: none; transition: border-color .2s, transform .2s; }
+.admin-cifra:hover { border-color: #fc780b; transform: translateY(-2px); }
+.admin-cifra:focus-visible { outline: 2px solid #fc780b; outline-offset: 2px; }
+.admin-cifra-valor { font-family: 'Ruda', sans-serif; font-size: 38px; font-weight: 700; line-height: 1; color: #001f3f; }
+.admin-cifra-titulo { font-size: 14px; font-weight: 600; }
+.admin-cifra-nota { font-size: 12px; color: #5f6d80; }
+.admin-cifra.requiere-atencion { border-left: 4px solid #fc780b; }
+.admin-cifra.requiere-atencion .admin-cifra-valor { color: #c85a00; }
+.admin-recientes { margin-top: 22px; background: #fff; border: 1px solid #d4dce6; border-radius: 9px; padding: 20px; }
+.admin-recientes h3 { margin: 0 0 12px; font-size: 18px; }
+.admin-recientes > p { margin: 0; color: #5f6d80; }
+.admin-recientes ul { list-style: none; margin: 0; padding: 0; }
+.admin-recientes li { display: grid; grid-template-columns: 48px 1fr auto auto; align-items: center; gap: 14px; padding: 10px 0; border-top: 1px solid #e7ecf2; }
+.admin-recientes li:first-child { border-top: 0; }
+.admin-recientes img { width: 48px; height: 48px; object-fit: cover; border-radius: 6px; background: #f6f7ed; }
+.admin-recientes strong { display: block; font-size: 15px; overflow-wrap: anywhere; }
+.admin-recientes small { color: #5f6d80; font-size: 12px; }
+.admin-recientes time { color: #5f6d80; font-size: 12px; white-space: nowrap; }
+.admin-recientes li a { color: #0347bd; font-size: 13px; font-weight: 600; }
+@media (max-width: 640px) {
+    .admin-resumen h2 { font-size: 26px; }
+    .admin-atajos { width: 100%; }
+    .admin-atajos a { flex: 1 1 auto; justify-content: center; }
+    .admin-cifras { grid-template-columns: repeat(2, 1fr); }
+    .admin-cifras li:first-child { grid-column: 1 / -1; }
+    .admin-recientes li { grid-template-columns: 40px 1fr auto; }
+    .admin-recientes img { width: 40px; height: 40px; }
+    .admin-recientes time { display: none; }
+}
