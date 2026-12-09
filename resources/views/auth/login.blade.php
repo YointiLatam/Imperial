@@ -1,6 +1,7 @@
 @extends('layouts.public', ['publicVariant' => 'login'])
 @section('title', 'Ingresar — Imperial Parts Import SAC')
 @section('body-class', 'login-page')
+@section('robots', 'noindex, nofollow')
 @section('head')
     @vite(['resources/css/app.css', 'resources/js/login.js'])
 @endsection

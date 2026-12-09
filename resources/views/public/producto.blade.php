@@ -3,6 +3,16 @@
 @section('title', $producto['name'].' — Imperial Parts Import SAC')
 @section('description', $descripcion)
 @section('body-class', 'product-detail-page')
+@section('og-type', 'product')
+@if ($producto['image'])
+    @section('og-image', url($producto['image']))
+@endif
+
+@push('structured-data')
+    @foreach ($datosEstructurados as $bloque)
+        <x-json-ld :datos="$bloque" />
+    @endforeach
+@endpush
 
 @section('head')
     @vite(['resources/css/app.css', 'resources/js/product-detail.js'])
