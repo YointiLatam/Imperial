@@ -40,7 +40,9 @@ return [
 
         'public' => [
             'driver' => 'local',
-            'root' => storage_path('app/public'),
+            // En hostings sin symlink (public_html), PUBLIC_STORAGE_PATH apunta a la carpeta
+            // pública, relativa a la raíz del proyecto (p. ej. ../public_html/storage).
+            'root' => env('PUBLIC_STORAGE_PATH') ? base_path(env('PUBLIC_STORAGE_PATH')) : storage_path('app/public'),
             'url' => rtrim(env('APP_URL', 'http://localhost'), '/').'/storage',
             'visibility' => 'public',
             'throw' => false,
