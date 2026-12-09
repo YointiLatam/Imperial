@@ -30,4 +30,20 @@ return [
 
     'settings_cache_store' => env('SETTINGS_CACHE_STORE', 'file'),
 
+    /*
+    |--------------------------------------------------------------------------
+    | Imágenes subidas
+    |--------------------------------------------------------------------------
+    |
+    | Las fotos de productos y los logos se reducen a este lado máximo (en
+    | píxeles) y se guardan como WebP. Ver App\Support\OptimizadorImagenes.
+    |
+    */
+
+    'imagenes' => [
+        'producto' => 1200,
+        'logo' => 600,
+        'calidad' => 80,
+    ],
+
 ];

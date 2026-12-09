@@ -4,6 +4,7 @@ namespace App\Livewire\Admin;
 
 use App\Livewire\Concerns\ValidaMarcas;
 use App\Models\Marca;
+use App\Support\OptimizadorImagenes;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -72,7 +73,7 @@ class Marcas extends Component
         $marca->nombre = $this->nombre;
 
         if ($this->logo) {
-            $marca->logo_path = $this->logo->store('marcas', 'public');
+            $marca->logo_path = app(OptimizadorImagenes::class)->guardar($this->logo, 'marcas', config('imperial.imagenes.logo'));
         }
 
         $marca->save();

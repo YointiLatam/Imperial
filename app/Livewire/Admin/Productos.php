@@ -6,6 +6,7 @@ use App\Livewire\Concerns\ValidaMarcas;
 use App\Models\Marca;
 use App\Models\Producto;
 use App\Models\Sistema;
+use App\Support\OptimizadorImagenes;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Storage;
@@ -180,7 +181,7 @@ class Productos extends Component
         $producto->fill(array_map(fn ($valor) => $valor === '' ? null : $valor, $datos));
 
         if ($this->imagen) {
-            $producto->imagen_path = $this->imagen->store('productos', 'public');
+            $producto->imagen_path = app(OptimizadorImagenes::class)->guardar($this->imagen, 'productos', config('imperial.imagenes.producto'));
         }
 
         $producto->save();
@@ -219,7 +220,7 @@ class Productos extends Component
 
         $marca = Marca::create([
             'nombre' => $this->marcaNombre,
-            'logo_path' => $this->marcaLogo->store('marcas', 'public'),
+            'logo_path' => app(OptimizadorImagenes::class)->guardar($this->marcaLogo, 'marcas', config('imperial.imagenes.logo')),
         ]);
 
         $this->marca_id = (string) $marca->id;

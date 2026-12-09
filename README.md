@@ -140,6 +140,7 @@ CREATE DATABASE imperial CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 php artisan migrate --seed    # sistemas, settings, administrador, marcas iniciales y (en local) datos de prueba
 php artisan storage:link      # logos e imágenes subidas
 # PHP debe permitir subidas de 5 MB: upload_max_filesize y post_max_size de 6M o más
+# PHP necesita la extensión GD con soporte WebP para optimizar las imágenes (sin ella se guardan tal cual)
 npm install
 npm run build
 php artisan serve             # http://localhost:8000
@@ -152,11 +153,12 @@ npm run dev                                       # Vite con recarga en caliente
 php artisan migrate
 php artisan make:livewire Admin/Productos --class
 php artisan test
+php artisan imperial:optimizar-imagenes          # pasa a WebP las imágenes subidas antes de B12 (--simular para ver qué haría)
 ```
 
 ## Convenciones
 
 - Tablas, columnas y modelos del dominio en español (`Producto`, `Marca`, `Sistema`). Si un modelo nuevo no pluraliza bien con las reglas de Laravel, se declara `$table`.
 - Validación en FormRequests o en los componentes Livewire.
-- Imágenes subidas siempre en el disco `public`; en BD solo se guarda la ruta.
+- Imágenes subidas siempre en el disco `public`; en BD solo se guarda la ruta. Se reducen (productos 1200 px, logos 600 px; ver `config/imperial.php`) y se guardan como WebP con `App\Support\OptimizadorImagenes`.
 - Tests de Feature para los permisos por rol.
