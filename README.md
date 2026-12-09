@@ -68,6 +68,7 @@ sistemas ──<  productos
 - Papelera (pestaña en Productos y Usuarios): los productos se restauran o se eliminan definitivamente, borrando también su imagen. Un producto no se restaura si otro activo ya usa su código. Los usuarios se restauran (solo el administrador) y vuelven a poder ingresar. Una marca con productos en la papelera se puede borrar una vez que se eliminan definitivamente.
 - Contacto y redes van en la tabla `settings` y se leen con `App\Support\SiteSettings` (con caché; se limpia al guardar desde el modelo `Setting`).
 - Los textos de "Nosotros" van en `config/imperial.php`, no en la BD.
+- SEO: cada página pública tiene `canonical` (sin los filtros del catálogo), Open Graph y Twitter Card. Al compartir un producto se ve su foto; si no tiene, `public/images/og-imperial.jpg` (1200×630, se puede reemplazar). El inicio y el detalle llevan datos estructurados de schema.org (`App\Support\DatosEstructurados`). El panel y el login llevan `noindex`.
 
 ## Estado actual
 
@@ -80,6 +81,8 @@ sistemas ──<  productos
 ```
 /                       Inicio (secciones con anclas)
 /catalogo/{slug}        Detalle de producto
+/sitemap.xml            Inicio y productos activos con su imagen (para Google)
+/robots.txt             Fuera de producción bloquea todo; en producción enlaza el sitemap
 /login, /logout
 
 /admin                  Panel (auth)

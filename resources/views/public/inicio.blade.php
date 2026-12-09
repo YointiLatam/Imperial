@@ -1,6 +1,11 @@
 @extends('layouts.public', ['publicVariant' => 'landing'])
 @section('title', 'Imperial Parts Import SAC')
+@section('description', 'Imperial Parts Import SAC: repuestos para camiones y transporte pesado. Busca por pieza, código, OEM, sistema o marca y consulta por WhatsApp.')
 @section('body-class', '')
+@section('canonical', url('/'))
+@push('structured-data')
+    <x-json-ld :datos="$datosEstructurados" />
+@endpush
 @section('head')
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 @endsection

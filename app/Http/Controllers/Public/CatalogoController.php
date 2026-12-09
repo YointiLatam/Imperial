@@ -5,20 +5,22 @@ namespace App\Http\Controllers\Public;
 use App\Http\Controllers\Controller;
 use App\Models\Marca;
 use App\Models\Producto;
+use App\Support\DatosEstructurados;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
 
 class CatalogoController extends Controller
 {
-    public function inicio(): View
+    public function inicio(DatosEstructurados $datos): View
     {
         return view('public.inicio', [
             'novedades' => Producto::with(['marca', 'sistema'])->latest('id')->limit(3)->get(),
             'marcas' => Marca::whereNotNull('logo_path')->orderBy('nombre')->get(),
+            'datosEstructurados' => $datos->negocio(),
         ]);
     }
 
-    public function producto(string $slug): View
+    public function producto(string $slug, DatosEstructurados $datos): View
     {
         $producto = Producto::with(['marca', 'sistema'])->where('slug', $slug)->firstOrFail();
 
@@ -36,6 +38,7 @@ class CatalogoController extends Controller
                 $producto->descripcion,
             ])), 155),
             'whatsappMensaje' => "Hola, me interesa el producto {$producto->nombre} (código {$producto->codigo})",
+            'datosEstructurados' => $datos->producto($producto),
         ]);
     }
 }
