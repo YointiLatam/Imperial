@@ -9,7 +9,7 @@
     @fonts
     @vite(['resources/css/app.css', 'resources/js/avisos.js'])
 </head>
-<body class="admin-page">
+<body class="admin-page @yield('clase_pagina')">
     @php
         $usuario = auth()->user();
         $enlaces = array_filter([
