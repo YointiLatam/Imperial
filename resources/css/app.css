@@ -1742,6 +1742,15 @@ body.login-page { display: flex; flex-direction: column; min-height: 100vh; min-
     .login-page .login-submit { padding: 17px 20px; font-size: 19px; }
     .login-page .login-support { font-size: 15px; }
 }
+/* Login: el encabezado es fijo, así que el formulario empieza debajo de él (antes
+   tapaba el título). En escritorio, la foto y el formulario llenan el alto que deja
+   el pie de página, para que todo quepa en la ventana sin scroll. */
+@media (min-width: 901px) {
+    .login-page .login-panel { padding-top: 104px; padding-bottom: 24px; }
+}
+@media (min-width: 901px) and (min-height: 800px) {
+    .login-page .login-main { min-height: 0; }
+}
 
 /* Configuración: dos bloques (contacto y redes) dentro del mismo formulario. */
 .settings-form h2 + .profile-fields + h2 { margin-top: 18px; padding-top: 18px; border-top: 1px solid #d4dce6; }
@@ -1920,14 +1929,4 @@ body.login-page { display: flex; flex-direction: column; min-height: 100vh; min-
     .reclamos-page { background: #fff; }
     .reclamos-main { width: 100%; padding: 0; }
     .reclamos-exito, .reclamo-hoja { border: 0; padding: 0; }
-}
-
-/* Login: el encabezado es fijo, así que el formulario empieza debajo de él (antes
-   tapaba el título). En escritorio, la foto y el formulario llenan el alto que deja
-   el pie de página, para que todo quepa en la ventana sin scroll. */
-@media (min-width: 901px) {
-    .login-page .login-panel { padding-top: 104px; padding-bottom: 24px; }
-}
-@media (min-width: 901px) and (min-height: 800px) {
-    .login-page .login-main { min-height: 0; }
 }
