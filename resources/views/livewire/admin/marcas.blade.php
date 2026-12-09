@@ -11,7 +11,7 @@
             <p class="panel-alert" role="alert">{{ $bloqueo }}</p>
         @endif
 
-        <div class="users-table-card">
+        <div class="users-table-card" wire:loading.delay.class="esta-cargando" wire:loading.delay.attr="aria-busy" wire:target="gotoPage,previousPage,nextPage">
             <div class="users-table-scroll">
                 <table class="users-table">
                     <caption class="sr-only">Lista de marcas</caption>

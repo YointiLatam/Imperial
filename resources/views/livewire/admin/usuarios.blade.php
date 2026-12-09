@@ -9,7 +9,7 @@
 
         <x-admin.pestanas-papelera :papelera="$enPapelera" :eliminados="$totalEliminados" nombre="usuarios" />
 
-        <div class="users-table-card">
+        <div class="users-table-card" wire:loading.delay.class="esta-cargando" wire:loading.delay.attr="aria-busy" wire:target="mostrar,gotoPage,previousPage,nextPage">
             <div class="users-table-scroll">
                 <table class="users-table">
                     <caption class="sr-only">Lista de usuarios</caption>

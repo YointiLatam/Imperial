@@ -69,6 +69,9 @@ sistemas ──<  productos
 - Contacto y redes van en la tabla `settings` y se leen con `App\Support\SiteSettings` (con caché; se limpia al guardar desde el modelo `Setting`).
 - Los textos de "Nosotros" van en `config/imperial.php`, no en la BD.
 - SEO: cada página pública tiene `canonical` (sin los filtros del catálogo), Open Graph y Twitter Card. Al compartir un producto se ve su foto; si no tiene, `public/images/og-imperial.jpg` (1200×630, se puede reemplazar). El inicio y el detalle llevan datos estructurados de schema.org (`App\Support\DatosEstructurados`). El panel y el login llevan `noindex`.
+- Errores: `resources/views/errors/` tiene páginas propias en español (403, 404, 419, 429, 500, 503 y genéricas 4xx/5xx). Su plantilla no consulta la base de datos ni Vite, para que se vea aunque ambos fallen. Si una acción de Livewire falla (sesión expirada, sin conexión, error del servidor) `resources/js/avisos.js` muestra un aviso en español en vez del diálogo en inglés; con `APP_DEBUG=true` se mantiene el detalle técnico.
+- Carga: el catálogo y las tablas del panel se atenúan y muestran una barra naranja mientras se filtra o se cambia de página.
+- Idioma: `lang/es/` traduce los mensajes del framework (validación, acceso, paginación, contraseñas).
 
 ## Estado actual
 

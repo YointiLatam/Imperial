@@ -52,7 +52,7 @@
             @endif
         </div>
 
-        <div class="users-table-card">
+        <div class="users-table-card" wire:loading.delay.class="esta-cargando" wire:loading.delay.attr="aria-busy" wire:target="buscar,sistema,marca,existencias,mostrar,gotoPage,previousPage,nextPage">
             <div class="users-table-scroll">
                 <table class="users-table products-table">
                     <caption class="sr-only">Lista de productos</caption>

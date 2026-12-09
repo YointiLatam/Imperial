@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" @if (config('app.debug')) data-debug @endif>
 <head>
     @php
         $titulo = trim($__env->yieldContent('title', 'Imperial Parts Import SAC'));
