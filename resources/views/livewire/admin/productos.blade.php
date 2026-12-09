@@ -18,6 +18,8 @@
             <button class="profile-save" type="button" wire:click="registrar">＋ Registrar producto</button>
         </div>
 
+        <x-admin.pestanas-papelera :papelera="$enPapelera" :eliminados="$totalEliminados" nombre="productos" />
+
         <div class="products-filters" role="search" aria-label="Filtrar productos">
             <label class="products-search">Buscar
                 <input wire:model.live.debounce.300ms="buscar" name="buscar" type="search" placeholder="Nombre, código, OEM o aplicación" autocomplete="off">
@@ -56,7 +58,7 @@
                     <caption class="sr-only">Lista de productos</caption>
                     <thead>
                         <tr>
-                            @foreach (['N°', 'Fecha', 'Nombre', 'Marca', 'Código', 'OEM', 'Sistema', 'Stock', 'Precio', 'Descripción', 'Aplicación', 'Imagen', 'Acciones'] as $columna)
+                            @foreach (['N°', $enPapelera ? 'Eliminado' : 'Fecha', 'Nombre', 'Marca', 'Código', 'OEM', 'Sistema', 'Stock', 'Precio', 'Descripción', 'Aplicación', 'Imagen', 'Acciones'] as $columna)
                                 <th scope="col">{{ $columna }}</th>
                             @endforeach
                         </tr>
@@ -65,7 +67,7 @@
                         @forelse ($productos as $producto)
                             <tr wire:key="producto-{{ $producto->id }}">
                                 <td>{{ str_pad($productos->firstItem() + $loop->index, 2, '0', STR_PAD_LEFT) }}</td>
-                                <td>{{ $producto->created_at->format('d/m/Y') }}</td>
+                                <td>{{ ($enPapelera ? $producto->deleted_at : $producto->created_at)->format('d/m/Y') }}</td>
                                 <td>{{ $producto->nombre }}</td>
                                 <td>{{ $producto->marca->nombre }}</td>
                                 <td>{{ $producto->codigo }}</td>
@@ -83,28 +85,45 @@
                                     @endif
                                 </td>
                                 <td class="user-actions">
-                                    <button type="button" class="user-action" wire:click="ver({{ $producto->id }})" title="Ver" aria-label="Ver {{ $producto->nombre }}">
-                                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
-                                    </button>
-                                    <button type="button" class="user-action" data-enlace="{{ route('catalogo.producto', $producto->slug) }}" x-on:click="copiar($el.dataset.enlace)" title="Compartir" aria-label="Compartir {{ $producto->nombre }}">
-                                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7M21 3 10 14M10 5H4v16h16v-6"/></svg>
-                                    </button>
-                                    <button type="button" class="user-action user-action-edit" wire:click="editar({{ $producto->id }})" title="Editar" aria-label="Editar {{ $producto->nombre }}">
-                                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5 4 4M4 20l5-1L21 7a2.8 2.8 0 0 0-4-4L5 15Z"/></svg>
-                                    </button>
-                                    <button type="button" class="user-action user-action-delete" wire:click="confirmarEliminacion({{ $producto->id }})" title="Eliminar" aria-label="Eliminar {{ $producto->nombre }}">
-                                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/></svg>
-                                    </button>
+                                    @if ($enPapelera)
+                                        <button type="button" class="user-action user-action-edit" wire:click="restaurar({{ $producto->id }})" title="Restaurar" aria-label="Restaurar {{ $producto->nombre }}">
+                                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg>
+                                        </button>
+                                        <button type="button" class="user-action user-action-delete" wire:click="confirmarEliminacionDefinitiva({{ $producto->id }})" title="Eliminar definitivamente" aria-label="Eliminar definitivamente {{ $producto->nombre }}">
+                                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/></svg>
+                                        </button>
+                                    @else
+                                        <button type="button" class="user-action" wire:click="ver({{ $producto->id }})" title="Ver" aria-label="Ver {{ $producto->nombre }}">
+                                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+                                        </button>
+                                        <button type="button" class="user-action" data-enlace="{{ route('catalogo.producto', $producto->slug) }}" x-on:click="copiar($el.dataset.enlace)" title="Compartir" aria-label="Compartir {{ $producto->nombre }}">
+                                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7M21 3 10 14M10 5H4v16h16v-6"/></svg>
+                                        </button>
+                                        <button type="button" class="user-action user-action-edit" wire:click="editar({{ $producto->id }})" title="Editar" aria-label="Editar {{ $producto->nombre }}">
+                                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5 4 4M4 20l5-1L21 7a2.8 2.8 0 0 0-4-4L5 15Z"/></svg>
+                                        </button>
+                                        <button type="button" class="user-action user-action-delete" wire:click="confirmarEliminacion({{ $producto->id }})" title="Eliminar" aria-label="Eliminar {{ $producto->nombre }}">
+                                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/></svg>
+                                        </button>
+                                    @endif
                                 </td>
                             </tr>
                         @empty
-                            <tr><td colspan="13">{{ $hayFiltros ? 'Ningún producto coincide con la búsqueda.' : 'Todavía no hay productos registrados.' }}</td></tr>
+                            <tr><td colspan="13">{{ match (true) {
+                                $hayFiltros => 'Ningún producto coincide con la búsqueda.',
+                                $enPapelera => 'La papelera está vacía.',
+                                default => 'Todavía no hay productos registrados.',
+                            } }}</td></tr>
                         @endforelse
                     </tbody>
                 </table>
             </div>
 
-            <x-admin.paginacion :paginador="$productos" nombre="productos" :vacio="$hayFiltros ? 'Sin resultados' : null" />
+            <x-admin.paginacion :paginador="$productos" :nombre="$enPapelera ? 'productos eliminados' : 'productos'" :vacio="match (true) {
+                $hayFiltros => 'Sin resultados',
+                $enPapelera => 'No hay productos eliminados',
+                default => null,
+            }" />
         </div>
 
         @if ($aviso)
@@ -249,6 +268,17 @@
             <div class="user-dialog-actions">
                 <button type="button" class="profile-secondary" wire:click="cerrar">Cancelar</button>
                 <button type="button" class="user-delete-confirm" wire:click="eliminar" wire:loading.attr="disabled" wire:target="eliminar">Eliminar producto</button>
+            </div>
+        </dialog>
+    @endif
+
+    @if ($aEliminarDefinitivo)
+        <dialog class="user-dialog user-delete-dialog" wire:key="eliminar-definitivo-producto" wire:ignore.self x-data x-init="$el.showModal()" x-on:cancel.prevent="$wire.cerrar()" aria-labelledby="force-delete-product-title">
+            <h2 id="force-delete-product-title">Eliminar definitivamente</h2>
+            <p>¿Eliminar para siempre el producto {{ $aEliminarDefinitivo->nombre }} (código {{ $aEliminarDefinitivo->codigo }}) y su imagen? No se puede deshacer.</p>
+            <div class="user-dialog-actions">
+                <button type="button" class="profile-secondary" wire:click="cerrar">Cancelar</button>
+                <button type="button" class="user-delete-confirm" wire:click="eliminarDefinitivamente" wire:loading.attr="disabled" wire:target="eliminarDefinitivamente">Eliminar definitivamente</button>
             </div>
         </dialog>
     @endif

@@ -40,6 +40,10 @@ class Productos extends Component
     #[Url(as: 'stock', except: '')]
     public string $existencias = '';
 
+    // '' los activos, 'eliminados' la papelera.
+    #[Url(as: 'ver', except: '')]
+    public string $vista = '';
+
     public bool $formularioAbierto = false;
 
     public bool $marcaAbierta = false;
@@ -52,6 +56,9 @@ class Productos extends Component
 
     #[Locked]
     public ?int $verId = null;
+
+    #[Locked]
+    public ?int $definitivoId = null;
 
     public string $nombre = '';
 
@@ -86,6 +93,13 @@ class Productos extends Component
         if (in_array($propiedad, self::FILTROS, true)) {
             $this->resetPage();
         }
+    }
+
+    public function mostrar(string $vista): void
+    {
+        $this->vista = $vista === 'eliminados' ? 'eliminados' : '';
+        $this->limpiar();
+        $this->resetPage();
     }
 
     public function limpiarFiltros(): void
@@ -182,7 +196,7 @@ class Productos extends Component
         if ($nuevo) {
             // El listado va por orden de registro: el nuevo queda en la última página.
             // Sin filtros, para que no quede oculto.
-            $this->reset(self::FILTROS);
+            $this->reset([...self::FILTROS, 'vista']);
             $this->setPage((int) ceil(Producto::count() / self::POR_PAGINA));
         }
     }
@@ -233,7 +247,46 @@ class Productos extends Component
         Producto::findOrFail($this->eliminarId)->delete();
 
         $this->eliminarId = null;
-        $this->aviso = 'Producto eliminado.';
+        $this->aviso = 'Producto eliminado. Puedes restaurarlo desde la papelera.';
+    }
+
+    public function restaurar(int $id): void
+    {
+        $producto = Producto::onlyTrashed()->findOrFail($id);
+        $this->limpiar();
+
+        // El código debe ser único entre los activos: otro producto pudo tomarlo.
+        if (Producto::where('codigo', $producto->codigo)->exists()) {
+            $this->aviso = "No se puede restaurar: el código {$producto->codigo} ya lo usa otro producto.";
+
+            return;
+        }
+
+        $producto->restore();
+        $this->aviso = "Producto {$producto->nombre} restaurado.";
+    }
+
+    public function confirmarEliminacionDefinitiva(int $id): void
+    {
+        $producto = Producto::onlyTrashed()->findOrFail($id);
+
+        $this->limpiar();
+        $this->definitivoId = $producto->id;
+    }
+
+    // Borra el registro y su imagen. No se puede deshacer.
+    public function eliminarDefinitivamente(): void
+    {
+        $producto = Producto::onlyTrashed()->findOrFail($this->definitivoId);
+        $this->definitivoId = null;
+
+        $producto->forceDelete();
+
+        if ($producto->imagen_path) {
+            Storage::disk('public')->delete($producto->imagen_path);
+        }
+
+        $this->aviso = 'Producto eliminado definitivamente.';
     }
 
     public function cerrar(): void
@@ -244,7 +297,9 @@ class Productos extends Component
 
     public function render(): View
     {
-        $consulta = fn () => $this->filtrados()->with(['marca', 'sistema'])->orderBy('id')->paginate(self::POR_PAGINA);
+        $consulta = fn () => $this->filtrados()->with(['marca', 'sistema'])
+            ->when($this->enPapelera(), fn (Builder $consulta) => $consulta->onlyTrashed()->latest('deleted_at'))
+            ->orderBy('id')->paginate(self::POR_PAGINA);
         $productos = $consulta();
 
         if ($productos->isEmpty() && $productos->currentPage() > 1) {
@@ -260,7 +315,15 @@ class Productos extends Component
             'enVista' => $this->verId ? Producto::with(['marca', 'sistema'])->find($this->verId) : null,
             'enEdicion' => $this->productoId ? Producto::find($this->productoId) : null,
             'aEliminar' => $this->eliminarId ? Producto::find($this->eliminarId) : null,
+            'aEliminarDefinitivo' => $this->definitivoId ? Producto::onlyTrashed()->find($this->definitivoId) : null,
+            'enPapelera' => $this->enPapelera(),
+            'totalEliminados' => Producto::onlyTrashed()->count(),
         ]);
+    }
+
+    private function enPapelera(): bool
+    {
+        return $this->vista === 'eliminados';
     }
 
     /**
@@ -280,7 +343,7 @@ class Productos extends Component
 
     private function limpiar(): void
     {
-        $this->reset([...self::CAMPOS, 'productoId', 'eliminarId', 'verId', 'imagen', 'aviso']);
+        $this->reset([...self::CAMPOS, 'productoId', 'eliminarId', 'definitivoId', 'verId', 'imagen', 'aviso']);
         $this->cerrarMarca();
         $this->resetValidation();
     }

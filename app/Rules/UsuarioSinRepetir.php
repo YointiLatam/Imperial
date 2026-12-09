@@ -23,7 +23,7 @@ class UsuarioSinRepetir implements ValidationRule
 
         if ($otro) {
             $fail($otro->trashed()
-                ? "Este {$this->nombre} pertenece a un usuario eliminado."
+                ? "Este {$this->nombre} pertenece a un usuario eliminado. Puedes restaurarlo desde la papelera."
                 : "Ya existe un usuario con este {$this->nombre}.");
         }
     }
