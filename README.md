@@ -72,6 +72,7 @@ sistemas ──<  productos
 - Errores: `resources/views/errors/` tiene páginas propias en español (403, 404, 419, 429, 500, 503 y genéricas 4xx/5xx). Su plantilla no consulta la base de datos ni Vite, para que se vea aunque ambos fallen. Si una acción de Livewire falla (sesión expirada, sin conexión, error del servidor) `resources/js/avisos.js` muestra un aviso en español en vez del diálogo en inglés; con `APP_DEBUG=true` se mantiene el detalle técnico.
 - Carga: el catálogo y las tablas del panel se atenúan y muestran una barra naranja mientras se filtra o se cambia de página.
 - Idioma: `lang/es/` traduce los mensajes del framework (validación, acceso, paginación, contraseñas).
+- Libro de Reclamaciones: `/libro-de-reclamaciones` registra la hoja con número correlativo por año (`2026-000001`), envía la constancia al cliente (con copia oculta al correo de Configuración) y muestra una constancia para imprimir. En el panel, **Reclamaciones** (solo administrador) lista las hojas, marca las vencidas (15 días hábiles, contados en hora de Lima) y envía la respuesta por correo. La razón social y el RUC se editan en Configuración. Para que los correos salgan de verdad hay que configurar `MAIL_*` en el `.env` (por defecto `MAIL_MAILER=log`).
 
 ## Estado actual
 
@@ -85,6 +86,7 @@ sistemas ──<  productos
 /                       Inicio (secciones con anclas)
 /catalogo/{slug}        Detalle de producto
 /sitemap.xml            Inicio y productos activos con su imagen (para Google)
+/libro-de-reclamaciones Libro de Reclamaciones virtual (formulario y constancia)
 /robots.txt             Fuera de producción bloquea todo; en producción enlaza el sitemap
 /login, /logout
 
@@ -93,6 +95,7 @@ sistemas ──<  productos
 /admin/marcas           trabajador + administrador
 /admin/perfil
 /admin/usuarios         solo administrador
+/admin/reclamaciones    solo administrador
 /admin/configuracion    solo administrador
 ```
 

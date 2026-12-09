@@ -11,6 +11,7 @@ class SettingSeeder extends Seeder
      * Valores de ejemplo del diseño. WhatsApp y redes quedan vacíos hasta tener los oficiales.
      */
     private const VALORES = [
+        'razon_social' => 'Imperial Parts Import S.A.C.',
         'telefono' => '+51 987 654 321',
         'correo' => 'contacto@imperialpartsimport.com',
         'direccion' => 'Lima, Perú',

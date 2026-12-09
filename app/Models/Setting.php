@@ -13,6 +13,7 @@ class Setting extends Model
      * Claves de contacto y redes que usa el sitio.
      */
     public const CLAVES = [
+        'razon_social', 'ruc',
         'whatsapp', 'telefono', 'correo', 'direccion',
         'facebook', 'tiktok', 'instagram',
     ];

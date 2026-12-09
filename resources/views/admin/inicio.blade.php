@@ -48,6 +48,9 @@ dots.forEach((dot,i)=>dot.addEventListener('click',()=>showSlide(i)));document.a
         ['En la papelera', $resumen['eliminados'], route('admin.productos', ['ver' => 'eliminados']), 'Se pueden restaurar.'],
         ['Marcas', $resumen['marcas'], route('admin.marcas'), null],
     ];
+    if ($resumen['reclamos'] !== null) {
+        array_unshift($tarjetas, ['Reclamos sin responder', $resumen['reclamos'], route('admin.reclamaciones'), 'Plazo: 15 días hábiles.']);
+    }
 @endphp
 
 <section class="admin-resumen" aria-labelledby="resumen-titulo">

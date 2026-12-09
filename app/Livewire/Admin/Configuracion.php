@@ -23,6 +23,10 @@ class Configuracion extends Component
 
     private const REDES = ['facebook' => 'Facebook', 'tiktok' => 'TikTok', 'instagram' => 'Instagram'];
 
+    public string $razon_social = '';
+
+    public string $ruc = '';
+
     public string $whatsapp = '';
 
     public string $telefono = '';
@@ -59,6 +63,7 @@ class Configuracion extends Component
         }
 
         $this->correo = mb_strtolower($this->correo);
+        $this->ruc = preg_replace('/\s+/', '', $this->ruc);
         $this->whatsapp = $this->normalizarWhatsapp($this->whatsapp);
 
         foreach (array_keys(self::DOMINIOS) as $red) {
@@ -128,6 +133,9 @@ class Configuracion extends Component
     private function reglas(): array
     {
         $reglas = [
+            'razon_social' => ['nullable', 'string', 'max:150'],
+            // RUC peruano: 11 dígitos; empieza en 10 (persona natural) o 20 (empresa), entre otros.
+            'ruc' => ['nullable', 'regex:/^(10|15|17|20)\d{9}$/'],
             'whatsapp' => ['nullable', 'string', 'max:30', 'regex:/^\+?[\d\s()-]+$/', function (string $campo, mixed $valor, Closure $fallar) {
                 $digitos = strlen(preg_replace('/\D/', '', $valor));
 
@@ -171,6 +179,8 @@ class Configuracion extends Component
     private function mensajes(): array
     {
         return [
+            'razon_social.max' => 'Máximo 150 caracteres.',
+            'ruc.regex' => 'El RUC tiene 11 dígitos y empieza en 10, 15, 17 o 20.',
             'whatsapp.max' => 'Máximo 30 caracteres.',
             'whatsapp.regex' => 'Usa solo números, espacios, guiones y el + del código de país.',
             'telefono.max' => 'Máximo 30 caracteres.',
