@@ -1,6 +1,7 @@
 @extends('layouts.admin')
 
 @section('titulo', 'Inicio')
+@section('clase_pagina', 'admin-tablero')
 
 @push('scripts')
 <script>
@@ -54,6 +55,7 @@ dots.forEach((dot,i)=>dot.addEventListener('click',()=>showSlide(i)));document.a
 @endphp
 
 <section class="admin-resumen" aria-labelledby="resumen-titulo">
+    <div class="admin-resumen-principal">
     <div class="admin-resumen-cabecera">
         <h2 id="resumen-titulo">Resumen del catálogo</h2>
         <div class="admin-atajos">
@@ -76,6 +78,7 @@ dots.forEach((dot,i)=>dot.addEventListener('click',()=>showSlide(i)));document.a
             </li>
         @endforeach
     </ul>
+    </div>
 
     <div class="admin-recientes">
         <h3>Últimos productos actualizados</h3>

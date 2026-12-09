@@ -74,7 +74,7 @@
             Libro de Reclamaciones
         </a>
         <br>
-        © Todos los derechos reservados – Imperial Parts Import SAC. Desarrollado por Yointi Latam
+        © Todos los derechos reservados – Imperial Parts Import SAC. Desarrollado por <a href="https://yointi.com/" target="_blank" rel="noopener" class="creditos-yointi">Yointi Latam</a>
         @if ($variant === 'landing')
             {{-- Crédito obligatorio del modelo 3D (CC BY 4.0). --}}
             <br><a href="/models/volvo-fmx/license.txt" target="_blank" rel="noopener" class="font-normal normal-case opacity-70">Modelo FMX: Nieve5677 · CC BY 4.0 · adaptado</a>

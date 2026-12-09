@@ -9,7 +9,7 @@
     @fonts
     @vite(['resources/css/app.css', 'resources/js/avisos.js'])
 </head>
-<body class="admin-page">
+<body class="admin-page @yield('clase_pagina')">
     @php
         $usuario = auth()->user();
         $enlaces = array_filter([
@@ -47,7 +47,7 @@
 
     <footer class="admin-footer">
         <span>© Imperial Parts Import SAC. Todos los derechos reservados.</span>
-        <span>Desarrollado por <strong>Yointi Latam</strong></span>
+        <span>Desarrollado por <a href="https://yointi.com/" target="_blank" rel="noopener" class="creditos-yointi"><strong>Yointi Latam</strong></a></span>
     </footer>
 
     @stack('scripts')
