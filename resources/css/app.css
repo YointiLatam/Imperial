@@ -1688,21 +1688,22 @@ em {
 .importamos-titulo{margin:0;font-family:'Ruda',sans-serif;font-weight:800;font-size:clamp(30px,3.4vw,58px);line-height:1.02;letter-spacing:-.01em;text-shadow:0 2px 18px #001f3f80}
 .importamos-titulo span{color:#fc780b}
 .importamos-texto{margin:10px 0 0;max-width:60ch;color:#e3eaf4;font-weight:600;font-size:clamp(14px,1.25vw,19px);line-height:1.4}
-.importamos-marcas{list-style:none;flex-shrink:0;display:flex;align-items:center;gap:clamp(18px,2.2vw,34px);margin:0;padding:18px clamp(20px,2.2vw,32px);background:#fff;border-radius:16px;box-shadow:0 14px 36px #001f3f59}
-.importamos-marcas li{flex:0 1 auto;min-width:0}
+.importamos-marcas{list-style:none;flex-shrink:0;display:flex;flex-direction:column;align-items:stretch;width:clamp(200px,16vw,260px);margin:0;padding:6px 26px;background:#fff;border-radius:16px;box-shadow:0 14px 36px #001f3f59}
+.importamos-marcas li{display:flex;justify-content:center;align-items:center;padding:16px 0}.importamos-marcas li+li{border-top:1px solid #dfe5ee}
 .importamos-marcas img{display:block;width:auto;height:auto;max-width:100%}
-.importamos-marcas li:nth-child(1) img{width:clamp(96px,9.5vw,170px)}
-.importamos-marcas li:nth-child(2) img{width:clamp(56px,5.6vw,100px)}
-.importamos-marcas li:nth-child(3) img{width:clamp(108px,10.5vw,190px)}
+.importamos-marcas li:nth-child(1) img{width:clamp(130px,10vw,170px)}
+.importamos-marcas li:nth-child(2) img{width:clamp(70px,5.4vw,92px)}
+.importamos-marcas li:nth-child(3) img{width:clamp(140px,11vw,190px)}
 @media (min-width:1024px){.team-banner:has(.importamos)>img{height:clamp(500px,64vh,660px);object-position:center 25%}}
 @media (max-width:899px){
-    .team-banner:has(.importamos)>img{height:560px;aspect-ratio:auto;object-fit:cover;object-position:42% top}
+    .team-banner:has(.importamos)>img{height:660px;aspect-ratio:auto;object-fit:cover;object-position:42% top}
     .importamos{flex-direction:column;align-items:stretch;gap:18px;padding:120px 5vw 22px;background:linear-gradient(0deg,#001f3ff2 0%,#001f3fc7 55%,#001f3f00 100%)}
+    .importamos-copy{flex:none}
     .importamos-titulo{font-size:clamp(28px,8vw,40px)}
-    .importamos-marcas{justify-content:space-around;padding:14px 16px;border-radius:14px}
-    .importamos-marcas li:nth-child(1) img{width:clamp(82px,24vw,140px)}
-    .importamos-marcas li:nth-child(2) img{width:clamp(50px,14vw,84px)}
-    .importamos-marcas li:nth-child(3) img{width:clamp(92px,27vw,160px)}
+    .importamos-marcas{align-self:flex-start;width:200px;padding:4px 20px;border-radius:14px}.importamos-marcas li{padding:12px 0}
+    .importamos-marcas li:nth-child(1) img{width:124px}
+    .importamos-marcas li:nth-child(2) img{width:66px}
+    .importamos-marcas li:nth-child(3) img{width:136px}
 }
 .select-field input{width:100%;min-width:0;border:0;background:transparent;color:#14253b;font:inherit;font-size:14px;padding:10px 4px;outline-offset:0}.select-field input:focus-visible{outline:2px solid #fc780b;outline-offset:0}.product-stock>span{font-size:10px}
 
