@@ -54,6 +54,15 @@ class PublicSiteTest extends TestCase
             ->assertSee('aria-label="Instagram (sin enlace)"', false);
     }
 
+    public function test_footer_shows_the_company_name_and_ruc(): void
+    {
+        $this->setting('razon_social', 'Imperial Parts Import S.A.C.');
+        $this->setting('ruc', '20123456789');
+
+        $this->get('/')
+            ->assertSee('Imperial Parts Import S.A.C. · RUC 20123456789');
+    }
+
     public function test_whatsapp_button_is_always_visible_and_links_only_with_a_number(): void
     {
         $this->get('/')->assertSee('floating-whatsapp-button')->assertDontSee('wa.me');

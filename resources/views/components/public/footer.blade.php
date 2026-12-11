@@ -6,6 +6,8 @@
     $direccion = $settings->get('direccion');
     $telefono = $settings->get('telefono');
     $correo = $settings->get('correo');
+    $razonSocial = $settings->get('razon_social');
+    $ruc = $settings->get('ruc');
 
     // Los tres círculos se muestran siempre; sin enlace no llevan a ningún sitio.
     $redes = [
@@ -23,6 +25,9 @@
 
             <div class="grow self-stretch border-t border-brand-navy/50 pt-5 text-center text-sm leading-snug md:border-t-0 md:border-l md:pt-1 md:pl-6 md:text-left">
                 <h2 class="text-lg font-extrabold uppercase">Hablemos</h2>
+                @if ($razonSocial || $ruc)
+                    <p class="mb-1 font-bold">{{ collect([$razonSocial, $ruc ? 'RUC '.$ruc : null])->filter()->implode(' · ') }}</p>
+                @endif
                 @if ($direccion)
                     <p>{{ $direccion }}</p>
                 @endif
