@@ -57,10 +57,12 @@
 
     <section class="team-banner" aria-label="Equipo de Imperial Parts Import SAC">
         <img src="/images/team-banner.webp" alt="Equipo de Imperial junto a un camión de reparto con la identidad de la empresa" width="1400" height="781" loading="lazy" decoding="async">
-        <div class="importamos" data-reveal>
-            <h2 class="importamos-titulo">Importamos y <span>distribuimos</span></h2>
-            <p class="importamos-texto">marcas de repuestos para camiones y buses - vehículos de carga pesada</p>
-            <ul class="importamos-marcas" aria-label="Marcas de vehículos">
+        <div class="importamos">
+            <div class="importamos-copy" data-reveal>
+                <h2 class="importamos-titulo">Importamos y <span>distribuimos</span></h2>
+                <p class="importamos-texto">marcas de repuestos para camiones y buses - vehículos de carga pesada</p>
+            </div>
+            <ul class="importamos-marcas" aria-label="Marcas de vehículos" data-reveal>
                 <li><img src="/images/marcas-vehiculos/volvo.webp" alt="Volvo" width="443" height="69" loading="lazy" decoding="async"></li>
                 <li><img src="/images/marcas-vehiculos/scania.webp" alt="Scania" width="365" height="221" loading="lazy" decoding="async"></li>
                 <li><img src="/images/marcas-vehiculos/mercedes.webp" alt="Mercedes-Benz" width="477" height="143" loading="lazy" decoding="async"></li>
