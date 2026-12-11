@@ -117,4 +117,15 @@ class AuthTest extends TestCase
 
         $this->assertGuest();
     }
+
+    public function test_logout_asks_for_confirmation_in_a_dialog(): void
+    {
+        $this->actingAs(User::factory()->create())
+            ->get(route('admin.inicio'))
+            ->assertOk()
+            ->assertSee('data-cerrar-sesion', false)
+            ->assertSee('<dialog id="confirmar-cierre"', false)
+            ->assertSee('¿Seguro que quieres salir del panel?')
+            ->assertSeeInOrder(['<dialog id="confirmar-cierre"', 'action="'.route('logout').'"'], false);
+    }
 }
