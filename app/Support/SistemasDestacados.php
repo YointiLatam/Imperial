@@ -10,8 +10,8 @@ use Illuminate\Support\Collection;
  * Paneles de "Repuestos por sistema" del inicio.
  *
  * El texto (marcas y lo que suministra cada una) viene de
- * config('imperial.sistemas_destacados'); de la BD salen los enlaces al
- * catálogo filtrado y, si el panel no tiene imagen propia, una foto real.
+ * config('imperial.sistemas_destacados'); si el panel no tiene imagen propia,
+ * se usa la foto de un producto de esos sistemas.
  */
 class SistemasDestacados
 {
@@ -21,7 +21,6 @@ class SistemasDestacados
      *     imagen: string|null,
      *     enfoque: string,
      *     marcas: array<string, string|null>,
-     *     enlaces: list<array{nombre: string, url: string, total: int}>,
      * }>
      */
     public function paraInicio(): Collection
@@ -30,7 +29,6 @@ class SistemasDestacados
 
         $sistemas = Sistema::query()
             ->whereIn('nombre', $paneles->pluck('sistemas')->flatten()->unique())
-            ->withCount('productos')
             ->get()
             ->keyBy('nombre');
 
@@ -46,16 +44,6 @@ class SistemasDestacados
                 // Punto de la foto que queda a la vista cuando la tarjeta está cerrada.
                 'enfoque' => $panel['enfoque'] ?? 'center',
                 'marcas' => $panel['marcas'] ?? [],
-                // Un enlace por sistema con productos; nunca se llega a un catálogo vacío.
-                'enlaces' => $delPanel
-                    ->filter(fn (Sistema $sistema) => $sistema->productos_count > 0)
-                    ->map(fn (Sistema $sistema) => [
-                        'nombre' => $sistema->nombre,
-                        'url' => url('/').'?sistema='.$sistema->id.'#catalogo',
-                        'total' => $sistema->productos_count,
-                    ])
-                    ->values()
-                    ->all(),
             ];
         });
     }

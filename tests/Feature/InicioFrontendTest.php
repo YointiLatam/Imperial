@@ -60,25 +60,14 @@ class InicioFrontendTest extends TestCase
         $this->get('/')->assertSee('Panel de prueba')->assertSee('Marca X')->assertDontSee('Cubos y ruedas');
     }
 
-    public function test_links_to_the_filtered_catalogue_only_when_the_system_has_products(): void
+    public function test_system_cards_have_no_catalogue_buttons(): void
     {
-        $frenos = $this->sistema('Frenos');
-        Producto::factory()->count(2)->for($frenos)->create();
+        Producto::factory()->count(2)->for($this->sistema('Frenos'))->create();
 
         $this->get('/')
-            ->assertSee(url('/').'?sistema='.$frenos->id.'#catalogo', false)
-            ->assertSee('Ver repuestos')
-            ->assertDontSee('?sistema='.$this->sistema('Refrigeración')->id.'#catalogo', false);
-    }
-
-    public function test_a_panel_with_several_systems_links_to_each_one(): void
-    {
-        Producto::factory()->for($this->sistema('Suspensión'))->create();
-        Producto::factory()->for($this->sistema('Dirección'))->create();
-
-        $this->get('/')
-            ->assertSee('?sistema='.$this->sistema('Suspensión')->id.'#catalogo', false)
-            ->assertSee('?sistema='.$this->sistema('Dirección')->id.'#catalogo', false);
+            ->assertSee('Euroricambi')
+            ->assertDontSee('system-links', false)
+            ->assertDontSee('?sistema=', false);
     }
 
     public function test_panel_uses_its_own_photo_with_the_configured_focus(): void

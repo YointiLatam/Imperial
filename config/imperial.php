@@ -62,7 +62,6 @@ return [
     | "enfoque" (opcional) es el object-position de la foto: qué parte se ve con
     | la tarjeta cerrada, que es angosta (p. ej. '30% center' para la pieza de la
     | izquierda). Por defecto, el centro.
-    | El botón "Ver repuestos" aparece solo si el sistema tiene productos.
     |
     */
 

@@ -1809,16 +1809,9 @@ body.login-page { display: flex; flex-direction: column; min-height: 100vh; min-
 @media (max-width: 560px) { .aviso-flotante { flex-direction: column; align-items: stretch; } .aviso-flotante > div button { flex: 1; } }
 @media (prefers-reduced-motion: reduce) { .aviso-flotante { animation: none; } }
 
-/* Repuestos por sistema: panel sin foto y enlaces al catálogo filtrado. */
+/* Repuestos por sistema: panel sin foto. */
 .system-panel.sin-foto { background: radial-gradient(circle at 50% 38%, #0347bd66, transparent 62%), linear-gradient(180deg, #0b2f5c, #071b35); }
 .system-panel.sin-foto::before { content: ''; position: absolute; inset: 18% 10% auto; aspect-ratio: 1; z-index: 0; opacity: .16; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%23ffffff' stroke-width='3'%3E%3Ccircle cx='50' cy='50' r='30'/%3E%3Ccircle cx='50' cy='50' r='12'/%3E%3Cpath d='M50 8v12M50 80v12M8 50h12M80 50h12M20 20l9 9M71 71l9 9M80 20l-9 9M29 71l-9 9'/%3E%3C/svg%3E") center / contain no-repeat; }
-.system-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
-.system-links a { pointer-events: auto; display: inline-flex; align-items: center; gap: 6px; padding: 10px 14px; border-radius: 5px; background: #fc780b; color: #001f3f; font-size: 14px; font-weight: 700; text-decoration: none; transition: background .2s, color .2s; }
-.system-links a span { font-weight: 400; opacity: .8; }
-.system-links a:hover { background: #fff; }
-.system-links a:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
-/* El panel abierto queda por encima del botón que lo cubre, para que el enlace reciba el clic. */
-.system-panel.is-open .system-detail { z-index: 5; }
 
 /* Inicio del panel: bienvenida más baja y resumen del catálogo debajo. */
 .admin-welcome.admin-welcome-compacto { height: clamp(300px, 42svh, 460px); min-height: 0; }

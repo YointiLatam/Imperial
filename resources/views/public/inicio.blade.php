@@ -96,16 +96,6 @@
                                 @endforeach
                             </dl>
                         @endif
-                        @if ($panel['enlaces'])
-                            <div class="system-links">
-                                @foreach ($panel['enlaces'] as $enlace)
-                                    <a href="{{ $enlace['url'] }}">
-                                        {{ count($panel['enlaces']) > 1 ? $enlace['nombre'] : 'Ver repuestos' }}
-                                        <span>({{ $enlace['total'] }})</span>
-                                    </a>
-                                @endforeach
-                            </div>
-                        @endif
                     </div>
                 </article>
             @endforeach
