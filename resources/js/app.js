@@ -52,14 +52,21 @@ document.addEventListener("visibilitychange", () => {
     if (!document.hidden) scheduleScroll();
 });
 updateScroll();
-// Carrusel de la portada: cambia cada 6 s con un fundido. Solo se descarga la foto
-// visible y la siguiente; se puede pausar (y no rota si el sistema pide menos movimiento).
+// Carrusel de la portada: cambia cada 6 s con fundido y zoom lento. Solo se descarga
+// la foto visible y la siguiente. Flechas, indicadores con progreso y pausa; no rota
+// solo si el sistema pide menos movimiento.
 const slides = [...document.querySelectorAll(".hero-slide")];
-const dots = [...document.querySelectorAll(".hero-puntos [data-slide]")];
-const motionButton = $("#motion-control");
+if (slides.length) {
+    // Repite la entrada de la primera foto para que también haga el fundido y el zoom.
+    slides[0].classList.remove("is-active");
+    void slides[0].offsetWidth;
+    slides[0].classList.add("is-active");
+}
 if (slides.length > 1) {
+    const dots = [...document.querySelectorAll(".hero-puntos [data-slide]")];
+    const pauseButton = $("#hero-pausa");
     const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
-    let current = 0, timer = 0, paused = reduceMotion.matches;
+    let current = 0, timer = 0, request = 0, paused = reduceMotion.matches;
     const load = (i) => {
         const slide = slides[i];
         if (slide.dataset.src) {
@@ -69,29 +76,37 @@ if (slides.length > 1) {
     };
     const schedule = () => {
         clearTimeout(timer);
+        dots.forEach((dot) => dot.classList.remove("is-timing"));
         if (paused || document.hidden) return;
+        void dots[current].offsetWidth;
+        dots[current].classList.add("is-timing");
         load((current + 1) % slides.length);
-        timer = setTimeout(() => show((current + 1) % slides.length), 6000);
+        timer = setTimeout(() => show(current + 1), 6000);
     };
     async function show(index) {
+        index = (index + slides.length) % slides.length;
         clearTimeout(timer);
+        const mine = ++request;
         load(index);
         try { await slides[index].decode(); } catch {}
+        if (mine !== request || index === current) return schedule();
         slides[current].classList.remove("is-active");
         current = index;
         slides[current].classList.add("is-active");
         dots.forEach((dot, i) => dot.setAttribute("aria-pressed", String(i === current)));
         schedule();
     }
-    const updateButton = () => {
-        motionButton.setAttribute("aria-pressed", String(paused));
-        motionButton.textContent = paused ? "Reanudar carrusel" : "Pausar carrusel";
+    const updatePause = () => {
+        pauseButton.setAttribute("aria-pressed", String(paused));
+        pauseButton.setAttribute("aria-label", paused ? "Reanudar carrusel" : "Pausar carrusel");
     };
     dots.forEach((dot, i) => dot.addEventListener("click", () => show(i)));
-    motionButton.addEventListener("click", () => { paused = !paused; updateButton(); schedule(); });
-    reduceMotion.addEventListener("change", (event) => { paused = event.matches; updateButton(); schedule(); });
+    $('[data-hero="anterior"]').addEventListener("click", () => show(current - 1));
+    $('[data-hero="siguiente"]').addEventListener("click", () => show(current + 1));
+    pauseButton.addEventListener("click", () => { paused = !paused; updatePause(); schedule(); });
+    reduceMotion.addEventListener("change", (event) => { paused = event.matches; updatePause(); schedule(); });
     document.addEventListener("visibilitychange", schedule);
-    updateButton();
+    updatePause();
     schedule();
 }
 

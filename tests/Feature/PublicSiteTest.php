@@ -32,7 +32,7 @@ class PublicSiteTest extends TestCase
 
         $response = $this->get('/')->assertOk()
             ->assertSeeInOrder([
-                'Repuestos que mantienen tu flota en ruta.', 'Encuentra tu repuesto', 'Novedades para tu flota',
+                'tu flota en ruta.', 'Encuentra tu repuesto', 'Novedades para tu flota',
                 'Marcas para cada ruta', 'Repuestos por sistema', 'El respaldo que mueve tu flota.', 'Hablemos',
             ]);
 

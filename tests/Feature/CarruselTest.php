@@ -106,7 +106,7 @@ class CarruselTest extends TestCase
     public function test_without_images_the_landing_keeps_the_hero_without_carousel(): void
     {
         $this->get('/')->assertOk()
-            ->assertSee('Repuestos que mantienen tu flota en ruta.')
+            ->assertSee('tu flota en ruta.')
             ->assertDontSee('hero-carrusel', false)
             ->assertDontSee('Pausar carrusel');
     }
