@@ -140,7 +140,6 @@ class SeoTest extends TestCase
         }
         $this->assertSame([
             url('/'),
-            route('reclamaciones.create'),
             route('catalogo.producto', $activo->slug),
             route('catalogo.producto', $sinImagen->slug),
         ], $urls);

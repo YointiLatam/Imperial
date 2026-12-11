@@ -294,18 +294,6 @@ button:disabled {
     background-size: 16.666% 100%;
     pointer-events: none;
 }
-.truck-stage {
-    position: absolute;
-    inset: 70px 0 0 17%;
-    z-index: 1;
-    transition: opacity 0.8s;
-}
-.truck-stage canvas {
-    width: 100%;
-    height: 100%;
-    display: block;
-    outline: 0;
-}
 .hero-copy {
     position: absolute;
     left: 6vw;
@@ -548,30 +536,6 @@ em {
 .label-suspension {
     left: 55%;
     bottom: 15%;
-}
-.scene-loading {
-    position: absolute;
-    top: 48%;
-    left: 48%;
-    font-size: 9px;
-    letter-spacing: 2px;
-    color: #869fbe;
-    text-align: center;
-}
-.scene-loading span {
-    display: block;
-    width: 28px;
-    height: 28px;
-    border: 1px solid #334b6a;
-    border-top-color: var(--orange);
-    border-radius: 50%;
-    animation: spin 1s linear infinite;
-    margin: 0 auto 15px;
-}
-.scene-loading.failed {
-    left: 20%;
-    max-width: 65%;
-    line-height: 1.7;
 }
 .catalogue {
     background: var(--paper);
@@ -978,10 +942,6 @@ em {
     h1 {
         font-size: 88px;
     }
-    .truck-stage {
-        left: 8%;
-        right: -15%;
-    }
     .hero-description {
         max-width: 280px;
         font-size: 15px;
@@ -1086,9 +1046,6 @@ em {
     }
     .hero-trust {
         display: none;
-    }
-    .truck-stage {
-        inset: 240px -38% 20px -38%;
     }
     .hero-bottom {
         left: 7vw;
@@ -1541,6 +1498,20 @@ em {
     background-repeat: no-repeat;
 }
 .hero-grid { opacity: .25; }
+/* Carrusel de la portada (lo administra el panel). Las fotos se funden una sobre otra y
+   un velo azul mantiene legible el texto de la izquierda. */
+.hero-carrusel{position:absolute;inset:0;z-index:0;overflow:hidden}
+.hero-slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease}
+.hero-slide.is-active{opacity:1}
+.hero-carrusel::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#001f3fe6 0%,#001f3fb3 32%,#001f3f33 68%,#001f3f4d 100%),linear-gradient(0deg,#001f3f99,transparent 45%)}
+.hero-carrusel ~ .hero-grid{z-index:1}
+.hero-puntos{position:absolute;left:6vw;bottom:34px;z-index:4;display:flex;gap:6px}
+.hero-puntos button{position:relative;width:30px;height:24px;padding:0;border:0;background:none;cursor:pointer}
+.hero-puntos button::before{content:'';position:absolute;left:0;right:0;top:10px;height:4px;border-radius:2px;background:#ffffff70;transition:background .3s}
+.hero-puntos button[aria-pressed=true]::before{background:var(--orange)}
+.hero-puntos button:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+@media (max-width:700px){.hero-carrusel::after{background:linear-gradient(180deg,#001f3fed 0%,#001f3fbc 40%,#001f3f55 75%,#001f3faa 100%)}.hero-puntos{left:7vw;bottom:28px}}
+@media (prefers-reduced-motion:reduce){.hero-slide{transition:none}}
 @media (max-width: 700px) { .experience { background-position: 64% center; background-image: linear-gradient(180deg, #001f3fed 0%, #001f3fbc 40%, #001f3f55 75%, #001f3faa 100%), url('/images/hero-workshop.webp'); } }
 .catalogue-list-title { font-family: 'Ruda', sans-serif; font-size: 32px; font-weight: 600; line-height: 1.2; color: #14253b; margin: 36px 0 20px; }
 .product-brand { color: var(--blue); font-size: 14px; font-weight: 600; margin: -2px 0 9px; }
@@ -1663,7 +1634,21 @@ em {
 /* Contact action floats independently of the document layout. */
 .floating-whatsapp{position:fixed;right:24px;bottom:24px;z-index:45;animation:whatsapp-float 3.6s ease-in-out infinite}.floating-whatsapp-link{position:relative;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#168448;border:1px solid #ffffff55;box-shadow:0 6px 20px #001f3f33;cursor:pointer;isolation:isolate}.floating-whatsapp-link img{width:30px;height:30px;filter:brightness(0) invert(1);animation:whatsapp-heartbeat 3.6s ease-in-out infinite}.floating-whatsapp-link::before,.floating-whatsapp-link::after{content:'';position:absolute;inset:-3px;border:2px solid #0347bd;border-radius:50%;pointer-events:none;z-index:-1;animation:whatsapp-wave 3s ease-out infinite}.floating-whatsapp-link::after{animation-delay:1.5s}.floating-whatsapp-link:focus-visible{outline:3px solid #fc780b;outline-offset:5px}.floating-whatsapp-link:hover{background:#126b3c}#floating-whatsapp-status{position:absolute;right:72px;bottom:0;width:220px;padding:12px 15px;background:#001f3f;color:white;border-radius:7px;font-size:13px;line-height:1.5;box-shadow:0 5px 20px #001f3f33;margin:0}@keyframes whatsapp-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}@keyframes whatsapp-heartbeat{0%,35%,65%,100%{transform:scale(1)}43%,55%{transform:scale(1.1)}49%{transform:scale(1)}}@keyframes whatsapp-wave{0%{transform:scale(.95);opacity:.55}100%{transform:scale(1.65);opacity:0}}@media(max-width:700px){.floating-whatsapp{right:18px;bottom:18px}.floating-whatsapp-link{width:50px;height:50px}.floating-whatsapp-link img{width:27px;height:27px}}@media(prefers-reduced-motion:reduce){.floating-whatsapp,.floating-whatsapp-link img,.floating-whatsapp-link::before,.floating-whatsapp-link::after{animation:none}.floating-whatsapp-link::before,.floating-whatsapp-link::after{display:none}}
 
-.team-banner{width:100%;background:#001f3f;overflow:hidden}.team-banner img{display:block;width:100%;height:auto;aspect-ratio:1600/893;object-fit:contain}
+.team-banner{width:100%;background:#001f3f;overflow:hidden}.team-banner>img{display:block;width:100%;height:auto;aspect-ratio:1600/893;object-fit:contain}
+/* Banner del equipo: tarjeta "Importamos y distribuimos" con las marcas de vehículos.
+   Va encima del borde inferior de la foto, mitad sobre ella y mitad sobre el fondo blanco. */
+.team-banner:has(.importamos){background:#fff;overflow:visible}
+.importamos{position:relative;width:min(1080px,92%);margin:-72px auto 0;padding:22px 20px 24px;background:#fff;border-radius:14px;box-shadow:0 18px 44px #001f3f2e;text-align:center;color:#062f89}
+.importamos-titulo{margin:0;font-family:'Ruda',sans-serif;font-weight:800;font-size:clamp(28px,5.4vw,56px);line-height:1.02;letter-spacing:-.01em}
+.importamos-titulo span{color:#f4580b}
+.importamos-texto{margin:8px auto 0;max-width:46ch;font-weight:600;font-size:clamp(14px,1.6vw,20px);line-height:1.35}
+.importamos-marcas{list-style:none;display:flex;align-items:center;justify-content:center;gap:clamp(18px,5vw,72px);margin:18px 0 0;padding:0}
+.importamos-marcas img{display:block;width:auto;height:auto;max-width:100%}
+.importamos-marcas li{flex:0 1 auto;min-width:0}
+.importamos-marcas li:nth-child(1) img{width:clamp(96px,17vw,230px)}
+.importamos-marcas li:nth-child(2) img{width:clamp(70px,12vw,165px)}
+.importamos-marcas li:nth-child(3) img{width:clamp(108px,19vw,250px)}
+@media (min-width:1024px){.importamos{margin-top:-120px;padding:30px 40px 34px}.importamos-texto{max-width:none}}
 .select-field input{width:100%;min-width:0;border:0;background:transparent;color:#14253b;font:inherit;font-size:14px;padding:10px 4px;outline-offset:0}.select-field input:focus-visible{outline:2px solid #fc780b;outline-offset:0}.product-stock>span{font-size:10px}
 
 .similar-section .product-card .product-visual{width:100%;height:230px;aspect-ratio:auto}.similar-section .product-card .product-info{padding:18px}.similar-section .product-card h3{font-size:26px}.similar-section .product-card .product-card-bottom{display:none}
@@ -1746,6 +1731,19 @@ em {
 
 .users-wrapper{flex:1;display:flex;flex-direction:column}
 .brand-thumb{height:32px;width:80px;object-fit:contain}.brand-thumb-empty{font-size:12px;color:#8793a3}.brand-preview{display:block;height:64px;max-width:100%;object-fit:contain;margin-top:12px}.panel-alert{margin:0 0 12px;padding:11px 14px;border:1px solid #c86225;border-radius:6px;background:#fff4ec;color:#8f3d0d;font-size:14px}
+/* Panel: carrusel del inicio. */
+.carrusel-subir{display:grid;gap:12px;justify-items:start;padding:20px;margin-bottom:22px;background:#fff;border:1px solid #d4dce6;border-radius:9px}
+.carrusel-subir label{display:grid;gap:7px;font-weight:600;font-size:14px;width:min(520px,100%)}
+.carrusel-subir input[type=file]{min-height:43px;padding:10px;border:1px solid #b8c4d2;border-radius:5px;font-size:13px;background:#fff}
+.carrusel-vista-previa{display:block;width:min(360px,100%);aspect-ratio:16/9;object-fit:cover;border-radius:6px;background:#edf1f6}
+.user-dialog .carrusel-vista-previa{margin:12px 0 0}
+.carrusel-vacio{padding:18px 20px;background:#fff;border:1px dashed #b8c4d2;border-radius:9px;color:#64748b}
+.carrusel-lista{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.carrusel-lista li{background:#fff;border:1px solid #d4dce6;border-radius:9px;overflow:hidden}
+.carrusel-lista img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#edf1f6}
+.carrusel-acciones{display:flex;align-items:center;gap:8px;padding:10px 12px}
+.carrusel-numero{margin-right:auto;display:inline-grid;place-items:center;min-width:28px;height:28px;border-radius:50%;background:#fc780b;color:#001f3f;font-weight:700;font-size:14px}
+.carrusel-acciones .user-action:disabled{opacity:.35;cursor:default;transform:none}
 [x-cloak] { display: none !important; }
 .products-filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; margin-bottom: 16px; }
 .products-filters label { display: grid; gap: 5px; font-size: 12px; font-weight: 600; color: #14253b; min-width: 170px; }
@@ -1864,103 +1862,6 @@ body.login-page { display: flex; flex-direction: column; min-height: 100vh; min-
 .settings-form .profile-fields + h2 { margin-top: 18px; padding-top: 18px; border-top: 1px solid #d4dce6; }
 .settings-note { margin: -12px 0 14px; color: #5f6d80; font-size: 13px; }
 
-/* Libro de Reclamaciones: enlace del pie y contador del menú del panel. */
-.libro-reclamaciones-enlace { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 6px; padding: 6px 12px; border: 1px solid currentColor; border-radius: 5px; color: inherit; text-decoration: none; letter-spacing: .02em; }
-.libro-reclamaciones-enlace svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linejoin: round; }
-.libro-reclamaciones-enlace:hover { background: #001f3f; color: #fff; }
-.nav-contador { display: inline-grid; place-items: center; min-width: 20px; height: 20px; margin-left: 6px; padding: 0 6px; border-radius: 10px; background: #fc780b; color: #001f3f; font-size: 12px; font-weight: 700; vertical-align: 1px; }
-
-/* Libro de Reclamaciones: formulario público. */
-.reclamos-page { background: #f5f7fa; }
-.reclamos-main { width: min(920px, 92%); margin: 0 auto; padding: 30px 0 64px; color: #14253b; }
-.reclamos-titulo { display: flex; align-items: center; gap: 18px; margin: 8px 0 24px; }
-.reclamos-titulo svg { flex-shrink: 0; width: 56px; height: 56px; fill: #fc780b22; stroke: #fc780b; stroke-width: 2.5; stroke-linejoin: round; }
-.reclamos-titulo h1 { font-family: 'Ruda', sans-serif; font-size: clamp(32px, 5vw, 48px); font-weight: 600; line-height: 1.05; margin: 0 0 6px; }
-.reclamos-titulo p { margin: 0; color: #5f6d80; }
-.reclamos-empresa { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px 24px; padding: 18px 22px; margin-bottom: 22px; background: #001f3f; color: #fff; border-radius: 9px; }
-.reclamos-empresa span { display: block; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #a9b9cd; margin-bottom: 4px; }
-.reclamos-empresa strong { font-weight: 600; overflow-wrap: anywhere; }
-.reclamos-errores { padding: 14px 18px; margin-bottom: 18px; border-left: 4px solid #b63838; background: #fff0f0; color: #7d1f1f; border-radius: 6px; }
-.reclamos-form fieldset { margin: 0 0 18px; padding: 22px; background: #fff; border: 1px solid #d4dce6; border-radius: 9px; }
-.reclamos-form legend { display: flex; align-items: center; gap: 10px; padding: 0 6px; font-weight: 700; font-size: 17px; }
-.reclamos-form legend span { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #fc780b; color: #001f3f; font-size: 14px; }
-.reclamos-campos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 20px; }
-.reclamos-campos > label, .reclamos-acepta { display: grid; gap: 6px; font-size: 14px; font-weight: 600; min-width: 0; }
-.reclamos-campos .ancho { grid-column: 1 / -1; }
-.reclamos-campos small { font-weight: 400; color: #5f6d80; }
-.reclamos-campos input:not([type=checkbox]):not([type=radio]), .reclamos-campos select, .reclamos-campos textarea { width: 100%; min-height: 44px; border: 1px solid #b8c4d2; border-radius: 5px; padding: 10px 12px; background: #fff; color: #14253b; font: inherit; font-size: 15px; font-weight: 400; }
-.reclamos-campos textarea { resize: vertical; }
-.reclamos-campos :is(input, select, textarea):focus-visible, .reclamos-form input[type=checkbox]:focus-visible, .reclamos-form input[type=radio]:focus-visible { outline: 2px solid #fc780b; outline-offset: 2px; }
-.reclamos-campos [aria-invalid=true] { border-color: #b63838; background: #fffafa; }
-.reclamos-error { color: #b63838; font-size: 13px; font-weight: 400; }
-.reclamos-check { display: flex !important; align-items: center; gap: 10px; font-weight: 400 !important; }
-.reclamos-check input { width: 18px; height: 18px; accent-color: #fc780b; flex-shrink: 0; }
-.reclamos-acepta { align-items: flex-start !important; margin: 6px 0 4px; line-height: 1.5; }
-.reclamos-acepta input { margin-top: 2px; }
-.reclamos-opciones { display: flex; gap: 18px; align-items: center; align-self: end; min-height: 44px; }
-.reclamos-opciones label { display: flex; align-items: center; gap: 8px; font-size: 15px; }
-.reclamos-opciones input, .reclamos-tipos input { accent-color: #fc780b; width: 18px; height: 18px; }
-.reclamos-tipos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.reclamos-tipos label { display: flex; gap: 12px; align-items: flex-start; padding: 14px; border: 1px solid #d4dce6; border-radius: 7px; cursor: pointer; font-size: 13px; line-height: 1.45; color: #5f6d80; }
-.reclamos-tipos label:has(input:checked) { border-color: #fc780b; background: #fff7f0; }
-.reclamos-tipos strong { display: block; color: #14253b; font-size: 15px; margin-bottom: 2px; }
-.reclamos-legal { font-size: 13px; line-height: 1.55; color: #5f6d80; margin: 4px 0 14px; }
-.reclamos-legal p { margin: 0 0 6px; }
-.reclamos-trampa { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-.reclamos-enviar { margin-top: 18px; min-height: 48px; padding: 0 26px; border: 0; border-radius: 6px; background: #fc780b; color: #001f3f; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; transition: background .2s, color .2s; }
-.reclamos-enviar:hover { background: #dd5200; color: #fff; }
-.reclamos-enviar:focus-visible { outline: 3px solid #001f3f; outline-offset: 3px; }
-.reclamos-exito { display: flex; gap: 16px; align-items: flex-start; padding: 22px; margin-bottom: 20px; background: #fff; border: 1px solid #d4dce6; border-left: 4px solid #1f8a4c; border-radius: 9px; }
-.reclamos-exito svg { flex-shrink: 0; width: 40px; height: 40px; fill: none; stroke: #1f8a4c; stroke-width: 2; }
-.reclamos-exito h1 { font-family: 'Ruda', sans-serif; font-size: 30px; font-weight: 600; margin: 0 0 6px; }
-.reclamos-exito p { margin: 0; line-height: 1.55; }
-.reclamos-acciones { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
-.reclamos-acciones .reclamos-enviar { margin-top: 0; }
-.reclamos-acciones a { text-decoration: none; display: inline-flex; align-items: center; min-height: 48px; }
-
-/* Hoja ya registrada (constancia y panel). */
-.reclamo-hoja { background: #fff; border: 1px solid #d4dce6; border-radius: 9px; padding: 22px; margin-bottom: 20px; }
-.reclamo-hoja-cabecera { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-bottom: 14px; border-bottom: 2px solid #001f3f; }
-.reclamo-hoja-cabecera > div { display: grid; gap: 3px; font-size: 14px; }
-.reclamo-hoja-cabecera dl { display: flex; gap: 22px; margin: 0; }
-.reclamo-hoja-cabecera dt { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: #5f6d80; }
-.reclamo-hoja-cabecera dd { margin: 2px 0 0; font-weight: 700; }
-.reclamo-hoja h3 { font-size: 15px; margin: 18px 0 8px; color: #001f3f; }
-.reclamo-datos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 20px; margin: 0; }
-.reclamo-datos .ancho { grid-column: 1 / -1; }
-.reclamo-datos dt { font-size: 12px; color: #5f6d80; }
-.reclamo-datos dd { margin: 2px 0 0; font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; }
-.reclamo-pendiente { margin: 0; font-size: 14px; color: #5f6d80; }
-
-/* Panel: estados, aviso y diálogo. */
-.reclamo-estado { display: inline-block; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; }
-.reclamo-estado.pendiente { background: #fff1e3; color: #9a4400; }
-.reclamo-estado.vencida { background: #fde2e2; color: #9b1c1c; }
-.reclamo-estado.respondida { background: #e3f5ea; color: #1b6b3c; }
-.reclamos-aviso { padding: 12px 16px; margin: 0 0 14px; background: #fff; border: 1px solid #d4dce6; border-left: 4px solid #1f8a4c; border-radius: 6px; font-size: 14px; }
-.reclamo-dialog { width: min(780px, 94vw); }
-.reclamo-dialog .reclamo-hoja { padding: 0; border: 0; margin: 0; }
-.reclamo-respuesta { margin-top: 18px; padding-top: 18px; border-top: 1px solid #d4dce6; }
-.reclamo-respuesta label { display: grid; gap: 7px; font-weight: 600; font-size: 14px; }
-.reclamo-respuesta textarea { width: 100%; border: 1px solid #b8c4d2; border-radius: 5px; padding: 10px 12px; font: inherit; font-size: 14px; font-weight: 400; resize: vertical; }
-.reclamo-respuesta > p { margin: 8px 0 0; font-size: 13px; color: #5f6d80; }
-
-@media (max-width: 640px) {
-    .reclamos-main { padding-top: 20px; }
-    .reclamos-form fieldset { padding: 18px 14px; }
-    .reclamos-campos, .reclamos-tipos, .reclamo-datos { grid-template-columns: 1fr; }
-    .reclamos-titulo svg { width: 44px; height: 44px; }
-    .reclamos-acciones > * { flex: 1 1 100%; justify-content: center; }
-}
-
-/* Al imprimir la constancia solo sale la hoja. */
-@media print {
-    .reclamos-page .site-header, .reclamos-page .site-footer, .reclamos-page .floating-whatsapp, .reclamos-acciones, .reclamos-exito svg { display: none !important; }
-    .reclamos-page { background: #fff; }
-    .reclamos-main { width: 100%; padding: 0; }
-    .reclamos-exito, .reclamo-hoja { border: 0; padding: 0; }
-}
-
 /* Inicio del panel sin scroll en pantallas de escritorio: la página ocupa justo la
    ventana, el resumen va en dos columnas y la imagen de bienvenida se queda con el
    alto que sobra. Si la ventana es muy baja, vuelve a aparecer el scroll normal. */
@@ -2037,7 +1938,7 @@ body.login-page { display: flex; flex-direction: column; min-height: 100vh; min-
     .catalogue .novelties-title { font-size: clamp(24px, 1.8vw, 32px); margin: 40px 0 18px; }
     .product-grid { gap: 24px 20px; padding-bottom: 48px; }
     .product-card:hover { transform: translateY(-4px); }
-    .team-banner img { height: clamp(320px, 58vh, 600px); aspect-ratio: auto; object-fit: cover; object-position: center 30%; }
+    .team-banner > img { height: clamp(320px, 58vh, 600px); aspect-ratio: auto; object-fit: cover; object-position: center 30%; }
     .systems-section { padding-top: 64px; padding-bottom: 64px; }
     .systems-heading { margin-bottom: 28px; }
     .about-section { min-height: 0; }

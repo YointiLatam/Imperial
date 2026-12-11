@@ -43,6 +43,8 @@ return [
     'imagenes' => [
         'producto' => 1200,
         'logo' => 600,
+        // Fotos del carrusel del inicio: ocupan toda la pantalla.
+        'carrusel' => 1920,
         'calidad' => 80,
     ],
 
@@ -69,30 +71,30 @@ return [
             'titulo' => 'Frenos',
             'sistemas' => ['Frenos'],
             'imagen' => '/images/sistemas/frenos.webp',
-            'enfoque' => '29% center',
+            'enfoque' => 'center',
             'marcas' => [
                 'WABCO' => 'Compresoras, secadores de aire, válvulas de pedal de freno, válvulas relé y válvulas de 4 vías',
                 'Knorr Bremse' => 'Compresoras y moduladores de aire',
                 'Yumak' => 'Compresoras de aire',
-                'Quinelato' => null,
+                'Quinelato' => 'Kit de reparo de moduladores, compresoras y válvulas',
             ],
         ],
         [
             'titulo' => 'Suspensión y dirección',
             'sistemas' => ['Suspensión', 'Dirección'],
             'imagen' => '/images/sistemas/suspension.webp',
-            'enfoque' => '36% center',
+            'enfoque' => 'center',
             'marcas' => [
                 'SABO' => 'Bolsas de aire',
                 'SEM' => 'Amortiguadores de cabina y de suspensión',
-                'R&G Automotives' => null,
+                'R&G Automotives' => 'Soporte de muelle, soporte de motor delantero y posterior, barra larga y barra en V',
             ],
         ],
         [
             'titulo' => 'Refrigeración',
             'sistemas' => ['Refrigeración'],
             'imagen' => '/images/sistemas/refrigeracion.webp',
-            'enfoque' => '50% center',
+            'enfoque' => 'center',
             'marcas' => [
                 'BEHR' => 'Radiadores e intercooler',
                 'Modine' => 'Enfriadores de caja y de motor',

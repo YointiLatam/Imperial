@@ -6,9 +6,6 @@
             <lastmod>{{ $actualizado->toAtomString() }}</lastmod>
         @endif
     </url>
-    <url>
-        <loc>{{ route('reclamaciones.create') }}</loc>
-    </url>
     @foreach ($productos as $producto)
         <url>
             <loc>{{ route('catalogo.producto', $producto->slug) }}</loc>

@@ -69,15 +69,6 @@
     </div>
 
     <div class="px-4 pt-3 pb-24 text-center text-xs font-extrabold uppercase md:pb-3">
-        <a href="{{ route('reclamaciones.create') }}" class="libro-reclamaciones-enlace">
-            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 7h26a4 4 0 0 1 4 4v30H12a4 4 0 0 1-4-4Z"/><path d="M8 37a4 4 0 0 1 4-4h26M15 15h16M15 21h12"/></svg>
-            Libro de Reclamaciones
-        </a>
-        <br>
         © Todos los derechos reservados – Imperial Parts Import SAC. Desarrollado por <a href="https://yointi.com/" target="_blank" rel="noopener" class="creditos-yointi">Yointi Latam</a>
-        @if ($variant === 'landing')
-            {{-- Crédito obligatorio del modelo 3D (CC BY 4.0). --}}
-            <br><a href="/models/volvo-fmx/license.txt" target="_blank" rel="noopener" class="font-normal normal-case opacity-70">Modelo FMX: Nieve5677 · CC BY 4.0 · adaptado</a>
-        @endif
     </div>
 </footer>

@@ -24,7 +24,7 @@
     RewriteRule ^ index.php [L]
 </IfModule>
 
-# Caché del navegador: en la segunda visita no se vuelven a descargar imágenes ni el camión 3D.
+# Caché del navegador: en la segunda visita no se vuelven a descargar las imágenes.
 <IfModule mod_expires.c>
     ExpiresActive On
     ExpiresByType image/webp "access plus 30 days"
@@ -38,15 +38,5 @@
     # Assets de Vite: llevan hash en el nombre, así que nunca cambian.
     <FilesMatch "-[A-Za-z0-9_-]{8}\.(js|css|woff2)$">
         Header set Cache-Control "public, max-age=31536000, immutable"
-    </FilesMatch>
-    <FilesMatch "\.(glb|hdr)$">
-        Header set Cache-Control "public, max-age=2592000"
-    </FilesMatch>
-</IfModule>
-
-# El modelo 3D y la luz de estudio pesan ~25-30% menos con gzip.
-<IfModule mod_deflate.c>
-    <FilesMatch "\.(glb|hdr)$">
-        SetOutputFilter DEFLATE
     </FilesMatch>
 </IfModule>

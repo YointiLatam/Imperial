@@ -8,7 +8,6 @@
             <div class="settings-grupos">
             <section class="settings-grupo settings-empresa">
             <h2>Empresa</h2>
-            <p class="settings-note">Aparecen en el Libro de Reclamaciones.</p>
             <div class="profile-fields">
                 <label class="profile-validated-field">Razón social
                     <input wire:model="razon_social" name="razon_social" type="text" maxlength="150" autocomplete="off" placeholder="Imperial Parts Import S.A.C." @error('razon_social') aria-invalid="true" @enderror>

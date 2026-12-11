@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Public;
 
 use App\Http\Controllers\Controller;
+use App\Models\CarruselImagen;
 use App\Models\Marca;
 use App\Models\Producto;
 use App\Support\DatosEstructurados;
@@ -15,6 +16,7 @@ class CatalogoController extends Controller
     public function inicio(DatosEstructurados $datos, SistemasDestacados $sistemas): View
     {
         return view('public.inicio', [
+            'carrusel' => CarruselImagen::enOrden()->get(),
             'novedades' => Producto::with(['marca', 'sistema'])->latest('id')->limit(4)->get(),
             'marcas' => Marca::whereNotNull('logo_path')->orderBy('nombre')->get(),
             'sistemasDestacados' => $sistemas->paraInicio(),

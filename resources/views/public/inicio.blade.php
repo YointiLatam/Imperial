@@ -11,15 +11,29 @@
 @endsection
 @section('content')
 <main>
-    <section id="inicio" class="experience" aria-label="Camión y sus componentes">
+    <section id="inicio" class="experience" aria-label="Portada">
         <div class="hero-sticky">
+            @if ($carrusel->isNotEmpty())
+                {{-- Solo se descarga la primera foto; las demás, cuando les toca (data-src). --}}
+                <div class="hero-carrusel" aria-hidden="true">
+                    @foreach ($carrusel as $foto)
+                        <img @class(["hero-slide", "is-active" => $loop->first]) @if ($loop->first) src="{{ $foto->url }}" fetchpriority="high" @else data-src="{{ $foto->url }}" @endif alt="" decoding="async">
+                    @endforeach
+                </div>
+            @endif
             <div class="hero-grid" aria-hidden="true"></div>
-            <div id="truck-stage" class="truck-stage" role="img" aria-label="Modelo tridimensional de un Volvo FMX azul cuyas piezas se separan progresivamente al desplazarte"><div class="scene-loading"><span></span>PREPARANDO EL CAMINO</div></div>
             <div class="hero-copy">
                 <h1 class="hero-phrase">Repuestos que mantienen tu flota en ruta.</h1>
                 <a class="cta" href="#catalogo">Ver repuestos</a>
             </div>
-            <button class="motion-control" id="motion-control" type="button" aria-pressed="false">Pausar animación</button>
+            @if ($carrusel->count() > 1)
+                <div class="hero-puntos" role="group" aria-label="Imágenes de la portada">
+                    @foreach ($carrusel as $foto)
+                        <button type="button" data-slide="{{ $loop->index }}" aria-label="Mostrar imagen {{ $loop->iteration }}" aria-pressed="{{ $loop->first ? "true" : "false" }}"></button>
+                    @endforeach
+                </div>
+                <button class="motion-control" id="motion-control" type="button" aria-pressed="false">Pausar carrusel</button>
+            @endif
         </div>
     </section>
     <section id="catalogo" class="catalogue" aria-labelledby="catalogue-title">
@@ -37,6 +51,15 @@
 
     <section class="team-banner" aria-label="Equipo de Imperial Parts Import SAC">
         <img src="/images/team-banner.webp" alt="Equipo de Imperial junto a un camión de reparto con la identidad de la empresa" width="1400" height="781" loading="lazy" decoding="async">
+        <div class="importamos" data-reveal>
+            <h2 class="importamos-titulo">Importamos y <span>distribuimos</span></h2>
+            <p class="importamos-texto">marcas de repuestos para camiones y buses - vehículos de carga pesada</p>
+            <ul class="importamos-marcas" aria-label="Marcas de vehículos">
+                <li><img src="/images/marcas-vehiculos/volvo.webp" alt="Volvo" width="443" height="69" loading="lazy" decoding="async"></li>
+                <li><img src="/images/marcas-vehiculos/scania.webp" alt="Scania" width="365" height="221" loading="lazy" decoding="async"></li>
+                <li><img src="/images/marcas-vehiculos/mercedes.webp" alt="Mercedes-Benz" width="477" height="143" loading="lazy" decoding="async"></li>
+            </ul>
+        </div>
     </section>
     @if ($marcas->isNotEmpty())
         <section id="marcas" class="brands-section" aria-labelledby="brands-title">

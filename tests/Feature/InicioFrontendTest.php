@@ -84,7 +84,7 @@ class InicioFrontendTest extends TestCase
     public function test_panel_uses_its_own_photo_with_the_configured_focus(): void
     {
         $this->get('/')
-            ->assertSee('src="/images/sistemas/frenos.webp" style="object-position: 29% center"', false);
+            ->assertSee('src="/images/sistemas/frenos.webp" style="object-position: center"', false);
     }
 
     public function test_panel_uses_a_product_photo_or_the_brand_background(): void

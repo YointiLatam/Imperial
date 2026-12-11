@@ -18,11 +18,9 @@
             'admin.usuarios' => $usuario->isAdministrador() ? 'Usuarios' : null,
             'admin.marcas' => 'Marcas',
             'admin.productos' => 'Productos',
-            'admin.reclamaciones' => $usuario->isAdministrador() ? 'Reclamaciones' : null,
+            'admin.carrusel' => $usuario->isAdministrador() ? 'Carrusel' : null,
             'admin.configuracion' => $usuario->isAdministrador() ? 'Configuración' : null,
         ]);
-        // Hojas del Libro de Reclamaciones sin responder (solo las ve el administrador).
-        $reclamosPendientes = $usuario->isAdministrador() ? \App\Models\Reclamacion::whereNull('respondido_at')->count() : 0;
     @endphp
 
     <header class="panel-header">
@@ -31,7 +29,7 @@
     <nav class="panel-nav" aria-label="Administración">
         <ul>
             @foreach ($enlaces as $ruta => $texto)
-                <li><a href="{{ route($ruta) }}" @if (request()->routeIs($ruta)) aria-current="page" @endif>{{ $texto }}@if ($ruta === 'admin.reclamaciones' && $reclamosPendientes)<span class="nav-contador" aria-label="{{ $reclamosPendientes }} sin responder">{{ $reclamosPendientes }}</span>@endif</a></li>
+                <li><a href="{{ route($ruta) }}" @if (request()->routeIs($ruta)) aria-current="page" @endif>{{ $texto }}</a></li>
             @endforeach
             <li>
                 <form method="POST" action="{{ route('logout') }}">
