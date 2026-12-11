@@ -100,7 +100,10 @@ class CarruselTest extends TestCase
             ->assertSee('src="'.Storage::disk('public')->url('carrusel/primera.webp').'"', false)
             ->assertSee('data-src="'.Storage::disk('public')->url('carrusel/segunda.webp').'"', false)
             ->assertSee('Mostrar imagen 2')
-            ->assertSee('Pausar carrusel');
+            ->assertSee('Imagen siguiente')
+            ->assertDontSee('hero-pausa', false)
+            ->assertDontSee('hero-kicker', false)
+            ->assertDontSee('hero-secundario', false);
     }
 
     public function test_without_images_the_landing_keeps_the_hero_without_carousel(): void
@@ -108,7 +111,7 @@ class CarruselTest extends TestCase
         $this->get('/')->assertOk()
             ->assertSee('tu flota en ruta.')
             ->assertDontSee('hero-carrusel', false)
-            ->assertDontSee('Pausar carrusel');
+            ->assertDontSee('Imagen siguiente');
     }
 
     public function test_the_3d_truck_and_the_complaints_book_are_gone(): void

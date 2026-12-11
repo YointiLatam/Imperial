@@ -53,8 +53,9 @@ document.addEventListener("visibilitychange", () => {
 });
 updateScroll();
 // Carrusel de la portada: cambia cada 6 s con fundido y zoom lento. Solo se descarga
-// la foto visible y la siguiente. Flechas, indicadores con progreso y pausa; no rota
-// solo si el sistema pide menos movimiento.
+// la foto visible y la siguiente. Flechas e indicadores con progreso; se detiene
+// mientras el cursor o el foco están en los controles, y no rota sola si el
+// sistema pide menos movimiento.
 const slides = [...document.querySelectorAll(".hero-slide")];
 if (slides.length) {
     // Repite la entrada de la primera foto para que también haga el fundido y el zoom.
@@ -64,9 +65,9 @@ if (slides.length) {
 }
 if (slides.length > 1) {
     const dots = [...document.querySelectorAll(".hero-puntos [data-slide]")];
-    const pauseButton = $("#hero-pausa");
+    const controls = $(".hero-controles");
     const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
-    let current = 0, timer = 0, request = 0, paused = reduceMotion.matches;
+    let current = 0, timer = 0, request = 0, hold = false;
     const load = (i) => {
         const slide = slides[i];
         if (slide.dataset.src) {
@@ -77,7 +78,7 @@ if (slides.length > 1) {
     const schedule = () => {
         clearTimeout(timer);
         dots.forEach((dot) => dot.classList.remove("is-timing"));
-        if (paused || document.hidden) return;
+        if (hold || reduceMotion.matches || document.hidden) return;
         void dots[current].offsetWidth;
         dots[current].classList.add("is-timing");
         load((current + 1) % slides.length);
@@ -96,17 +97,16 @@ if (slides.length > 1) {
         dots.forEach((dot, i) => dot.setAttribute("aria-pressed", String(i === current)));
         schedule();
     }
-    const updatePause = () => {
-        pauseButton.setAttribute("aria-pressed", String(paused));
-        pauseButton.setAttribute("aria-label", paused ? "Reanudar carrusel" : "Pausar carrusel");
-    };
+    const setHold = (value) => { hold = value; schedule(); };
     dots.forEach((dot, i) => dot.addEventListener("click", () => show(i)));
     $('[data-hero="anterior"]').addEventListener("click", () => show(current - 1));
     $('[data-hero="siguiente"]').addEventListener("click", () => show(current + 1));
-    pauseButton.addEventListener("click", () => { paused = !paused; updatePause(); schedule(); });
-    reduceMotion.addEventListener("change", (event) => { paused = event.matches; updatePause(); schedule(); });
+    controls.addEventListener("mouseenter", () => setHold(true));
+    controls.addEventListener("mouseleave", () => setHold(false));
+    controls.addEventListener("focusin", () => setHold(true));
+    controls.addEventListener("focusout", (event) => { if (!controls.contains(event.relatedTarget)) setHold(false); });
+    reduceMotion.addEventListener("change", schedule);
     document.addEventListener("visibilitychange", schedule);
-    updatePause();
     schedule();
 }
 

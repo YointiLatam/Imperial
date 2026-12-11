@@ -10,8 +10,6 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 @endsection
 @section('content')
-@inject('settings', \App\Support\SiteSettings::class)
-@php($whatsappNumero = preg_replace('/\D/', '', $settings->get('whatsapp') ?? ''))
 <main>
     <section id="inicio" class="experience" aria-label="Portada">
         <div class="hero-sticky">
@@ -25,16 +23,10 @@
             @endif
             <div class="hero-grid" aria-hidden="true"></div>
             <div class="hero-copy">
-                <p class="hero-kicker">Importadores de repuestos para transporte pesado</p>
                 <h1 class="hero-phrase">Repuestos que mantienen <br class="hero-salto">tu flota en ruta.</h1>
                 <p class="hero-sub">Volvo, Scania y Mercedes-Benz. Frenos, suspensión, refrigeración y más, con atención para flotas y talleres.</p>
                 <div class="hero-acciones">
                     <a class="cta" href="#catalogo">Ver repuestos <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-                    @if ($whatsappNumero !== '')
-                        <a class="hero-secundario" href="https://wa.me/{{ $whatsappNumero }}?text={{ rawurlencode('Hola, quisiera cotizar repuestos') }}" target="_blank" rel="noopener noreferrer"><img src="/images/brands/whatsapp.svg" width="20" height="20" alt="">Cotizar por WhatsApp</a>
-                    @else
-                        <a class="hero-secundario" href="#contacto">Contáctanos</a>
-                    @endif
                 </div>
             </div>
             @if ($carrusel->count() > 1)
@@ -46,7 +38,6 @@
                         @endforeach
                     </div>
                     <button type="button" class="hero-flecha" data-hero="siguiente" aria-label="Imagen siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
-                    <button type="button" class="hero-pausa" id="hero-pausa" aria-label="Pausar carrusel" aria-pressed="false"><svg class="icono-pausa" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg><svg class="icono-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7Z"/></svg></button>
                 </div>
             @endif
         </div>
