@@ -1,27 +1,8 @@
 import './avisos';
 import './public-site';
-import { createTruckExperience } from "./truck-realistic";
 
 const $ = (selector) => document.querySelector(selector);
-const stage = $("#truck-stage");
-const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
-const scene = createTruckExperience(stage, {
-    onReady() {
-        $(".scene-loading")?.remove();
-        scheduleScroll();
-    },
-    onFallback() {
-        const loading = $(".scene-loading");
-        if (!loading) return;
-        loading.classList.add("failed");
-        loading.textContent =
-            "La escena 3D no está disponible en este navegador. Puedes explorar el catálogo con normalidad.";
-        $(".experience").style.height = "100svh";
-        $("#motion-control").hidden = true;
-    },
-});
-let scrollFrame = 0,
-    paused = reduceMotion.matches;
+let scrollFrame = 0;
 const heroSection = $(".experience");
 const heroCopy = $(".hero-copy");
 const siteHeader = $("#site-header");
@@ -45,12 +26,10 @@ function updateScroll() {
     const progress = range > 0 ? Math.min(1, Math.max(0, -heroBounds.top / range)) : 0;
     const onLight = catalogueSection.getBoundingClientRect().top < 82 &&
         (brandsSection.getBoundingClientRect().top > 82 || contactSection.getBoundingClientRect().top <= 82);
-    const heroProgress = paused ? 0 : progress;
     const interactive = progress <= 0.4;
-    if (heroProgress !== lastHeroProgress) {
-        heroSection.style.setProperty("--progress", heroProgress);
-        scene.update(heroProgress);
-        lastHeroProgress = heroProgress;
+    if (progress !== lastHeroProgress) {
+        heroSection.style.setProperty("--progress", progress);
+        lastHeroProgress = progress;
     }
     if (onLight !== lastHeaderTheme) {
         siteHeader.classList.toggle("on-light", onLight);
@@ -73,23 +52,63 @@ document.addEventListener("visibilitychange", () => {
     if (!document.hidden) scheduleScroll();
 });
 updateScroll();
-function updateMotion() {
-    scene.setPaused(paused);
-    $("#motion-control").setAttribute("aria-pressed", String(paused));
-    $("#motion-control").textContent = paused
-        ? "Activar animación"
-        : "Pausar animación";
-    scheduleScroll();
+// Carrusel de la portada: cambia cada 6 s con fundido y zoom lento. Solo se descarga
+// la foto visible y la siguiente. Flechas e indicadores con progreso; se detiene
+// mientras el cursor o el foco están en los controles, y no rota sola si el
+// sistema pide menos movimiento.
+const slides = [...document.querySelectorAll(".hero-slide")];
+if (slides.length) {
+    // Repite la entrada de la primera foto para que también haga el fundido y el zoom.
+    slides[0].classList.remove("is-active");
+    void slides[0].offsetWidth;
+    slides[0].classList.add("is-active");
 }
-$("#motion-control").addEventListener("click", () => {
-    paused = !paused;
-    updateMotion();
-});
-reduceMotion.addEventListener("change", (e) => {
-    paused = e.matches;
-    updateMotion();
-});
-updateMotion();
+if (slides.length > 1) {
+    const dots = [...document.querySelectorAll(".hero-puntos [data-slide]")];
+    const controls = $(".hero-controles");
+    const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+    let current = 0, timer = 0, request = 0, hold = false;
+    const load = (i) => {
+        const slide = slides[i];
+        if (slide.dataset.src) {
+            slide.src = slide.dataset.src;
+            delete slide.dataset.src;
+        }
+    };
+    const schedule = () => {
+        clearTimeout(timer);
+        dots.forEach((dot) => dot.classList.remove("is-timing"));
+        if (hold || reduceMotion.matches || document.hidden) return;
+        void dots[current].offsetWidth;
+        dots[current].classList.add("is-timing");
+        load((current + 1) % slides.length);
+        timer = setTimeout(() => show(current + 1), 6000);
+    };
+    async function show(index) {
+        index = (index + slides.length) % slides.length;
+        clearTimeout(timer);
+        const mine = ++request;
+        load(index);
+        try { await slides[index].decode(); } catch {}
+        if (mine !== request || index === current) return schedule();
+        slides[current].classList.remove("is-active");
+        current = index;
+        slides[current].classList.add("is-active");
+        dots.forEach((dot, i) => dot.setAttribute("aria-pressed", String(i === current)));
+        schedule();
+    }
+    const setHold = (value) => { hold = value; schedule(); };
+    dots.forEach((dot, i) => dot.addEventListener("click", () => show(i)));
+    $('[data-hero="anterior"]').addEventListener("click", () => show(current - 1));
+    $('[data-hero="siguiente"]').addEventListener("click", () => show(current + 1));
+    controls.addEventListener("mouseenter", () => setHold(true));
+    controls.addEventListener("mouseleave", () => setHold(false));
+    controls.addEventListener("focusin", () => setHold(true));
+    controls.addEventListener("focusout", (event) => { if (!controls.contains(event.relatedTarget)) setHold(false); });
+    reduceMotion.addEventListener("change", schedule);
+    document.addEventListener("visibilitychange", schedule);
+    schedule();
+}
 
 const revealElements = document.querySelectorAll("[data-reveal]");
 const revealObserver = new IntersectionObserver((entries) => {

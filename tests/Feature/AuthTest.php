@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Http\Requests\Auth\LoginRequest;
 use App\Models\User;
+use App\Providers\AppServiceProvider;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
@@ -65,6 +66,15 @@ class AuthTest extends TestCase
             ->assertCookie(Auth::guard()->getRecallerName());
     }
 
+    public function test_production_links_and_redirects_always_use_https(): void
+    {
+        $this->app['env'] = 'production';
+        (new AppServiceProvider($this->app))->boot();
+
+        $this->assertStringStartsWith('https://', url('/login'));
+        $this->assertStringStartsWith('https://', route('admin.inicio'));
+    }
+
     public function test_login_is_blocked_after_too_many_attempts_and_released_after_a_minute(): void
     {
         $user = User::factory()->create();
@@ -106,5 +116,16 @@ class AuthTest extends TestCase
             ->assertSessionMissing('dato');
 
         $this->assertGuest();
+    }
+
+    public function test_logout_asks_for_confirmation_in_a_dialog(): void
+    {
+        $this->actingAs(User::factory()->create())
+            ->get(route('admin.inicio'))
+            ->assertOk()
+            ->assertSee('data-cerrar-sesion', false)
+            ->assertSee('<dialog id="confirmar-cierre"', false)
+            ->assertSee('¿Seguro que quieres salir del panel?')
+            ->assertSeeInOrder(['<dialog id="confirmar-cierre"', 'action="'.route('logout').'"'], false);
     }
 }

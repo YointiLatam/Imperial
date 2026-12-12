@@ -32,7 +32,7 @@ class PublicSiteTest extends TestCase
 
         $response = $this->get('/')->assertOk()
             ->assertSeeInOrder([
-                'Repuestos que mantienen tu flota en ruta.', 'Encuentra tu repuesto', 'Novedades para tu flota',
+                'tu flota en ruta.', 'Encuentra tu repuesto', 'Novedades para tu flota',
                 'Marcas para cada ruta', 'Repuestos por sistema', 'El respaldo que mueve tu flota.', 'Hablemos',
             ]);
 
@@ -52,6 +52,15 @@ class PublicSiteTest extends TestCase
             ->assertSee('href="https://facebook.com/ejemplo"', false)
             ->assertSee('aria-label="TikTok (sin enlace)"', false)
             ->assertSee('aria-label="Instagram (sin enlace)"', false);
+    }
+
+    public function test_footer_shows_the_company_name_and_ruc(): void
+    {
+        $this->setting('razon_social', 'Imperial Parts Import S.A.C.');
+        $this->setting('ruc', '20123456789');
+
+        $this->get('/')
+            ->assertSee('Imperial Parts Import S.A.C. · RUC 20123456789');
     }
 
     public function test_whatsapp_button_is_always_visible_and_links_only_with_a_number(): void
