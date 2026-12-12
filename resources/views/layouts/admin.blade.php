@@ -26,7 +26,7 @@
     @endphp
 
     <header class="panel-header">
-        <a href="{{ route('admin.inicio') }}"><img src="/images/imperial-logo.png" alt="Imperial Parts Import SAC" width="160" height="53"></a>
+        <a href="{{ route('admin.inicio') }}"><img src="/images/imperial-logo.webp" alt="Imperial Parts Import SAC" width="160" height="53"></a>
     </header>
     <nav class="panel-nav" aria-label="Administración">
         <ul>

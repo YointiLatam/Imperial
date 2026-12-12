@@ -8,7 +8,7 @@
 @section('content')
 @inject('settings', \App\Support\SiteSettings::class)
 <main class="login-main">
-    <section class="login-photo" aria-label="Equipo de Imperial"><img src="/images/team-banner.jpg" alt="Equipo de Imperial junto a un camión de reparto" width="1600" height="893" decoding="async" fetchpriority="high"></section>
+    <section class="login-photo" aria-label="Equipo de Imperial"><img src="/images/team-banner.webp" alt="Equipo de Imperial junto a un camión de reparto" width="1400" height="781" decoding="async" fetchpriority="high"></section>
     <section class="login-panel" aria-labelledby="login-title"><div class="login-form-container"><h1 id="login-title">Bienvenido</h1>
         <form id="login-form" method="POST" action="{{ route('login') }}" novalidate>
             @csrf

@@ -36,7 +36,7 @@
     </section>
 
     <section class="team-banner" aria-label="Equipo de Imperial Parts Import SAC">
-        <img src="/images/team-banner.jpg" alt="Equipo de Imperial junto a un camión de reparto con la identidad de la empresa" width="1600" height="893" loading="lazy" decoding="async">
+        <img src="/images/team-banner.webp" alt="Equipo de Imperial junto a un camión de reparto con la identidad de la empresa" width="1400" height="781" loading="lazy" decoding="async">
     </section>
     @if ($marcas->isNotEmpty())
         <section id="marcas" class="brands-section" aria-labelledby="brands-title">
