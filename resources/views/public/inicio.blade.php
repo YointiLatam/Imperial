@@ -55,8 +55,8 @@
         @endif
     </section>
 
-    <section class="team-banner" aria-label="Equipo de Imperial Parts Import SAC">
-        <img src="/images/team-banner.webp" alt="Equipo de Imperial junto a un camión de reparto con la identidad de la empresa" width="1400" height="781" loading="lazy" decoding="async">
+    <section class="team-banner" aria-label="Marcas que importamos y distribuimos">
+        <img src="/images/team-banner.webp" alt="Imperial Parts Import SAC" width="1344" height="756" loading="lazy" decoding="async">
         <div class="importamos">
             <div class="importamos-copy" data-reveal>
                 <h2 class="importamos-titulo">Importamos y <span>distribuimos</span></h2>

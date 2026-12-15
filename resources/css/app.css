@@ -1683,7 +1683,7 @@ em {
    degradado oscuro para que se lea; debajo, cada marca de vehículo en su propia
    tarjeta blanca redondeada, en fila. */
 .team-banner:has(.importamos){position:relative}
-.importamos{position:absolute;inset:auto 0 0;display:flex;flex-direction:column;align-items:flex-start;gap:26px;padding:150px 6vw 40px;background:linear-gradient(0deg,#001f3feb 0%,#001f3fb3 50%,#001f3f00 100%);color:#fff}
+.importamos{position:absolute;inset:auto 0 0;display:flex;flex-direction:column;align-items:flex-start;gap:26px;padding:150px 6vw 40px;background:linear-gradient(0deg,#001f3f8c 0%,#001f3f40 55%,#001f3f00 100%);color:#fff}
 .importamos-copy{min-width:0}
 .importamos-titulo{margin:0;font-family:'Ruda',sans-serif;font-weight:800;font-size:clamp(30px,3.4vw,58px);line-height:1.02;letter-spacing:-.01em;text-shadow:0 2px 18px #001f3f80}
 .importamos-titulo span{color:#fc780b}
@@ -1694,10 +1694,10 @@ em {
 .importamos-marcas li:nth-child(1) img{width:min(100%,clamp(150px,13vw,230px))}
 .importamos-marcas li:nth-child(2) img{width:auto;height:clamp(58px,4.8vw,80px)}
 .importamos-marcas li:nth-child(3) img{width:min(100%,clamp(150px,12.5vw,220px))}
-@media (min-width:1024px){.team-banner:has(.importamos)>img{height:clamp(540px,70vh,700px);object-position:center 25%}}
+@media (min-width:1024px){.team-banner:has(.importamos)>img{height:auto;aspect-ratio:16/9;max-height:860px;object-position:center 35%}}
 @media (max-width:899px){
-    .team-banner:has(.importamos)>img{height:600px;aspect-ratio:auto;object-fit:cover;object-position:42% top}
-    .importamos{align-items:stretch;gap:18px;padding:120px 5vw 22px;background:linear-gradient(0deg,#001f3ff2 0%,#001f3fc7 55%,#001f3f00 100%)}
+    .team-banner:has(.importamos)>img{height:600px;aspect-ratio:auto;object-fit:cover;object-position:50% top}
+    .importamos{align-items:stretch;gap:18px;padding:120px 5vw 22px;background:linear-gradient(0deg,#001f3fa6 0%,#001f3f59 55%,#001f3f00 100%)}
     .importamos-titulo{font-size:clamp(28px,8vw,40px)}
     .importamos-marcas{gap:8px}
     .importamos-marcas li{height:88px;padding:0 6px;border-radius:12px}
