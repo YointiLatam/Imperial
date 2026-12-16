@@ -1430,7 +1430,7 @@ em {
 .login-back svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.5; }
 .login-main { display: grid; grid-template-columns: 52% 48%; min-height: 670px; }
 .login-photo { position: relative; min-width: 0; margin-right: -6vw; clip-path: polygon(0 0,100% 0,83% 100%,0 100%); overflow: hidden; background: #001f3f; }
-.login-photo > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; }
+.login-photo > img { position: absolute; inset: 80px 0 0; width: 100%; height: calc(100% - 80px); object-fit: cover; object-position: 50% 0; }
 .login-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg,#001f3ff0,transparent 60%); }
 .login-photo-copy { position: absolute; z-index: 1; bottom: 60px; left: 6vw; right: 9vw; }
 .login-photo-copy p { color: #e2e9f1; font-size: 11px; font-weight: 600; letter-spacing: 3px; margin: 0 0 20px; }
@@ -1475,7 +1475,7 @@ em {
     .login-back { gap: 5px; font-size: 12px; }
     .login-main { grid-template-columns: 1fr; }
     .login-photo { min-height: 300px; margin-right: 0; clip-path: polygon(0 0,100% 0,100% 85%,0 100%); }
-    .login-photo > img { object-position: 50% 38%; }
+    .login-photo > img { object-position: 50% 0; }
     .login-photo-copy { bottom: 60px; left: 6vw; right: 6vw; }
     .login-photo-copy h1 { font-size: 39px; }
     .login-photo-copy p { font-size: 8px; letter-spacing: 2px; margin-bottom: 14px; }
@@ -1679,11 +1679,12 @@ em {
 .floating-whatsapp{position:fixed;right:24px;bottom:24px;z-index:45;animation:whatsapp-float 3.6s ease-in-out infinite}.floating-whatsapp-link{position:relative;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#168448;border:1px solid #ffffff55;box-shadow:0 6px 20px #001f3f33;cursor:pointer;isolation:isolate}.floating-whatsapp-link img{width:30px;height:30px;filter:brightness(0) invert(1);animation:whatsapp-heartbeat 3.6s ease-in-out infinite}.floating-whatsapp-link::before,.floating-whatsapp-link::after{content:'';position:absolute;inset:-3px;border:2px solid #0347bd;border-radius:50%;pointer-events:none;z-index:-1;animation:whatsapp-wave 3s ease-out infinite}.floating-whatsapp-link::after{animation-delay:1.5s}.floating-whatsapp-link:focus-visible{outline:3px solid #fc780b;outline-offset:5px}.floating-whatsapp-link:hover{background:#126b3c}#floating-whatsapp-status{position:absolute;right:72px;bottom:0;width:220px;padding:12px 15px;background:#001f3f;color:white;border-radius:7px;font-size:13px;line-height:1.5;box-shadow:0 5px 20px #001f3f33;margin:0}@keyframes whatsapp-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}@keyframes whatsapp-heartbeat{0%,35%,65%,100%{transform:scale(1)}43%,55%{transform:scale(1.1)}49%{transform:scale(1)}}@keyframes whatsapp-wave{0%{transform:scale(.95);opacity:.55}100%{transform:scale(1.65);opacity:0}}@media(max-width:700px){.floating-whatsapp{right:18px;bottom:18px}.floating-whatsapp-link{width:50px;height:50px}.floating-whatsapp-link img{width:27px;height:27px}}@media(prefers-reduced-motion:reduce){.floating-whatsapp,.floating-whatsapp-link img,.floating-whatsapp-link::before,.floating-whatsapp-link::after{animation:none}.floating-whatsapp-link::before,.floating-whatsapp-link::after{display:none}}
 
 .team-banner{width:100%;background:#001f3f;overflow:hidden}.team-banner>img{display:block;width:100%;height:auto;aspect-ratio:1600/893;object-fit:contain}
-/* Banner de marcas: fondo blanco con el logo de Imperial; "Importamos y
-   distribuimos" va abajo en azul y, debajo, cada marca de vehículo en su propia
+/* Banner de marcas: fondo blanco con el logo de Imperial centrado; debajo
+   "Importamos y distribuimos" en azul y cada marca de vehículo en su propia
    tarjeta blanca redondeada, en fila. */
-.team-banner:has(.importamos){position:relative;background:#fff}
-.importamos{position:absolute;inset:auto 0 0;display:flex;flex-direction:column;align-items:flex-start;gap:26px;padding:150px 6vw 40px;background:none;color:#0347bd}
+.team-banner:has(.importamos){position:relative;background:#fff;padding:clamp(40px,4.5vw,64px) 0 clamp(44px,4.5vw,64px)}
+.team-banner:has(.importamos)>img{width:clamp(160px,15vw,240px);height:auto;aspect-ratio:auto;margin:0 auto;object-fit:contain}
+.importamos{display:flex;flex-direction:column;align-items:flex-start;gap:26px;padding:clamp(28px,3vw,44px) 6vw 0;color:#0347bd}
 .importamos-copy{min-width:0}
 .importamos-titulo{margin:0;font-family:'Ruda',sans-serif;font-weight:800;font-size:clamp(30px,3.4vw,58px);line-height:1.02;letter-spacing:-.01em;color:#0347bd}
 .importamos-titulo span{color:#fc780b}
@@ -1694,10 +1695,8 @@ em {
 .importamos-marcas li:nth-child(1) img{width:min(100%,clamp(150px,13vw,230px))}
 .importamos-marcas li:nth-child(2) img{width:auto;height:clamp(58px,4.8vw,80px)}
 .importamos-marcas li:nth-child(3) img{width:min(100%,clamp(150px,12.5vw,220px))}
-@media (min-width:1024px){.team-banner:has(.importamos)>img{height:auto;aspect-ratio:16/9;max-height:860px;object-position:center 35%}}
 @media (max-width:899px){
-    .team-banner:has(.importamos)>img{height:600px;aspect-ratio:auto;object-fit:cover;object-position:50% top}
-    .importamos{align-items:stretch;gap:18px;padding:120px 5vw 22px;background:none}
+    .importamos{align-items:stretch;gap:18px;padding:24px 5vw 0}
     .importamos-titulo{font-size:clamp(28px,8vw,40px)}
     .importamos-marcas{gap:8px}
     .importamos-marcas li{height:88px;padding:0 6px;border-radius:12px}

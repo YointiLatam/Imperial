@@ -56,7 +56,7 @@
     </section>
 
     <section class="team-banner" aria-label="Marcas que importamos y distribuimos">
-        <img src="/images/team-banner.webp" alt="Imperial Parts Import SAC" width="1344" height="756" loading="lazy" decoding="async">
+        <img src="/images/banner-logo.webp" alt="Imperial Parts Import SAC" width="278" height="346" loading="lazy" decoding="async">
         <div class="importamos">
             <div class="importamos-copy" data-reveal>
                 <h2 class="importamos-titulo">Importamos y <span>distribuimos</span></h2>
