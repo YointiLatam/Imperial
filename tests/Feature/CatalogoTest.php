@@ -96,6 +96,13 @@ class CatalogoTest extends TestCase
         Livewire::test(Catalogo::class)->assertSee('FUERA DE STOCK')->assertDontSee('EN STOCK');
     }
 
+    public function test_products_in_stock_have_no_label(): void
+    {
+        Producto::factory()->create(['stock' => 5]);
+
+        Livewire::test(Catalogo::class)->assertDontSee('EN STOCK')->assertDontSee('FUERA DE STOCK');
+    }
+
     public function test_deleted_products_do_not_appear(): void
     {
         Producto::factory()->create(['nombre' => 'Producto retirado'])->delete();

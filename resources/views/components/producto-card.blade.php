@@ -3,7 +3,7 @@
 <a {{ $attributes->class('product-card') }} data-producto="{{ $producto['id'] }}"
    href="{{ route('catalogo.producto', $producto['slug']) }}" aria-label="Ver {{ $producto['name'] }}">
     <div class="product-visual">
-        <span class="product-stock {{ $producto['stock'] ? '' : 'out' }}">{{ $producto['stock'] ? 'EN STOCK' : 'FUERA DE STOCK' }}</span>
+        @unless ($producto['stock'])<span class="product-stock out">FUERA DE STOCK</span>@endunless
         <img src="{{ $producto['image'] ?? '/images/catalog/placeholder.svg' }}" alt="{{ $producto['name'] }}" width="600" height="520" loading="lazy" decoding="async">
     </div>
     <div class="product-info">
