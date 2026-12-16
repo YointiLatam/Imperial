@@ -1715,7 +1715,9 @@ em {
 /* Header: menú visible en escritorio, botón en pantallas angostas */
 .menu-toggle { display: none; }
 .site-header .brand .imperial-logo { width: 180px; height: auto; }
-.site-header:not(.on-light) .brand { background: #fff; border-radius: 10px; padding: 6px 10px; }
+.site-header .brand .imperial-logo-blanco { display: none; }
+.site-header:not(.on-light) .brand .imperial-logo-color { display: none; }
+.site-header:not(.on-light) .brand .imperial-logo-blanco { display: block; }
 @media (min-width: 1024px) {
     .header-links, .navigation-open .header-links {
         position: static; display: flex; max-width: none; width: auto; margin: 0; padding: 0;
@@ -1741,6 +1743,10 @@ em {
 .catalogue-heading { justify-content: center; text-align: center; }
 .novelties-title { font-size: 26px; margin: 48px 0 20px; }
 .product-card { border: 2px solid #dd5200; border-radius: 14px; overflow: hidden; background: #f6f7ed; }
+/* Tarjeta en columna: la franja de abajo crece hasta el final aunque la tarjeta vecina tenga más texto. */
+.product-card { display: flex; flex-direction: column; }
+.product-card > .product-visual { flex-shrink: 0; }
+.product-card > .product-info { flex: 1; }
 .product-card[hidden] { display: none; }
 .product-stock { position: absolute; top: 0; right: 0; left: auto; width: auto; transform: none; z-index: 1; background: #dd5200; color: #fff; font-size: 11px; font-weight: 800; padding: 6px 12px; border-radius: 0 0 0 10px; }
 .product-stock.out { background: #dd5200; }

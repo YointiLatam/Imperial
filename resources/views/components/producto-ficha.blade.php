@@ -3,7 +3,6 @@
 
 <div class="public-product-layout">
     <div class="public-product-photo">
-        @unless ($producto['stock'])<span class="detail-stock out">Fuera de stock</span>@endunless
         <img src="{{ $producto['image'] ?? '/images/catalog/placeholder.svg' }}" alt="{{ $producto['name'] }}" width="600" height="520">
     </div>
     <article class="public-product-info">

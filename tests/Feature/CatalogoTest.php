@@ -89,18 +89,14 @@ class CatalogoTest extends TestCase
             ->assertSee('Tensor')->assertDontSee('Cruceta');
     }
 
-    public function test_cards_show_the_stock_state(): void
+    public function test_cards_have_no_stock_label(): void
     {
         Producto::factory()->create(['stock' => 0]);
-
-        Livewire::test(Catalogo::class)->assertSee('FUERA DE STOCK')->assertDontSee('EN STOCK');
-    }
-
-    public function test_products_in_stock_have_no_label(): void
-    {
         Producto::factory()->create(['stock' => 5]);
 
-        Livewire::test(Catalogo::class)->assertDontSee('EN STOCK')->assertDontSee('FUERA DE STOCK');
+        Livewire::test(Catalogo::class)
+            ->assertDontSee('product-stock', false)
+            ->assertDontSee('EN STOCK')->assertDontSee('FUERA DE STOCK');
     }
 
     public function test_deleted_products_do_not_appear(): void
