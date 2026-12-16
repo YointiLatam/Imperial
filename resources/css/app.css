@@ -1434,7 +1434,7 @@ em {
 .login-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg,#001f3ff0,transparent 60%); }
 .login-photo-copy { position: absolute; z-index: 1; bottom: 60px; left: 6vw; right: 9vw; }
 .login-photo-copy p { color: #e2e9f1; font-size: 11px; font-weight: 600; letter-spacing: 3px; margin: 0 0 20px; }
-.login-photo-copy h1 { color: #fff; font-family: 'Ruda', sans-serif; font-size: clamp(40px,4.1vw,66px); font-weight: 600; letter-spacing: -.7px; line-height: 1.03; margin: 0; }
+.login-photo-copy h2 { color: #fff; font-family: 'Ruda', sans-serif; font-size: clamp(40px,4.1vw,66px); font-weight: 600; letter-spacing: -.7px; line-height: 1.03; margin: 0; }
 .login-photo-copy > span { display: block; width: 120px; height: 3px; background: var(--orange); margin-top: 27px; }
 .login-panel { padding: 55px 5vw 50px 6vw; display: flex; align-items: center; justify-content: center; min-width: 0; }
 .login-form-container { width: 100%; max-width: 440px; }
@@ -1474,10 +1474,10 @@ em {
     .login-header { height: 74px; }
     .login-back { gap: 5px; font-size: 12px; }
     .login-main { grid-template-columns: 1fr; }
-    .login-photo { min-height: 300px; margin-right: 0; clip-path: polygon(0 0,100% 0,100% 85%,0 100%); }
+    .login-photo { min-height: 440px; margin-right: 0; clip-path: polygon(0 0,100% 0,100% 85%,0 100%); }
     .login-photo > img { right: 0; width: 100%; object-position: 50% 0; }
     .login-photo-copy { bottom: 60px; left: 6vw; right: 6vw; }
-    .login-photo-copy h1 { font-size: 39px; }
+    .login-photo-copy h2 { font-size: 28px; }
     .login-photo-copy p { font-size: 8px; letter-spacing: 2px; margin-bottom: 14px; }
     .login-photo-copy > span { width: 80px; margin-top: 17px; }
     .login-panel { padding: 25px 6vw 45px; }
@@ -1488,7 +1488,7 @@ em {
 }
 @media (prefers-reduced-motion: reduce) { .login-input, .login-submit { transition: none; } }
 .login-photo-copy { bottom: 28px; }
-.login-photo-copy p { margin-bottom: 0; }
+.login-photo-copy p { margin-bottom: 14px; }
 @media (max-width: 700px) { .login-photo-copy { bottom: 55px; } }
 
 .experience {
