@@ -81,7 +81,7 @@
                                 <td>{{ $producto->oem ?? '—' }}</td>
                                 <td>{{ $producto->sistema->nombre }}</td>
                                 <td>{{ $producto->stock }}</td>
-                                <td>{{ $producto->precio === null ? '—' : 'S/ '.number_format((float) $producto->precio, 2) }}</td>
+                                <td>{{ $producto->precio === null ? '—' : 'US$ '.number_format((float) $producto->precio, 2) }}</td>
                                 <td title="{{ $producto->descripcion }}">{{ $producto->descripcion ?? '—' }}</td>
                                 <td title="{{ $producto->aplicacion }}">{{ $producto->aplicacion ?? '—' }}</td>
                                 <td>
@@ -182,7 +182,7 @@
                         <input wire:model="oem" name="oem" type="text" maxlength="50" autocomplete="off">
                         @error('oem') <span class="user-field-hint">{{ $message }}</span> @enderror
                     </label>
-                    <label>Precio en S/ (opcional)
+                    <label>Precio en US$ (opcional)
                         <input wire:model="precio" name="precio" type="number" min="0" step="0.01" inputmode="decimal">
                         @error('precio') <span class="user-field-hint">{{ $message }}</span> @enderror
                     </label>

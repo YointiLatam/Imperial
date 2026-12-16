@@ -50,13 +50,13 @@ class ProductosTest extends TestCase
         $this->assertNull($producto->oem);
     }
 
-    public function test_the_listing_shows_the_image_and_the_price_in_soles(): void
+    public function test_the_listing_shows_the_image_and_the_price_in_dollars(): void
     {
         $producto = $this->productoConImagen(['precio' => 1250.5]);
 
         $this->componente()
             ->assertSee($producto->imagen_url, false)
-            ->assertSee('S/ 1,250.50');
+            ->assertSee('US$ 1,250.50')->assertDontSee('S/ 1,250.50');
     }
 
     public function test_required_fields_are_validated(): void
