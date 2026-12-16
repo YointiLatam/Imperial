@@ -108,6 +108,11 @@
                 </article>
             @endforeach
         </div>
+        {{-- Solo en pantallas angostas, donde los sistemas van en una fila deslizable. --}}
+        <div class="system-flechas">
+            <button type="button" data-sistemas="anterior" aria-label="Sistemas anteriores" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+            <button type="button" data-sistemas="siguiente" aria-label="Más sistemas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        </div>
     </section>
     <section id="nosotros" class="about-section" aria-labelledby="about-title">
         <div class="about-content">
