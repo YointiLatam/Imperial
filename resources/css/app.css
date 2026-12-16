@@ -1429,8 +1429,8 @@ em {
 .login-back:hover { color: var(--orange); }
 .login-back svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.5; }
 .login-main { display: grid; grid-template-columns: 52% 48%; min-height: 670px; }
-.login-photo { position: relative; min-width: 0; margin-right: -6vw; clip-path: polygon(0 0,100% 0,83% 100%,0 100%); overflow: hidden; background: #001f3f; }
-.login-photo > img { position: absolute; inset: 80px 0 0; width: 100%; height: calc(100% - 80px); object-fit: cover; object-position: 50% 0; }
+.login-photo { position: relative; min-width: 0; margin-right: -6vw; clip-path: polygon(0 0,100% 0,83% 100%,0 100%); overflow: hidden; background: #fff; }
+.login-photo > img { position: absolute; inset: 80px 4% 0 0; width: 96%; height: calc(100% - 80px); object-fit: cover; object-position: 50% 0; }
 .login-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg,#001f3ff0,transparent 60%); }
 .login-photo-copy { position: absolute; z-index: 1; bottom: 60px; left: 6vw; right: 9vw; }
 .login-photo-copy p { color: #e2e9f1; font-size: 11px; font-weight: 600; letter-spacing: 3px; margin: 0 0 20px; }
@@ -1475,7 +1475,7 @@ em {
     .login-back { gap: 5px; font-size: 12px; }
     .login-main { grid-template-columns: 1fr; }
     .login-photo { min-height: 300px; margin-right: 0; clip-path: polygon(0 0,100% 0,100% 85%,0 100%); }
-    .login-photo > img { object-position: 50% 0; }
+    .login-photo > img { right: 0; width: 100%; object-position: 50% 0; }
     .login-photo-copy { bottom: 60px; left: 6vw; right: 6vw; }
     .login-photo-copy h1 { font-size: 39px; }
     .login-photo-copy p { font-size: 8px; letter-spacing: 2px; margin-bottom: 14px; }
