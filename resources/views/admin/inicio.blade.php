@@ -46,7 +46,7 @@ dots.forEach((dot,i)=>dot.addEventListener('click',()=>showSlide(i)));document.a
 @php
     $tarjetas = [
         ['Productos publicados', $resumen['productos'], route('admin.productos'), null],
-        ['Sin stock', $resumen['sinStock'], route('admin.productos', ['stock' => 'sin']), 'Se muestran como “Fuera de stock”.'],
+        ['Sin stock', $resumen['sinStock'], route('admin.productos', ['stock' => 'sin']), 'Productos con stock en 0.'],
         ['Sin foto', $resumen['sinFoto'], route('admin.productos', ['foto' => 'sin']), 'Se ven con una imagen genérica.'],
         ['En la papelera', $resumen['eliminados'], route('admin.productos', ['ver' => 'eliminados']), 'Se pueden restaurar.'],
         ['Marcas', $resumen['marcas'], route('admin.marcas'), null],

@@ -1429,13 +1429,13 @@ em {
 .login-back:hover { color: var(--orange); }
 .login-back svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.5; }
 .login-main { display: grid; grid-template-columns: 52% 48%; min-height: 670px; }
-.login-photo { position: relative; min-width: 0; margin-right: -6vw; clip-path: polygon(0 0,100% 0,83% 100%,0 100%); overflow: hidden; background: #001f3f; }
-.login-photo > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; }
+.login-photo { position: relative; min-width: 0; margin-right: -6vw; clip-path: polygon(0 0,100% 0,83% 100%,0 100%); overflow: hidden; background: #fff; }
+.login-photo > img { position: absolute; inset: 80px 4% 0 0; width: 96%; height: calc(100% - 80px); object-fit: cover; object-position: 50% 0; }
 .login-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg,#001f3ff0,transparent 60%); }
 .login-photo-copy { position: absolute; z-index: 1; bottom: 60px; left: 6vw; right: 9vw; }
 .login-photo-copy p { color: #e2e9f1; font-size: 11px; font-weight: 600; letter-spacing: 3px; margin: 0 0 20px; }
-.login-photo-copy h1 { color: #fff; font-family: 'Ruda', sans-serif; font-size: clamp(40px,4.1vw,66px); font-weight: 600; letter-spacing: -.7px; line-height: 1.03; margin: 0; }
-.login-photo-copy > span { display: block; width: 120px; height: 3px; background: var(--orange); margin-top: 27px; }
+.login-photo-copy h2 { color: #fff; font-family: 'Ruda', sans-serif; font-size: clamp(26px,2.4vw,38px); font-weight: 600; letter-spacing: -.7px; line-height: 1.03; margin: 0; }
+.login-photo-copy > span { display: block; width: 90px; height: 3px; background: var(--orange); margin-top: 16px; }
 .login-panel { padding: 55px 5vw 50px 6vw; display: flex; align-items: center; justify-content: center; min-width: 0; }
 .login-form-container { width: 100%; max-width: 440px; }
 .login-eyebrow { color: #14253b; font-size: 11px; letter-spacing: 2.3px; font-weight: 700; margin: 0 0 18px; }
@@ -1474,10 +1474,10 @@ em {
     .login-header { height: 74px; }
     .login-back { gap: 5px; font-size: 12px; }
     .login-main { grid-template-columns: 1fr; }
-    .login-photo { min-height: 300px; margin-right: 0; clip-path: polygon(0 0,100% 0,100% 85%,0 100%); }
-    .login-photo > img { object-position: 50% 38%; }
+    .login-photo { min-height: 380px; margin-right: 0; clip-path: polygon(0 0,100% 0,100% 85%,0 100%); }
+    .login-photo > img { right: 0; width: 100%; object-position: 50% 0; }
     .login-photo-copy { bottom: 60px; left: 6vw; right: 6vw; }
-    .login-photo-copy h1 { font-size: 39px; }
+    .login-photo-copy h2 { font-size: 24px; }
     .login-photo-copy p { font-size: 8px; letter-spacing: 2px; margin-bottom: 14px; }
     .login-photo-copy > span { width: 80px; margin-top: 17px; }
     .login-panel { padding: 25px 6vw 45px; }
@@ -1488,7 +1488,7 @@ em {
 }
 @media (prefers-reduced-motion: reduce) { .login-input, .login-submit { transition: none; } }
 .login-photo-copy { bottom: 28px; }
-.login-photo-copy p { margin-bottom: 0; }
+.login-photo-copy p { margin-bottom: 14px; }
 @media (max-width: 700px) { .login-photo-copy { bottom: 55px; } }
 
 .experience {
@@ -1679,25 +1679,24 @@ em {
 .floating-whatsapp{position:fixed;right:24px;bottom:24px;z-index:45;animation:whatsapp-float 3.6s ease-in-out infinite}.floating-whatsapp-link{position:relative;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#168448;border:1px solid #ffffff55;box-shadow:0 6px 20px #001f3f33;cursor:pointer;isolation:isolate}.floating-whatsapp-link img{width:30px;height:30px;filter:brightness(0) invert(1);animation:whatsapp-heartbeat 3.6s ease-in-out infinite}.floating-whatsapp-link::before,.floating-whatsapp-link::after{content:'';position:absolute;inset:-3px;border:2px solid #0347bd;border-radius:50%;pointer-events:none;z-index:-1;animation:whatsapp-wave 3s ease-out infinite}.floating-whatsapp-link::after{animation-delay:1.5s}.floating-whatsapp-link:focus-visible{outline:3px solid #fc780b;outline-offset:5px}.floating-whatsapp-link:hover{background:#126b3c}#floating-whatsapp-status{position:absolute;right:72px;bottom:0;width:220px;padding:12px 15px;background:#001f3f;color:white;border-radius:7px;font-size:13px;line-height:1.5;box-shadow:0 5px 20px #001f3f33;margin:0}@keyframes whatsapp-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}@keyframes whatsapp-heartbeat{0%,35%,65%,100%{transform:scale(1)}43%,55%{transform:scale(1.1)}49%{transform:scale(1)}}@keyframes whatsapp-wave{0%{transform:scale(.95);opacity:.55}100%{transform:scale(1.65);opacity:0}}@media(max-width:700px){.floating-whatsapp{right:18px;bottom:18px}.floating-whatsapp-link{width:50px;height:50px}.floating-whatsapp-link img{width:27px;height:27px}}@media(prefers-reduced-motion:reduce){.floating-whatsapp,.floating-whatsapp-link img,.floating-whatsapp-link::before,.floating-whatsapp-link::after{animation:none}.floating-whatsapp-link::before,.floating-whatsapp-link::after{display:none}}
 
 .team-banner{width:100%;background:#001f3f;overflow:hidden}.team-banner>img{display:block;width:100%;height:auto;aspect-ratio:1600/893;object-fit:contain}
-/* Banner del equipo: "Importamos y distribuimos" va sobre la foto, abajo, con un
-   degradado oscuro para que se lea; debajo, cada marca de vehículo en su propia
+/* Banner de marcas: fondo blanco con el logo de Imperial centrado; debajo
+   "Importamos y distribuimos" en azul y cada marca de vehículo en su propia
    tarjeta blanca redondeada, en fila. */
-.team-banner:has(.importamos){position:relative}
-.importamos{position:absolute;inset:auto 0 0;display:flex;flex-direction:column;align-items:flex-start;gap:26px;padding:150px 6vw 40px;background:linear-gradient(0deg,#001f3f8c 0%,#001f3f40 55%,#001f3f00 100%);color:#fff}
+.team-banner:has(.importamos){position:relative;background:#fff;padding:clamp(40px,4.5vw,64px) 0 clamp(44px,4.5vw,64px)}
+.team-banner:has(.importamos)>img{width:clamp(160px,15vw,240px);height:auto;aspect-ratio:auto;margin:0 auto;object-fit:contain}
+.importamos{display:flex;flex-direction:column;align-items:flex-start;gap:26px;padding:clamp(28px,3vw,44px) 6vw 0;color:#0347bd}
 .importamos-copy{min-width:0}
-.importamos-titulo{margin:0;font-family:'Ruda',sans-serif;font-weight:800;font-size:clamp(30px,3.4vw,58px);line-height:1.02;letter-spacing:-.01em;text-shadow:0 2px 18px #001f3f80}
+.importamos-titulo{margin:0;font-family:'Ruda',sans-serif;font-weight:800;font-size:clamp(30px,3.4vw,58px);line-height:1.02;letter-spacing:-.01em;color:#0347bd}
 .importamos-titulo span{color:#fc780b}
-.importamos-texto{margin:10px 0 0;max-width:none;color:#e3eaf4;font-weight:600;font-size:clamp(14px,1.25vw,19px);line-height:1.4}
+.importamos-texto{margin:10px 0 0;max-width:none;color:#0347bd;font-weight:600;font-size:clamp(14px,1.25vw,19px);line-height:1.4}
 .importamos-marcas{list-style:none;align-self:stretch;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,1.6vw,24px);margin:0;padding:0}
-.importamos-marcas li{display:flex;justify-content:center;align-items:center;min-width:0;height:clamp(100px,8vw,130px);padding:0 clamp(20px,2.4vw,40px);background:#e6ecf4db;border:1px solid #ffffff73;border-radius:18px;box-shadow:0 14px 32px #001f3f4d;backdrop-filter:blur(10px)}
+.importamos-marcas li{display:flex;justify-content:center;align-items:center;min-width:0;height:clamp(100px,8vw,130px);padding:0 clamp(20px,2.4vw,40px);background:#fff;border:1px solid #dbe3ee;border-radius:18px;box-shadow:0 12px 30px #001f3f1f}
 .importamos-marcas img{display:block;width:auto;height:auto;max-width:100%}
 .importamos-marcas li:nth-child(1) img{width:min(100%,clamp(150px,13vw,230px))}
 .importamos-marcas li:nth-child(2) img{width:auto;height:clamp(58px,4.8vw,80px)}
 .importamos-marcas li:nth-child(3) img{width:min(100%,clamp(150px,12.5vw,220px))}
-@media (min-width:1024px){.team-banner:has(.importamos)>img{height:auto;aspect-ratio:16/9;max-height:860px;object-position:center 35%}}
 @media (max-width:899px){
-    .team-banner:has(.importamos)>img{height:600px;aspect-ratio:auto;object-fit:cover;object-position:50% top}
-    .importamos{align-items:stretch;gap:18px;padding:120px 5vw 22px;background:linear-gradient(0deg,#001f3fa6 0%,#001f3f59 55%,#001f3f00 100%)}
+    .importamos{align-items:stretch;gap:18px;padding:24px 5vw 0}
     .importamos-titulo{font-size:clamp(28px,8vw,40px)}
     .importamos-marcas{gap:8px}
     .importamos-marcas li{height:88px;padding:0 6px;border-radius:12px}
@@ -1716,7 +1715,9 @@ em {
 /* Header: menú visible en escritorio, botón en pantallas angostas */
 .menu-toggle { display: none; }
 .site-header .brand .imperial-logo { width: 180px; height: auto; }
-.site-header:not(.on-light) .brand { background: #fff; border-radius: 10px; padding: 6px 10px; }
+.site-header .brand .imperial-logo-blanco { display: none; }
+.site-header:not(.on-light) .brand .imperial-logo-color { display: none; }
+.site-header:not(.on-light) .brand .imperial-logo-blanco { display: block; }
 @media (min-width: 1024px) {
     .header-links, .navigation-open .header-links {
         position: static; display: flex; max-width: none; width: auto; margin: 0; padding: 0;
@@ -1742,6 +1743,10 @@ em {
 .catalogue-heading { justify-content: center; text-align: center; }
 .novelties-title { font-size: 26px; margin: 48px 0 20px; }
 .product-card { border: 2px solid #dd5200; border-radius: 14px; overflow: hidden; background: #f6f7ed; }
+/* Tarjeta en columna: la franja de abajo crece hasta el final aunque la tarjeta vecina tenga más texto. */
+.product-card { display: flex; flex-direction: column; }
+.product-card > .product-visual { flex-shrink: 0; }
+.product-card > .product-info { flex: 1; }
 .product-card[hidden] { display: none; }
 .product-stock { position: absolute; top: 0; right: 0; left: auto; width: auto; transform: none; z-index: 1; background: #dd5200; color: #fff; font-size: 11px; font-weight: 800; padding: 6px 12px; border-radius: 0 0 0 10px; }
 .product-stock.out { background: #dd5200; }

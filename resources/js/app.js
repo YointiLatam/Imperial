@@ -151,3 +151,17 @@ document.querySelectorAll('.about-tarjeta').forEach(tarjeta => {
         if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); girar(); }
     });
 });
+
+// En celular los sistemas van en una fila que se desliza hacia el costado y el
+// navegador no descarga las imágenes que quedan fuera de la pantalla hasta que
+// se desliza. Al acercarse a la sección se piden todas, para que no aparezcan
+// en blanco con una conexión lenta.
+const systemsSection = document.querySelector('.systems-section');
+if (systemsSection && 'IntersectionObserver' in window) {
+    const preload = new IntersectionObserver(entries => {
+        if (!entries.some(entry => entry.isIntersecting)) return;
+        systemsSection.querySelectorAll('img[loading="lazy"]').forEach(img => { img.loading = 'eager'; });
+        preload.disconnect();
+    }, { rootMargin: '800px 0px' });
+    preload.observe(systemsSection);
+}
