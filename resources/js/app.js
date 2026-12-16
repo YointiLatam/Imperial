@@ -165,3 +165,23 @@ if (systemsSection && 'IntersectionObserver' in window) {
     }, { rootMargin: '800px 0px' });
     preload.observe(systemsSection);
 }
+
+// Flechas de la fila de sistemas (solo visibles en pantallas angostas): avanzan
+// o retroceden lo que ocupan dos tarjetas y se apagan en los extremos.
+const systemRow = document.querySelector('.system-panels');
+const systemArrows = document.querySelectorAll('[data-sistemas]');
+if (systemRow && systemArrows.length) {
+    const updateArrows = () => {
+        const max = systemRow.scrollWidth - systemRow.clientWidth - 4;
+        systemArrows.forEach(button => {
+            button.disabled = button.dataset.sistemas === 'anterior' ? systemRow.scrollLeft <= 4 : systemRow.scrollLeft >= max;
+        });
+    };
+    systemArrows.forEach(button => button.addEventListener('click', () => {
+        const step = (systemRow.querySelector('.system-panel')?.offsetWidth ?? 155) * 2;
+        systemRow.scrollBy({ left: button.dataset.sistemas === 'anterior' ? -step : step, behavior: 'smooth' });
+    }));
+    systemRow.addEventListener('scroll', updateArrows, { passive: true });
+    addEventListener('resize', updateArrows);
+    updateArrows();
+}

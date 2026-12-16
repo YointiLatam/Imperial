@@ -2003,3 +2003,15 @@ body.login-page { display: flex; flex-direction: column; min-height: 100vh; min-
 @media (min-width: 1200px) {
     .product-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
+
+/* Repuestos por sistema: flechas para recorrer la fila en pantallas angostas.
+   touch-action deja claro al navegador que la fila se desliza con el dedo. */
+.system-flechas { display: none; }
+@media (max-width: 900px) {
+    .system-panels { touch-action: pan-x pan-y; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+    .system-flechas { display: flex; justify-content: center; gap: 14px; margin-top: 14px; }
+    .system-flechas button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: #001f3f; color: #fff; cursor: pointer; box-shadow: 0 4px 12px #001f3f40; transition: opacity .2s; }
+    .system-flechas button:disabled { opacity: .35; cursor: default; }
+    .system-flechas button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+    .system-flechas svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+}
