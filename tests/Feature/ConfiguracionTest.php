@@ -99,12 +99,16 @@ class ConfiguracionTest extends TestCase
 
         $this->formulario()->set('whatsapp', '+34 612 345 678')->call('guardar')->assertHasNoErrors();
         $this->assertSame('+34 612 345 678', app(SiteSettings::class)->get('whatsapp'));
+
+        $this->formulario()->set('whatsapp_2', '912345678')->call('guardar')->assertHasNoErrors();
+        $this->assertSame('+51 912 345 678', app(SiteSettings::class)->get('whatsapp_2'));
     }
 
     public function test_invalid_values_are_rejected_without_saving(): void
     {
         $casos = [
             'whatsapp' => ['12345', 'abc 987', '1234567890123456'],
+            'whatsapp_2' => ['12345', 'abc 987'],
             'telefono' => ['llamar al 999'],
             'correo' => ['no-es-correo'],
             'facebook' => ['https://instagram.com/imperial', 'https://notfacebook.com/x', 'javascript:alert(1)'],

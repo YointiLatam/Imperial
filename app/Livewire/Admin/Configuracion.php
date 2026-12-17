@@ -29,6 +29,8 @@ class Configuracion extends Component
 
     public string $whatsapp = '';
 
+    public string $whatsapp_2 = '';
+
     public string $telefono = '';
 
     public string $correo = '';
@@ -65,6 +67,7 @@ class Configuracion extends Component
         $this->correo = mb_strtolower($this->correo);
         $this->ruc = preg_replace('/\s+/', '', $this->ruc);
         $this->whatsapp = $this->normalizarWhatsapp($this->whatsapp);
+        $this->whatsapp_2 = $this->normalizarWhatsapp($this->whatsapp_2);
 
         foreach (array_keys(self::DOMINIOS) as $red) {
             $this->{$red} = $this->normalizarEnlace($this->{$red});
@@ -136,13 +139,8 @@ class Configuracion extends Component
             'razon_social' => ['nullable', 'string', 'max:150'],
             // RUC peruano: 11 dígitos; empieza en 10 (persona natural) o 20 (empresa), entre otros.
             'ruc' => ['nullable', 'regex:/^(10|15|17|20)\d{9}$/'],
-            'whatsapp' => ['nullable', 'string', 'max:30', 'regex:/^\+?[\d\s()-]+$/', function (string $campo, mixed $valor, Closure $fallar) {
-                $digitos = strlen(preg_replace('/\D/', '', $valor));
-
-                if ($digitos < 10 || $digitos > 15) {
-                    $fallar('Escribe el número con el código de país, por ejemplo +51 987 654 321.');
-                }
-            }],
+            'whatsapp' => $this->reglaWhatsapp(),
+            'whatsapp_2' => $this->reglaWhatsapp(),
             'telefono' => ['nullable', 'string', 'max:30', 'regex:/^\+?[\d\s()-]+$/'],
             'correo' => ['nullable', 'email', 'max:255'],
             'direccion' => ['nullable', 'string', 'max:255'],
@@ -153,6 +151,20 @@ class Configuracion extends Component
         }
 
         return $reglas;
+    }
+
+    /**
+     * @return array<int, mixed>
+     */
+    private function reglaWhatsapp(): array
+    {
+        return ['nullable', 'string', 'max:30', 'regex:/^\+?[\d\s()-]+$/', function (string $campo, mixed $valor, Closure $fallar) {
+            $digitos = strlen(preg_replace('/\D/', '', $valor));
+
+            if ($digitos < 10 || $digitos > 15) {
+                $fallar('Escribe el número con el código de país, por ejemplo +51 987 654 321.');
+            }
+        }];
     }
 
     /**
@@ -183,6 +195,8 @@ class Configuracion extends Component
             'ruc.regex' => 'El RUC tiene 11 dígitos y empieza en 10, 15, 17 o 20.',
             'whatsapp.max' => 'Máximo 30 caracteres.',
             'whatsapp.regex' => 'Usa solo números, espacios, guiones y el + del código de país.',
+            'whatsapp_2.max' => 'Máximo 30 caracteres.',
+            'whatsapp_2.regex' => 'Usa solo números, espacios, guiones y el + del código de país.',
             'telefono.max' => 'Máximo 30 caracteres.',
             'telefono.regex' => 'Usa solo números, espacios, guiones, paréntesis y el +.',
             'correo.email' => 'Ingresa un correo válido, por ejemplo contacto@imperial.com.',
