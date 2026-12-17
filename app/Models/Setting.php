@@ -14,7 +14,7 @@ class Setting extends Model
      */
     public const CLAVES = [
         'razon_social', 'ruc',
-        'whatsapp', 'telefono', 'correo', 'direccion',
+        'whatsapp', 'whatsapp_2', 'telefono', 'correo', 'direccion',
         'facebook', 'tiktok', 'instagram',
     ];
 

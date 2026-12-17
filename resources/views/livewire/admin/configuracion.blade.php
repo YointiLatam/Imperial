@@ -23,9 +23,13 @@
             <section class="settings-grupo settings-contacto">
             <h2>Contacto</h2>
             <div class="profile-fields">
-                <label class="profile-validated-field">WhatsApp
+                <label class="profile-validated-field">WhatsApp 1
                     <input wire:model="whatsapp" name="whatsapp" type="tel" maxlength="30" inputmode="tel" autocomplete="off" placeholder="+51 987 654 321" @error('whatsapp') aria-invalid="true" @enderror>
                     @error('whatsapp') <span class="profile-field-hint">{{ $message }}</span> @enderror
+                </label>
+                <label class="profile-validated-field">WhatsApp 2 <small>(opcional)</small>
+                    <input wire:model="whatsapp_2" name="whatsapp_2" type="tel" maxlength="30" inputmode="tel" autocomplete="off" placeholder="+51 987 654 321" @error('whatsapp_2') aria-invalid="true" @enderror>
+                    @error('whatsapp_2') <span class="profile-field-hint">{{ $message }}</span> @enderror
                 </label>
                 <label class="profile-validated-field">Teléfono
                     <input wire:model="telefono" name="telefono" type="tel" maxlength="30" inputmode="tel" autocomplete="off" placeholder="+51 1 234 5678" @error('telefono') aria-invalid="true" @enderror>

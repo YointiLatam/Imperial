@@ -74,6 +74,21 @@ class PublicSiteTest extends TestCase
             ->assertDontSee('floating-whatsapp-button');
     }
 
+    public function test_second_whatsapp_button_appears_with_its_number_and_both_are_labeled(): void
+    {
+        $this->setting('whatsapp', '+51 987 654 321');
+
+        $this->get('/')->assertDontSee('floating-whatsapp-numero');
+
+        $this->setting('whatsapp_2', '+51 912 345 678');
+
+        $this->get('/')
+            ->assertSee('https://wa.me/51987654321?text=', false)
+            ->assertSee('https://wa.me/51912345678?text=', false)
+            ->assertSee('<span class="floating-whatsapp-numero" aria-hidden="true">1</span>', false)
+            ->assertSee('<span class="floating-whatsapp-numero" aria-hidden="true">2</span>', false);
+    }
+
     public function test_product_detail_shows_similar_products_without_price(): void
     {
         $this->setting('whatsapp', '51987654321');

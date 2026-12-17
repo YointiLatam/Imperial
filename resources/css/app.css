@@ -2015,3 +2015,8 @@ body.login-page { display: flex; flex-direction: column; min-height: 100vh; min-
     .system-flechas button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
     .system-flechas svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 }
+
+/* Dos botones flotantes de WhatsApp, uno sobre otro, con su número (1 y 2). */
+.floating-whatsapp { display: flex; flex-direction: column; gap: 16px; }
+.floating-whatsapp-numero { position: absolute; top: -4px; left: -4px; z-index: 1; display: grid; place-items: center; min-width: 22px; height: 22px; padding: 0 5px; border: 2px solid #fff; border-radius: 11px; background: #0347bd; color: #fff; font-size: 12px; font-weight: 800; line-height: 1; box-shadow: 0 2px 6px #001f3f40; }
+@media (max-width: 700px) { .floating-whatsapp { gap: 12px; } .floating-whatsapp-numero { min-width: 20px; height: 20px; font-size: 11px; } }
